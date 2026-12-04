@@ -101,6 +101,14 @@ pre{overflow-x:auto;margin:0;padding:14px 16px;font:14px/1.65 "IBM Plex Mono",mo
 .ex b.ok{color:var(--g)}
 .exb{margin-top:8px;white-space:pre-line;line-height:1.65}
 .ex b.ng{color:var(--bad)}
+.exh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.exh b{font-size:17px}
+.exbtn{min-height:36px;padding:0 14px;font-size:14px}
+.ex .exb{display:none}
+.qcard.show .ex .exb{display:block}
+.exa{font-weight:700}
+.qcard.show .opt.ans{border-color:var(--g);background:var(--gt)}
+.qcard.show .opt.ans i{background:var(--g);border-color:var(--g);color:var(--card)}
 .dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px}
 .dots button{width:22px;height:22px;border-radius:6px;border:1px solid var(--line);background:var(--card);font:500 10px "IBM Plex Mono",monospace;padding:0}
 .dots button.ok{background:var(--g);border-color:var(--g);color:var(--card)}
@@ -163,9 +171,9 @@ function subject(s){const S=SUBS.find(x=>x.id===s),t=subStat(s),Ls=DATA[s].lectu
 <div class="sec"><h2>강의별</h2><div class="grid">${Ls.map(L=>{const x=stat(s,L);return `<a class="row" href="#${s}-${pad(L.no)}"><span class="ic">${L.no}</span><span class="tx"><b>${esc(L.title.split(':')[0])}</b><small>퀴즈 ${x.total}문항 · 카드 ${x.cards}장 · 맞힌 문제 ${x.ok}개${L.missing?' · 강의자료만':''}</small><div class="prog"><i style="width:${pct(x.ok,x.total)}%"></i></div></span></a>`}).join('')}</div></div>`}
 function wrongList(s){const out=[];for(const L of DATA[s].lectures){const r=P[s]?.[L.no];if(!r)continue;for(const k in r.q){const q=L.quiz?.[k];if(q&&!right(q,r.q[k]))out.push({...q,lec:L.no,idx:+k})}}return out}
 function optsHtml(q,v,done){const ch=q.type==='ox'?['O','X']:q.choices,c=q.type==='ox'?(q.answer?0:1):q.answer;
-  return `<div class="opts${q.type==='ox'?' ox':''}">${ch.map((x,j)=>{let k='opt';if(v===j)k+=' sel';if(done){if(j===c)k+=' ok';else if(j===v)k+=' ng'}
+  return `<div class="opts${q.type==='ox'?' ox':''}">${ch.map((x,j)=>{let k='opt';if(v===j)k+=' sel';if(done){if(j===v)k+=j===c?' ok':' ng';else if(j===c)k+=' ans'}
     return `<button class="${k}" data-v="${j}"${done?' disabled':''}>${q.type==='ox'?x:`<i>${j+1}</i><span>${esc(x)}</span>`}</button>`}).join('')}</div>`+
-  (done?`<div class="ex"><b class="${v===c?'ok':'ng'}">${v===c?'정답':'오답'}</b> · 답 ${q.type==='ox'?ch[c]:c+1+'번'} <div class="exb">${esc(q.explain)}</div></div>`:'')}
+  (done?`<div class="ex"><div class="exh"><b class="${v===c?'ok':'ng'}">${v===c?'정답':'오답'}</b><button class="btn exbtn" data-exp>해설 보기</button></div><div class="exb"><span class="exa">답 ${q.type==='ox'?ch[c]:c+1+'번'}</span>\n${esc(q.explain)}</div></div>`:'')}
 function lecture(s,n){const S=SUBS.find(x=>x.id===s),Ls=DATA[s].lectures,L=Ls.find(l=>l.no===n);if(!L)return subject(s);
   P._last={s,n};save();const prev=Ls.find(l=>l.no===n-1),next=Ls.find(l=>l.no===n+1);
   app.innerHTML=`<p class="note" style="margin:0 0 4px">${esc(S.name)} · ${n}강</p><h1>${esc(L.title)}</h1><p class="lede">${(L.sources||[]).map(x=>x==='pdf'?'강의자료 PDF':'강의 전사본').join(' + ')} 기준 정리 · 퀴즈 ${(L.quiz||[]).length}문항 · 카드 ${cardsOf(L).length}장</p>
@@ -252,6 +260,7 @@ addEventListener('hashchange',route);
 fetch('data/subjects.json').then(r=>r.json()).then(async subs=>{SUBS=subs;await Promise.all(subs.map(S=>fetch(`data/${S.id}.json`).then(r=>r.json()).then(d=>{DATA[S.id]=d})));route()})
   .catch(()=>{app.innerHTML='<p class="lede">자료를 불러오지 못했습니다. 새로고침해 주세요.</p>'});
 }
+document.addEventListener('click',e=>{const b=e.target.closest('[data-exp]');if(!b)return;e.stopPropagation();const c=b.closest('.qcard'),on=c.classList.toggle('show');b.textContent=on?'해설 접기':'해설 보기'},true);
 </script>
 </body>
 </html>
