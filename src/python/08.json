@@ -85,13 +85,13 @@
     "random.shuffle"
    ],
    "answer": 0,
-   "explain": "강의는 random.choice(hands)를 사용했다."
+   "explain": "import random 후 random.choice(리스트)를 쓰면 리스트에서 하나를 무작위로 골라 줘요. 예: random.choice(['rock', 'papers', 'scissors']).\n· 'random.pick': 그런 함수는 없어요.\n· 'list.random': 리스트에는 그런 메서드가 없어요.\n· 'random.shuffle': 리스트 전체 순서를 섞기만 하고 하나를 골라 주지 않아요."
   },
   {
    "type": "ox",
    "q": "'끝장을 보는 가위바위보'에서 비기면 continue로 처음으로 돌아가고, 승부가 나면 break로 빠져나온다.",
    "answer": true,
-   "explain": "while True 무한 루프 + continue/break 구조."
+   "explain": "맞아요(O). 비기면 continue로 다시 처음(조건식)으로 돌아가 한 판 더 하고, 승부가 나면 break로 반복을 빠져나와 끝내요."
   },
   {
    "type": "mc",
@@ -103,7 +103,7 @@
     "6"
    ],
    "answer": 3,
-   "explain": "홀수이므로 11//2 + 1 = 6."
+   "explain": "줄 수 K는 n이 짝수면 n // 2, 홀수면 n // 2 + 1이에요.\n① 11은 홀수\n② 11 // 2 = 5 (몫만)\n③ 5 + 1 = 6\n✓ K = 6\n· '5': 홀수일 때 더하는 1을 빠뜨렸어요.\n· '4': 8일 때의 K예요.\n· '11': n 자체예요. 줄 수가 아니라 맨 아래 줄의 별 개수에 가까워요."
   },
   {
    "type": "mc",
@@ -115,7 +115,7 @@
     "8"
    ],
    "answer": 2,
-   "explain": "8 − 2×3 = 2."
+   "explain": "공식에 그대로 넣어요.\n① K − k = 4 − 1 = 3\n② 2 × 3 = 6\n③ t = 8 − 6 = 2\n✓ 첫 줄 별 2개\n· '6': 2(K − k)까지만 구하고 n에서 빼지 않았어요.\n· '4': K 값이에요.\n· '8': 맨 아래 줄(k = K)의 별 개수예요."
   },
   {
    "type": "mc",
@@ -127,7 +127,7 @@
     "재귀"
    ],
    "answer": 3,
-   "explain": "순차(sequence), 선택(selection), 반복(iteration)."
+   "explain": "프로그램의 기본 구조는 순차(위에서 아래로), 선택(if), 반복(for, while) 3가지예요. 재귀는 함수가 자기 자신을 부르는 기법으로 이 3가지에 들어가지 않아요.\n· '순차': 코드를 차례대로 실행하는 구조예요.\n· '반복': 같은 일을 여러 번 하는 구조예요.\n· '선택': 조건에 따라 갈 길을 고르는 구조예요."
   },
   {
    "type": "mc",
@@ -139,7 +139,7 @@
     "NumPy, SciPy, pandas"
    ],
    "answer": 0,
-   "explain": "나머지는 각각 데이터 분석, AI, 웹 크롤링."
+   "explain": "Django, Flask, FastAPI는 웹 사이트·서버를 만드는 라이브러리(프레임워크)예요.\n· 'TensorFlow, PyTorch, Keras': 딥러닝(인공지능) 라이브러리예요.\n· 'requests, Selenium, lxml': 웹에서 데이터를 가져오는(크롤링) 라이브러리예요.\n· 'NumPy, SciPy, pandas': 수치 계산·데이터 분석 라이브러리예요."
   },
   {
    "type": "mc",
@@ -151,7 +151,7 @@
     "컴파일러 언어"
    ],
    "answer": 1,
-   "explain": "파이썬은 동적 데이터 타입 언어이며, 인터프리터 언어다."
+   "explain": "파이썬은 a = 3이면 정수, a = 'hi'면 문자열처럼 '값을 저장하는 순간' 자료형이 정해져요. 이것을 동적 데이터 타입이라고 해요.\n· '다중 패러다임': 절차형·객체지향·함수형 등 여러 방식으로 짤 수 있다는 특징이에요.\n· '정적 데이터 타입': C처럼 미리 int a;로 자료형을 선언하는 방식이에요.\n· '컴파일러 언어': 파이썬은 한 줄씩 해석하는 인터프리터 언어예요."
   },
   {
    "type": "mc",
@@ -163,7 +163,7 @@
     "requests, Scrapy"
    ],
    "answer": 1,
-   "explain": "Django·Flask는 웹 개발, requests·Scrapy는 웹 크롤링, TensorFlow·PyTorch는 인공지능."
+   "explain": "Matplotlib과 Seaborn은 그래프·차트를 그리는 시각화 라이브러리예요.\n· 'Django, Flask': 웹 개발용이에요.\n· 'TensorFlow, PyTorch': 딥러닝용이에요.\n· 'requests, Scrapy': 웹 데이터 수집(크롤링)용이에요."
   },
   {
    "type": "mc",
@@ -175,7 +175,7 @@
     "pandas"
    ],
    "answer": 3,
-   "explain": "NumPy는 다차원 배열, Seaborn은 시각화, Flask는 웹 개발이다."
+   "explain": "pandas는 표(행과 열) 형태로 데이터를 다뤄서 엑셀처럼 정리·저장·불러오기를 할 수 있어요.\n· 'Seaborn': 그래프를 그리는 시각화 라이브러리예요.\n· 'NumPy': 배열·행렬 같은 수치 계산 라이브러리예요.\n· 'Flask': 웹 개발 라이브러리예요."
   },
   {
    "type": "mc",
@@ -187,7 +187,7 @@
     "a='scissors', b='papers'"
    ],
    "answer": 0,
-   "explain": "보(papers)는 바위(rock)를 이기므로 이 경우는 B가 이긴다."
+   "explain": "A가 이기려면 A가 낸 것이 B를 이겨야 해요(바위>가위, 가위>보, 보>바위). 'a=rock, b=papers'는 보가 바위를 감싸니 B가 이겨요.\n· 'a=rock, b=scissors': 바위가 가위를 이겨요. A 승.\n· 'a=papers, b=rock': 보가 바위를 이겨요. A 승.\n· 'a=scissors, b=papers': 가위가 보를 이겨요. A 승."
   },
   {
    "type": "mc",
@@ -199,7 +199,7 @@
     "가능한 결과가 비김·A 승·B 승 3가지뿐이라서"
    ],
    "answer": 3,
-   "explain": "비김도 A 승도 아니면 남는 경우는 B 승뿐이다."
+   "explain": "결과는 비김, A 승, B 승 세 가지뿐이에요. 비김과 A 승을 먼저 검사했으면 남은 경우는 B 승밖에 없으니 else로 처리해도 돼요.\n· 'random.choice가 B를 우선해서': 무작위라 누구도 우선하지 않아요.\n· 'B가 항상 이겨서': 이기는 쪽은 매번 달라요.\n· 'else가 더 빨라서': 속도가 아니라 '남은 경우가 하나뿐'이라는 논리 때문이에요."
   },
   {
    "type": "mc",
@@ -211,7 +211,7 @@
     "3"
    ],
    "answer": 0,
-   "explain": "4 − 1 + 1 = 4. 맨 아랫줄(k=4)은 s = 1이다."
+   "explain": "공식에 넣어요.\n① K − k = 4 − 1 = 3\n② 3 + 1 = 4\n✓ s = 4 (4번째 칸부터 별 시작, 앞 3칸은 공백)\n· '5': 1을 한 번 더 더했어요.\n· '1': 맨 아래 줄(k = K)일 때의 시작 위치예요.\n· '3': 마지막에 1을 더하지 않았어요."
   }
  ],
  "cards": [

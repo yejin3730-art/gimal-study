@@ -28,10 +28,10 @@ h1{font-size:clamp(26px,4vw,34px);line-height:1.2;letter-spacing:-.02em;margin:0
 h2{font-size:20px;line-height:1.3;margin:0 0 12px;font-weight:700}
 .bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar .in{display:flex;gap:8px;padding:10px max(16px,3vw);flex-wrap:wrap}
-.sel{position:relative;flex:1 1 180px;max-width:360px}
+label.sel{position:relative;flex:1 1 180px;max-width:360px}
 .sel select{appearance:none;width:100%;min-height:44px;padding:0 38px 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:16px;font-weight:600}
 .sel select:disabled{color:var(--mute);font-weight:500}
-.sel::after{content:"";position:absolute;right:16px;top:17px;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);pointer-events:none}
+label.sel::after{content:"";position:absolute;right:16px;top:17px;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);pointer-events:none}
 main{max-width:808px;margin:0 auto;padding:28px 24px 80px}
 .lede{color:var(--mute);margin:6px 0 20px;font-size:15px}
 .list{display:grid;gap:10px}
@@ -99,6 +99,7 @@ pre{overflow-x:auto;margin:0;padding:14px 16px;font:14px/1.65 "IBM Plex Mono",mo
 .ox .opt{justify-content:center;font-weight:700;font-size:18px}
 .ex{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg);font-size:15px}
 .ex b.ok{color:var(--g)}
+.exb{margin-top:8px;white-space:pre-line;line-height:1.65}
 .ex b.ng{color:var(--bad)}
 .dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px}
 .dots button{width:22px;height:22px;border-radius:6px;border:1px solid var(--line);background:var(--card);font:500 10px "IBM Plex Mono",monospace;padding:0}
@@ -112,7 +113,7 @@ pre{overflow-x:auto;margin:0;padding:14px 16px;font:14px/1.65 "IBM Plex Mono",mo
 .pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:36px}
 .foot{margin-top:40px;font-size:13px;color:var(--mute)}
 .empty{padding:28px;text-align:center;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:16px}
-@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}main{padding:22px 16px 72px}.sel{flex-basis:140px}.qtext{font-size:17px}}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}main{padding:22px 16px 72px}label.sel{flex-basis:140px}.qtext{font-size:17px}}
 @media(prefers-reduced-motion:no-preference){.fc{transition:transform .18s}.fc:active{transform:scale(.985)}}
 </style>
 </head>
@@ -164,7 +165,7 @@ function wrongList(s){const out=[];for(const L of DATA[s].lectures){const r=P[s]
 function optsHtml(q,v,done){const ch=q.type==='ox'?['O','X']:q.choices,c=q.type==='ox'?(q.answer?0:1):q.answer;
   return `<div class="opts${q.type==='ox'?' ox':''}">${ch.map((x,j)=>{let k='opt';if(v===j)k+=' sel';if(done){if(j===c)k+=' ok';else if(j===v)k+=' ng'}
     return `<button class="${k}" data-v="${j}"${done?' disabled':''}>${q.type==='ox'?x:`<i>${j+1}</i><span>${esc(x)}</span>`}</button>`}).join('')}</div>`+
-  (done?`<div class="ex"><b class="${v===c?'ok':'ng'}">${v===c?'정답':'오답'}</b> · 답 ${q.type==='ox'?ch[c]:c+1+'번'} — ${esc(q.explain)}</div>`:'')}
+  (done?`<div class="ex"><b class="${v===c?'ok':'ng'}">${v===c?'정답':'오답'}</b> · 답 ${q.type==='ox'?ch[c]:c+1+'번'} <div class="exb">${esc(q.explain)}</div></div>`:'')}
 function lecture(s,n){const S=SUBS.find(x=>x.id===s),Ls=DATA[s].lectures,L=Ls.find(l=>l.no===n);if(!L)return subject(s);
   P._last={s,n};save();const prev=Ls.find(l=>l.no===n-1),next=Ls.find(l=>l.no===n+1);
   app.innerHTML=`<p class="note" style="margin:0 0 4px">${esc(S.name)} · ${n}강</p><h1>${esc(L.title)}</h1><p class="lede">${(L.sources||[]).map(x=>x==='pdf'?'강의자료 PDF':'강의 전사본').join(' + ')} 기준 정리 · 퀴즈 ${(L.quiz||[]).length}문항 · 카드 ${cardsOf(L).length}장</p>
