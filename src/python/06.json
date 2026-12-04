@@ -6,14 +6,47 @@
   "pdf"
  ],
  "summary": [
-  "함수(function)는 재사용 가능한 코드 블록. 특정 기능을 독립적으로 수행하고 결과를 반환한다.",
-  "함수의 구성 요소 4가지: 이름(identifier), 매개변수(parameter), 내용(body), 반환값(return value). 정의는 def 함수이름(매개변수): … return 결과.",
-  "매개변수(parameter)는 함수가 받는 변수로 변하지 않고, 인수(argument)는 호출할 때 전달하는 값으로 매번 바뀐다. 개수가 일치해야 한다.",
-  "함수 안에서 바꾼 값은 함수 안에서만 유효(지역 변수). 함수 밖에도 반영하려면 global 키워드(전역 변수).",
-  "호출 형태: 매개변수·출력 없음(banner) / 매개변수만 / 출력만(현재 시간) / 둘 다(가장 일반적).",
-  "파이썬 고유 기능: *args(개수가 정해지지 않은 입력), 키워드 인자 hello(name=\"Tom\", age=20)(순서 무관), **kargs(키워드 인자 개수 미정), 여러 값 반환(튜플로 반환, _로 버리기), 매개변수 기본값 home=\"No where\".",
-  "고차 함수(higher-order function): 다른 함수를 인자로 받아 처리하는 함수. map, filter, reduce, sorted, any, all. reduce는 from functools import reduce가 필요. sort는 고차 함수가 아니고 sorted가 고차 함수.",
-  "람다(lambda): 이름 없는 한 줄짜리 함수(익명 함수·인라인 함수). lambda 매개변수: 식. 예) add = lambda a, b: a + b."
+  "이번 강의: 함수 정의(def) → 함수 호출의 여러 형태와 파이썬 고유 기능 → 고차 함수(map·filter·reduce·sorted·any·all) → 람다.",
+  "함수(function)는 재사용 가능한 코드 블록. 한 번 만들면 여러 프로그램에서 쓸 수 있고, 어떤 일을 하는 코드를 독립적으로 관리할 수 있다.",
+  "함수의 구성 요소 4가지: 이름(identifier), 매개변수(parameter), 내용(body), 반환값(return value).",
+  "정의 형식: def 함수이름(매개변수): 다음 줄부터 들여쓰기한 내용, 반환은 return 키워드. def는 definition의 줄임말.",
+  "예: def add(a, b): val = a + b; return val → sum = add(3, 4)이면 a=3, b=4가 전달되어 7을 반환.",
+  "매개변수(parameter)는 함수가 받는 변수(a, b)로 정의에서 변하지 않고, 인수(argument)는 호출할 때 넣는 값(3, 4)으로 매번 바뀐다.",
+  "매개변수와 인수는 개수가 일치해야 한다. add(a, b)에 인수 3개를 주면 오류.",
+  "함수 안에서 바꾼 값은 함수 안에서만 영향을 준다(지역 변수, local variable). a=5; change(a) 안에서 a+10을 출력하면 15, 끝난 뒤 print(a)는 5.",
+  "함수 밖에도 바뀐 값을 남기려면 global 키워드로 전역 변수를 선언. global a 후 a=a+10이면 함수가 끝난 뒤에도 a는 15.",
+  "예제 is_even(number): number % 2 == 0이면 True, 아니면 False. is_even(10) → True, is_even(7) → False.",
+  "예제 find_max(lst): 빈 리스트(len(lst)==0)면 None 반환. 아니면 lst[0]을 최댓값으로 두고 for로 돌며 더 크면 바꾼다.",
+  "예제 count_vowels(s): vowels='aeiou', count=0, s.lower()로 소문자로 바꾼 뒤 for char in s: if char in vowels: count+=1. 'Hello World' → 3.",
+  "호출 형태 4가지: ① 매개변수·출력 둘 다 없음(banner) ② 매개변수만 있음(add가 출력만 하고 return 없음) ③ 출력(반환)만 있음(print_current_time) ④ 둘 다 있음(mult, 가장 일반적).",
+  "banner(): 매번 'Welcome, Today is Monday'처럼 제목을 출력하는 함수. 받는 값도 반환값도 없다.",
+  "현재 시간은 datetime 모듈의 datetime.now()로 얻는다.",
+  "mult(a, b): return a * b → mult(10, 20)은 200.",
+  "*args: 매개변수 앞에 별표(asterisk) 하나를 붙이면 개수가 정해지지 않은 인수를 한꺼번에 받는다. add_unfixed(1,2,3,4) → 10, add_unfixed(1,…,8)도 가능.",
+  "위치 인수는 순서대로 대응된다. hello(20, 'Tom')처럼 바꿔 넣으면 'Hi 20, You are Tom years old'라는 이상한 결과.",
+  "키워드 인수: hello(name='Tom', age=20)처럼 이름을 지정하면 순서를 바꿔(hello(age=20, name='Tom')) 넣어도 결과가 같다.",
+  "**kwargs: 별표 두 개는 개수·순서가 정해지지 않은 키워드 인수를 받는다. name='Tom', home='Atlanta' 등 원하는 조합으로 호출 가능.",
+  "요즘 라이브러리들이 키워드 인수 기능을 많이 써서 복잡한 라이브러리도 비교적 쉽게 쓸 수 있다.",
+  "여러 값 반환: return a+b, a*b → 튜플로 반환. am = add_and_mult(10, 20)이면 am은 튜플 (30, 200).",
+  "필요한 값만 받기: a, _ = add_and_mult(10, 20)이면 합(30)만, _, m = …이면 곱(200)만. 밑줄(_)은 '안 쓰겠다'는 뜻.",
+  "매개변수 기본값(default): def hello(name, home='Nowhere'). hello('Tom') → 'You are from Nowhere', hello('Tom', 'London') → 'from London'.",
+  "고차 함수(higher-order function): 다른 함수를 인자로 받아 처리하는 함수. 파이썬의 고차 함수: map, filter, reduce, sorted, any, all.",
+  "이름으로 기억: map은 대응(mapping), filter는 걸러냄(정수기 필터), reduce는 줄임(하나의 값).",
+  "iterable(이터러블): 원소를 하나씩 방문할 수 있는 순회 가능한 객체(리스트 등).",
+  "map(함수, iterable): 모든 원소에 함수를 적용해 같은 개수(n개)의 결과를 돌려준다. list(map(square, [1,2,3,4,5])) → [1, 4, 9, 16, 25].",
+  "filter(함수, iterable): 함수 결과가 True인 원소만 남긴다. 결과 개수 m ≤ n. list(filter(is_even, 1~10)) → [2, 4, 6, 8, 10].",
+  "filter 예: is_long_string(길이 > 3)으로 ['cat','elephant','dog','tiger','red']를 거르면 ['elephant', 'tiger'].",
+  "reduce(함수, iterable): 원소에 함수를 누적 적용해 하나의 값으로 만든다. 반드시 from functools import reduce 필요.",
+  "reduce 예: reduce(add, [1,2,3,4,5]) → 15. reduce(maximum, [3,1,4,1,5,9]) → 9 (maximum은 x>y면 x, 아니면 y).",
+  "sort는 고차 함수가 아니다. 고차 함수는 sorted. 혼동 주의.",
+  "sorted(iterable, key=…, reverse=…): 기본은 오름차순. sorted([4,2,9,1,5,6]) → [1, 2, 4, 5, 6, 9], reverse=True면 내림차순.",
+  "key 지정: key=abs(절댓값 기준) → [0, -2, 2, -4, 4], key=len(길이 순), key=str.lower(대소문자 무시하고 정렬).",
+  "any(iterable): 하나라도 참이면 True. any([0, 0, 3, 0]) → True.",
+  "all(iterable): 모두 참이어야 True. all([1, 2, 3, 0]) → False (0은 거짓).",
+  "람다(lambda): 이름 없는 한 줄 함수. 익명 함수(anonymous function), 인라인 함수라고도 한다.",
+  "람다는 def를 쓸 필요가 없을 만큼 단순하거나 def를 쓰기 어려운 곳(예: 다른 함수의 인자)에서 쓴다.",
+  "형식: lambda 매개변수: 식(expression). def add(a, b): return a + b ↔ add = lambda a, b: a + b.",
+  "다음 강의: 클래스와 모듈."
  ],
  "concepts": [
   {
@@ -98,48 +131,48 @@
    "type": "mc",
    "q": "강의에서 제시한 함수의 구성 요소가 아닌 것은?",
    "choices": [
-    "body(내용)",
     "identifier(이름)",
-    "compiler(컴파일러)",
-    "parameter(매개변수)"
+    "body(내용)",
+    "parameter(매개변수)",
+    "compiler(컴파일러)"
    ],
-   "answer": 2,
+   "answer": 3,
    "explain": "구성 요소는 이름, 매개변수, 내용, 반환값."
   },
   {
    "type": "mc",
    "q": "def add(a, b): return a + b 이고 add(3, 4)를 호출했다. 3과 4는?",
    "choices": [
-    "인수(argument)",
+    "반환값",
     "매개변수",
-    "식별자",
-    "반환값"
+    "인수(argument)",
+    "식별자"
    ],
-   "answer": 0,
+   "answer": 2,
    "explain": "호출 시 전달하는 값이 인수, 함수 정의의 a, b가 매개변수."
   },
   {
    "type": "mc",
    "q": "a = 5; def change(a): a = a + 10. change(a) 호출 후 print(a)의 결과는?",
    "choices": [
-    "15",
     "5",
+    "10",
     "오류",
-    "10"
+    "15"
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": "함수 안에서 바꾼 값은 지역 변수라 밖에는 영향이 없다."
   },
   {
    "type": "mc",
    "q": "리스트의 각 원소에 함수를 적용해 원소 개수가 같은 결과를 돌려주는 고차 함수는?",
    "choices": [
-    "filter",
     "any",
     "reduce",
-    "map"
+    "map",
+    "filter"
    ],
-   "answer": 3,
+   "answer": 2,
    "explain": "map은 n개 입력 → n개 출력."
   },
   {
@@ -152,8 +185,8 @@
    "type": "mc",
    "q": "sorted([-4, -2, 0, 2, 4], key=abs)의 결과는?",
    "choices": [
-    "[4, 2, 0, -2, -4]",
     "[0, 2, -2, 4, -4]",
+    "[4, 2, 0, -2, -4]",
     "[0, -2, 2, -4, 4]",
     "[-4, -2, 0, 2, 4]"
    ],
@@ -166,8 +199,8 @@
    "choices": [
     "오류",
     "False",
-    "True",
-    "0"
+    "0",
+    "True"
    ],
    "answer": 1,
    "explain": "0이 거짓이므로 모두 참이 아니다."
@@ -177,6 +210,289 @@
    "q": "람다문은 이름이 없는 함수라서 익명 함수(anonymous function)라고도 부른다.",
    "answer": true,
    "explain": "인라인 함수라고도 한다."
+  },
+  {
+   "type": "mc",
+   "q": "함수를 정의할 때 사용하는 파이썬 키워드는?",
+   "choices": [
+    "def",
+    "define",
+    "func",
+    "function"
+   ],
+   "answer": 0,
+   "explain": "def는 definition의 줄임말이다."
+  },
+  {
+   "type": "mc",
+   "q": "global a로 선언한 뒤 함수 안에서 a = a + 10을 실행했다. 처음 a = 5였다면 함수가 끝난 뒤 print(a)의 결과는?",
+   "choices": [
+    "오류",
+    "15",
+    "5",
+    "10"
+   ],
+   "answer": 1,
+   "explain": "global로 선언한 전역 변수는 함수 밖에도 바뀐 값이 남는다."
+  },
+  {
+   "type": "mc",
+   "q": "매개변수 앞에 별표 하나(*args)를 붙이는 이유는?",
+   "choices": [
+    "개수가 정해지지 않은 인수를 받기 위해",
+    "키워드 인수를 받기 위해",
+    "기본값을 주기 위해",
+    "반환값을 여러 개 만들기 위해"
+   ],
+   "answer": 0,
+   "explain": "*args는 가변 개수 인수, **kwargs는 가변 키워드 인수."
+  },
+  {
+   "type": "mc",
+   "q": "def hello(name, age)를 hello(age=20, name='Tom')처럼 호출하는 방식은?",
+   "choices": [
+    "키워드 인수",
+    "기본값 인수",
+    "람다 인수",
+    "가변 인수"
+   ],
+   "answer": 0,
+   "explain": "이름을 지정해서 넘기므로 순서를 바꿔도 결과가 같다."
+  },
+  {
+   "type": "mc",
+   "q": "def add_and_mult(a, b): return a + b, a * b 일 때 add_and_mult(10, 20)의 결과는?",
+   "choices": [
+    "30",
+    "(30, 200)",
+    "{30, 200}",
+    "[30, 200]"
+   ],
+   "answer": 1,
+   "explain": "여러 값을 return하면 튜플로 묶여 반환된다."
+  },
+  {
+   "type": "mc",
+   "q": "_, m = add_and_mult(10, 20) 실행 후 m의 값은?",
+   "choices": [
+    "(30, 200)",
+    "200",
+    "30",
+    "None"
+   ],
+   "answer": 1,
+   "explain": "밑줄(_)은 쓰지 않는 값(합)을 버린다는 뜻이다."
+  },
+  {
+   "type": "mc",
+   "q": "def hello(name, home='Nowhere'): print('Hi', name, 'You are from', home) 일 때 hello('Tom')의 출력에 나오는 고향은?",
+   "choices": [
+    "오류가 난다",
+    "Tom",
+    "Nowhere",
+    "London"
+   ],
+   "answer": 2,
+   "explain": "home을 주지 않으면 기본값 Nowhere가 쓰인다."
+  },
+  {
+   "type": "mc",
+   "q": "list(filter(is_even, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]))의 결과는?",
+   "choices": [
+    "30",
+    "[True, False, True, …]",
+    "[2, 4, 6, 8, 10]",
+    "[1, 3, 5, 7, 9]"
+   ],
+   "answer": 2,
+   "explain": "filter는 함수 결과가 True인 원소만 남긴다."
+  },
+  {
+   "type": "mc",
+   "q": "from functools import reduce 후 reduce(add, [1, 2, 3, 4, 5])의 결과는? (add는 두 수의 합)",
+   "choices": [
+    "[2, 4, 6, 8, 10]",
+    "[1, 3, 6, 10, 15]",
+    "15",
+    "5"
+   ],
+   "answer": 2,
+   "explain": "reduce는 원소에 함수를 누적 적용해 하나의 값으로 줄인다."
+  },
+  {
+   "type": "mc",
+   "q": "다음 중 고차 함수가 아닌 것으로 강의에서 강조한 것은?",
+   "choices": [
+    "sorted",
+    "filter",
+    "map",
+    "sort"
+   ],
+   "answer": 3,
+   "explain": "sort는 고차 함수가 아니고 sorted가 고차 함수다."
+  },
+  {
+   "type": "mc",
+   "q": "sorted(['banana', 'pie', 'apple', 'strawberry'], key=len)의 결과는?",
+   "choices": [
+    "[3, 5, 6, 10]",
+    "['strawberry', 'banana', 'apple', 'pie']",
+    "['pie', 'apple', 'banana', 'strawberry']",
+    "['apple', 'banana', 'pie', 'strawberry']"
+   ],
+   "answer": 2,
+   "explain": "key=len이면 길이가 짧은 것부터 정렬한다."
+  },
+  {
+   "type": "mc",
+   "q": "any([0, 0, 3, 0])의 결과는?",
+   "choices": [
+    "True",
+    "0",
+    "False",
+    "3"
+   ],
+   "answer": 0,
+   "explain": "any는 하나라도 참(0이 아닌 값)이 있으면 True."
+  },
+  {
+   "type": "mc",
+   "q": "def add(a, b): return a + b 와 같은 일을 하는 람다식은?",
+   "choices": [
+    "add = lambda: a + b",
+    "add = lambda a, b: a + b",
+    "lambda add(a, b): a + b",
+    "add = lambda (a + b): a, b"
+   ],
+   "answer": 1,
+   "explain": "형식은 lambda 매개변수: 식."
   }
- ]
+ ],
+ "cards": [
+  {
+   "f": "함수의 구성 요소 4가지",
+   "b": "이름(identifier), 매개변수(parameter), 내용(body), 반환값(return value)"
+  },
+  {
+   "f": "함수를 정의하는 키워드",
+   "b": "def (definition의 줄임말)"
+  },
+  {
+   "f": "매개변수 vs 인수",
+   "b": "매개변수: 정의에 쓴 변수(a, b). 인수: 호출 때 넣는 값(3, 4)"
+  },
+  {
+   "f": "매개변수와 인수의 개수",
+   "b": "반드시 일치해야 한다"
+  },
+  {
+   "f": "지역 변수(local variable)",
+   "b": "함수 안에서 바꾼 값은 함수 안에서만 유효"
+  },
+  {
+   "f": "함수 밖에도 값이 바뀌게 하려면",
+   "b": "global 키워드로 전역 변수 선언"
+  },
+  {
+   "f": "a=5; def change(a): a=a+10 → change(a) 후 print(a)",
+   "b": "5"
+  },
+  {
+   "f": "count_vowels('Hello World')",
+   "b": "3 (e, o, o). s.lower() 후 'aeiou'에 있는지 센다"
+  },
+  {
+   "f": "find_max([]) 의 반환값",
+   "b": "None"
+  },
+  {
+   "f": "매개변수·출력 둘 다 없는 함수의 예",
+   "b": "banner()"
+  },
+  {
+   "f": "현재 시간을 얻는 방법",
+   "b": "datetime 모듈의 datetime.now()"
+  },
+  {
+   "f": "*args",
+   "b": "개수가 정해지지 않은 인수를 받는다(별표 하나)"
+  },
+  {
+   "f": "**kwargs",
+   "b": "개수·순서가 정해지지 않은 키워드 인수를 받는다(별표 둘)"
+  },
+  {
+   "f": "hello(age=20, name='Tom')",
+   "b": "키워드 인수. 순서를 바꿔도 결과가 같다"
+  },
+  {
+   "f": "return a+b, a*b 의 반환 자료형",
+   "b": "튜플 (예: (30, 200))"
+  },
+  {
+   "f": "a, _ = add_and_mult(10, 20)",
+   "b": "합 30만 a에 저장, 곱은 버림"
+  },
+  {
+   "f": "def hello(name, home='Nowhere') 의 home",
+   "b": "기본값(default)이 있는 매개변수. 안 주면 Nowhere"
+  },
+  {
+   "f": "고차 함수(higher-order function)",
+   "b": "다른 함수를 인자로 받아 처리하는 함수"
+  },
+  {
+   "f": "파이썬 고차 함수 6가지",
+   "b": "map, filter, reduce, sorted, any, all"
+  },
+  {
+   "f": "iterable",
+   "b": "원소를 하나씩 방문할 수 있는 순회 가능한 객체"
+  },
+  {
+   "f": "map 결과 개수",
+   "b": "입력과 같은 n개"
+  },
+  {
+   "f": "filter 결과 개수",
+   "b": "함수 결과가 True인 m개 (m ≤ n)"
+  },
+  {
+   "f": "reduce 사용 준비",
+   "b": "from functools import reduce"
+  },
+  {
+   "f": "reduce 결과",
+   "b": "하나의 값 (예: 합 15, 최댓값 9)"
+  },
+  {
+   "f": "sort vs sorted",
+   "b": "sort는 고차 함수가 아니고, sorted가 고차 함수"
+  },
+  {
+   "f": "sorted 내림차순",
+   "b": "reverse=True"
+  },
+  {
+   "f": "sorted([-4,-2,0,2,4], key=abs)",
+   "b": "[0, -2, 2, -4, 4]"
+  },
+  {
+   "f": "대소문자 무시하고 정렬",
+   "b": "key=str.lower"
+  },
+  {
+   "f": "any / all",
+   "b": "any: 하나라도 참이면 True. all: 모두 참이어야 True"
+  },
+  {
+   "f": "람다의 다른 이름",
+   "b": "익명 함수(anonymous function), 인라인 함수"
+  },
+  {
+   "f": "lambda 형식",
+   "b": "lambda 매개변수: 식  예) lambda a, b: a + b"
+  }
+ ],
+ "notes": "전사 오인식 교정: 지역보 연수→지역 변수, 매개비어스→매개변수, 리털→리턴, countballs·voice→count_vowels·vowels(모음), esteric/에스테리크→asterisk(별표), no회원→Nowhere, punk tools→functools, Solted/soltid→sorted, Tun→True, 남다문→람다문, 클래스마 모듈→클래스와 모듈. 강의에서 'add(a, b, c)는 다른 함수로 간주된다'고 했으나 파이썬은 같은 이름으로 다시 정의하면 앞의 정의를 덮어쓴다(오버로딩 없음). 이 부분은 문제로 내지 않았다."
 }

@@ -99,48 +99,48 @@
    "type": "mc",
    "q": "z = (x³ + x + 1)¹⁰의 도함수는?",
    "choices": [
-    "10(3x² + 1)⁹",
-    "(3x² + 1)¹⁰",
     "10(x³ + x + 1)⁹(3x² + 1)",
-    "10(x³ + x + 1)⁹"
+    "10(x³ + x + 1)⁹",
+    "10(3x² + 1)⁹",
+    "(3x² + 1)¹⁰"
    ],
-   "answer": 2,
+   "answer": 0,
    "explain": "겉함수 미분 10y⁹에 속함수 미분 3x² + 1을 곱한다."
   },
   {
    "type": "mc",
    "q": "원 x² + y² = 1에서 dy/dx는?",
    "choices": [
+    "2x",
     "x/y",
     "−x/y",
-    "−y/x",
-    "2x"
+    "−y/x"
    ],
-   "answer": 1,
+   "answer": 2,
    "explain": "2x + 2y·dy/dx = 0."
   },
   {
    "type": "mc",
    "q": "(cos x)′는?",
    "choices": [
-    "−sin x",
-    "sec²x",
     "sin x",
-    "−cos x"
+    "−cos x",
+    "sec²x",
+    "−sin x"
    ],
-   "answer": 0,
+   "answer": 3,
    "explain": "cos x를 미분하면 −sin x."
   },
   {
    "type": "mc",
    "q": "(arctan x)′는?",
    "choices": [
-    "1/√(1 − x²)",
     "sec²x",
+    "1/(1 + x²)",
     "−1/(1 + x²)",
-    "1/(1 + x²)"
+    "1/√(1 − x²)"
    ],
-   "answer": 3,
+   "answer": 1,
    "explain": "x = tan y로 놓고 음함수 미분."
   },
   {
@@ -148,11 +148,11 @@
    "q": "(ln x)′는?",
    "choices": [
     "x ln x",
+    "eˣ",
     "1/x",
-    "ln x",
-    "eˣ"
+    "ln x"
    ],
-   "answer": 1,
+   "answer": 2,
    "explain": "자연로그의 도함수."
   },
   {
@@ -183,21 +183,21 @@
    "type": "mc",
    "q": "연쇄법칙을 바르게 나타낸 것은?",
    "choices": [
-    "(f(g(x)))′ = f′(g(x)) + g′(x)",
     "(f(g(x)))′ = f′(x)g′(x)",
     "(f(g(x)))′ = f(g′(x))",
-    "(f(g(x)))′ = f′(g(x))·g′(x)"
+    "(f(g(x)))′ = f′(g(x))·g′(x)",
+    "(f(g(x)))′ = f′(g(x)) + g′(x)"
    ],
-   "answer": 3,
+   "answer": 2,
    "explain": "겉함수의 미분 × 속함수의 미분."
   },
   {
    "type": "mc",
    "q": "y = (2x + 1)⁵의 도함수는?",
    "choices": [
-    "(2x + 1)⁴",
     "10x(2x + 1)⁴",
     "5(2x + 1)⁴",
+    "(2x + 1)⁴",
     "10(2x + 1)⁴"
    ],
    "answer": 3,
@@ -207,24 +207,24 @@
    "type": "mc",
    "q": "음함수 미분법에서 y³을 x로 미분하면?",
    "choices": [
+    "3y²·dy/dx",
     "3x²",
     "3y²",
-    "3y²·dy/dx",
     "y³·dy/dx"
    ],
-   "answer": 2,
+   "answer": 0,
    "explain": "y를 x의 함수로 보고 연쇄법칙."
   },
   {
    "type": "mc",
    "q": "양함수 대신 음함수 미분법이 유리한 경우로 강의에서 든 예는?",
    "choices": [
-    "y = 3x + 1",
-    "원 x² + y² = 1",
     "y = x²",
-    "y = eˣ"
+    "y = eˣ",
+    "y = 3x + 1",
+    "원 x² + y² = 1"
    ],
-   "answer": 1,
+   "answer": 3,
    "explain": "양함수로 쓰면 y = ±√(1 − x²) 두 개로 나뉜다."
   },
   {
@@ -232,67 +232,67 @@
    "q": "곡선 x³ + xy + y² = 1 위 점 (1, 0)에서 접선의 기울기는?",
    "choices": [
     "−1/3",
+    "0",
     "3",
-    "−3",
-    "0"
+    "−3"
    ],
-   "answer": 2,
+   "answer": 3,
    "explain": "dy/dx = −(3x² + y)/(x + 2y) = −3."
   },
   {
    "type": "mc",
    "q": "타원 x²/32 + y²/8 = 1 위 점 (4, 2)에서 접선의 방정식은?",
    "choices": [
-    "y = −x/2 + 4",
-    "y = −x/4 + 3",
     "y = x/2",
-    "y = −2x + 10"
+    "y = −x/4 + 3",
+    "y = −2x + 10",
+    "y = −x/2 + 4"
    ],
-   "answer": 0,
+   "answer": 3,
    "explain": "dy/dx = −x/(4y) = −1/2."
   },
   {
    "type": "mc",
    "q": "x² + y² = 25 위 점 (3, 4)에서 접선의 기울기는?",
    "choices": [
-    "4/3",
+    "−3/4",
     "−4/3",
     "3/4",
-    "−3/4"
+    "4/3"
    ],
-   "answer": 3,
+   "answer": 0,
    "explain": "dy/dx = −x/y = −3/4."
   },
   {
    "type": "mc",
    "q": "(tan x)′는?",
    "choices": [
+    "−cosec²x",
     "cos²x",
     "sec x",
-    "sec²x",
-    "−cosec²x"
+    "sec²x"
    ],
-   "answer": 2,
+   "answer": 3,
    "explain": "sin x/cos x에 몫의 미분법."
   },
   {
    "type": "mc",
    "q": "(sec x)′는?",
    "choices": [
-    "sec²x",
-    "cot x·cosec x",
+    "tan x·sec x",
     "−tan x·sec x",
-    "tan x·sec x"
+    "sec²x",
+    "cot x·cosec x"
    ],
-   "answer": 3,
+   "answer": 0,
    "explain": "(1/cos x)′ = sin x/cos²x."
   },
   {
    "type": "mc",
    "q": "(cot x)′는?",
    "choices": [
-    "−sec²x",
     "−cot x·cosec x",
+    "−sec²x",
     "cosec²x",
     "−cosec²x"
    ],
@@ -303,21 +303,21 @@
    "type": "mc",
    "q": "(arctan x)′를 구할 때 사용한 방법은?",
    "choices": [
-    "부분적분",
-    "로그 미분법",
     "로피탈의 정리",
-    "x = tan y로 두고 음함수 미분"
+    "부분적분",
+    "x = tan y로 두고 음함수 미분",
+    "로그 미분법"
    ],
-   "answer": 3,
+   "answer": 2,
    "explain": "1 = sec²y·dy/dx, sec²y = 1 + x²."
   },
   {
    "type": "mc",
    "q": "(3ˣ)′는?",
    "choices": [
-    "3ˣ",
     "3ˣ/ln 3",
     "x·3ˣ⁻¹",
+    "3ˣ",
     "3ˣ ln 3"
    ],
    "answer": 3,
@@ -327,12 +327,12 @@
    "type": "mc",
    "q": "(log₂x)′는?",
    "choices": [
-    "1/x",
+    "1/(x ln 2)",
     "ln 2/x",
     "x ln 2",
-    "1/(x ln 2)"
+    "1/x"
    ],
-   "answer": 3,
+   "answer": 0,
    "explain": "(logₐx)′ = 1/(x ln a)."
   },
   {
@@ -340,9 +340,9 @@
    "q": "f(x) = e^(x²)의 도함수는?",
    "choices": [
     "2x·e^(x²)",
-    "x²e^(x²−1)",
     "e^(x²)",
-    "2e^(x²)"
+    "2e^(x²)",
+    "x²e^(x²−1)"
    ],
    "answer": 0,
    "explain": "겉 eʸ, 속 x² → eʸ·2x."
@@ -351,48 +351,48 @@
    "type": "mc",
    "q": "g(x) = sin(x²)·ln(5x)의 도함수는?",
    "choices": [
+    "2x cos(x²) ln(5x) + sin(x²)/x",
     "cos(x²)/(5x)",
     "cos(x²) ln(5x) + sin(x²)/(5x)",
-    "2x cos(x²) + 1/x",
-    "2x cos(x²) ln(5x) + sin(x²)/x"
+    "2x cos(x²) + 1/x"
    ],
-   "answer": 3,
+   "answer": 0,
    "explain": "곱의 미분 + 연쇄법칙. (ln 5x)′ = 5/(5x) = 1/x."
   },
   {
    "type": "mc",
    "q": "(√x)′는?",
    "choices": [
-    "2√x",
-    "1/(2√x)",
+    "√x/2",
     "1/√x",
-    "√x/2"
+    "1/(2√x)",
+    "2√x"
    ],
-   "answer": 1,
+   "answer": 2,
    "explain": "(x^(1/2))′ = (1/2)x^(−1/2)."
   },
   {
    "type": "mc",
    "q": "(x^α)′ = αx^(α−1)이 α가 실수일 때도 성립함을 보일 때 쓴 식은?",
    "choices": [
-    "x^α = e^(α ln x)",
-    "x^α = α ln x",
     "x^α = (eˣ)^α",
-    "x^α = ln(αx)"
+    "x^α = ln(αx)",
+    "x^α = α ln x",
+    "x^α = e^(α ln x)"
    ],
-   "answer": 0,
+   "answer": 3,
    "explain": "e^(α ln x)에 연쇄법칙."
   },
   {
    "type": "mc",
    "q": "y = ∛(2 − x²) 위 점 (1, 1)에서 접선의 기울기는?",
    "choices": [
-    "−1/3",
     "−2",
-    "2/3",
-    "−2/3"
+    "−2/3",
+    "−1/3",
+    "2/3"
    ],
-   "answer": 3,
+   "answer": 1,
    "explain": "(1/3)(1)^(−2/3)(−2) = −2/3."
   },
   {
@@ -400,21 +400,21 @@
    "q": "로그 미분법에서 g(x) = ln f(x)일 때 f′(x)는?",
    "choices": [
     "ln g′(x)",
-    "f(x)·g′(x)",
+    "g′(x)",
     "g′(x)/f(x)",
-    "g′(x)"
+    "f(x)·g′(x)"
    ],
-   "answer": 1,
+   "answer": 3,
    "explain": "g′ = f′/f → f′ = f·g′."
   },
   {
    "type": "mc",
    "q": "로피탈의 정리를 적용할 수 있는 극한의 꼴은?",
    "choices": [
-    "1/0",
     "0 × 1",
+    "∞ − ∞만",
     "0/0 또는 ∞/∞",
-    "∞ − ∞만"
+    "1/0"
    ],
    "answer": 2,
    "explain": "0/0, ∞/∞ 부정형."
@@ -424,11 +424,11 @@
    "q": "로피탈의 정리에서 하는 계산은?",
    "choices": [
     "f/g를 몫의 미분법으로 미분",
-    "분모만 미분",
+    "분자와 분모를 각각 미분",
     "분자만 미분",
-    "분자와 분모를 각각 미분"
+    "분모만 미분"
    ],
-   "answer": 3,
+   "answer": 1,
    "explain": "lim f′/g′을 구한다."
   },
   {
@@ -447,22 +447,22 @@
    "type": "mc",
    "q": "SymPy로 함수 f를 x에 대해 미분하는 명령은?",
    "choices": [
-    "sp.diff(f, x)",
-    "sp.limit(f, x)",
+    "sp.integrate(f, x)",
     "sp.solve(f, x)",
-    "sp.integrate(f, x)"
+    "sp.limit(f, x)",
+    "sp.diff(f, x)"
    ],
-   "answer": 0,
+   "answer": 3,
    "explain": "diff는 differentiation."
   },
   {
    "type": "mc",
    "q": "SymPy 음함수 미분에서 y를 x의 함수로 선언하는 코드는?",
    "choices": [
-    "y = sp.Eq(x)",
-    "y = sp.Function('y')(x)",
     "y = sp.diff(x)",
-    "y = sp.symbols('y')"
+    "y = sp.Function('y')(x)",
+    "y = sp.symbols('y')",
+    "y = sp.Eq(x)"
    ],
    "answer": 1,
    "explain": "Function으로 y(x)를 만든다."
@@ -471,12 +471,12 @@
    "type": "mc",
    "q": "SymPy에서 1/2을 0.5가 아닌 분수로 다루려면?",
    "choices": [
-    "float(1/2)",
-    "sp.Frac(1, 2)",
     "sp.Rational(1, 2)",
+    "sp.Frac(1, 2)",
+    "float(1/2)",
     "1/2"
    ],
-   "answer": 2,
+   "answer": 0,
    "explain": "Rational은 유리수를 정확히 표현."
   }
  ],

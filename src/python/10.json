@@ -6,16 +6,35 @@
   "pdf"
  ],
  "summary": [
-  "pandas는 파이썬으로 데이터를 분석할 때 사실상 표준으로 쓰이는 라이브러리. 금융회사에서 2008년에 내부용으로 만들어 2009년에 공개했다. 이후 배우는 통계·시각화 라이브러리도 대부분 pandas 위에서 동작한다.",
-  "장점: 리스트·딕셔너리로 for문을 돌리는 대신 명령 한두 줄로 데이터를 조작·분석. 행과 열로 된(스프레드시트형) 데이터 처리에 최적화. CSV뿐 아니라 Excel, SQL, HDF5 등 다양한 형식 지원. 결측치 처리, 다차원·시계열 데이터를 다루는 함수 제공.",
-  "외장 라이브러리이므로 설치가 필요하다: pip install pandas(PIP = Package Installer for Python). Colab에는 기본 설치되어 있고, 없으면 셀에서 !pip install pandas(느낌표는 '파이썬 밖에서 실행'). 이미 있으면 'Requirement already satisfied'.",
-  "pandas의 자료구조: 1차원 Series(엑셀의 열 하나, 보이지 않는 인덱스 0,1,2…가 있고 a,b,c처럼 직접 붙일 수도 있음), 2차원 DataFrame(Series를 묶은 테이블, 열 이름(레이블)과 행 인덱스를 가짐). 3차원 이상은 DataFrame을 여러 개 쓰는 방식으로 통합됐다.",
-  "DataFrame은 딕셔너리·리스트·NumPy 배열·다른 Series/DataFrame으로 만들 수 있다. 딕셔너리로 만들면 키가 열 이름, 값 리스트가 데이터가 되고 인덱스는 0부터 자동 부여. 열마다 자료형이 달라도 된다.",
-  "더 흔한 방법은 파일 읽기: pd.read_csv(\"sample_data/california_housing_test.csv\"). read_ 뒤에 excel, hdf, html, json, sql, xml 등 다양한 형식이 있다. 출력하면 앞뒤 5줄씩만 보여 주고, df.head()는 위에서 5개만 보여 준다. 캘리포니아 집값 데이터는 9개 열 × 3000행.",
-  "열 접근: df[\"median_income\"](딕셔너리처럼 대괄호, 권장). df.median_income도 되지만 열 이름에 빈칸이 있으면 안 되므로 대괄호 방식을 추천.",
-  "행 접근: df.loc[0], df.loc[0:4](loc는 끝값 포함 → 0~4, 5개), 여러 행은 리스트로 감싸 df.loc[[36, 49]]. df.loc[행, 열]처럼 쉼표 앞은 행 범위, 뒤는 열 조건. df.loc[:, \"median_income\"]는 df[\"median_income\"]와 같다.",
-  "조건 선택(필터링): df[df[\"median_income\"] >= 4]는 조건이 참인 행 전체(3000개 중 1159개). df.loc[조건, \"median_house_value\"]는 그 행들의 특정 열만. 조건 여러 개는 각 조건을 괄호로 감싸 &(and), |(or)로 결합.",
-  "iloc: i는 integer. 행과 열 모두 정수 순서(위치)로 접근하며 파이썬 리스트 슬라이싱처럼 끝값을 포함하지 않는다. df.iloc[:1500], df.iloc[1500:]로 반씩 나누면 두 번째 절반은 원래 인덱스 1500~2999를 유지. 열은 순서가 바뀔 수 있어 이름으로 접근하는 loc가 일반적."
+  "이번 강의: pandas 소개·설치 → 자료구조(Series·DataFrame) → DataFrame 만들기(딕셔너리, read_csv) → 열·행 접근(loc) → 조건 선택 → iloc.",
+  "pandas는 파이썬 데이터 분석의 사실상 표준 라이브러리. 금융회사에서 2008년 내부용으로 만들어 2009년에 공개했다.",
+  "이후 배우는 통계·시각화 라이브러리도 대부분 pandas 위에서 동작한다.",
+  "장점: 리스트·딕셔너리로 for문을 돌리는 대신 명령 한두 줄로 조작·분석. 행·열로 된 스프레드시트형 데이터에 최적화.",
+  "CSV뿐 아니라 Excel, SQL, HDF5 등 다양한 형식을 지원하고, 결측치 처리·다차원·시계열 데이터 함수도 제공.",
+  "외장 라이브러리라 설치 필요: pip install pandas. pip = Package Installer for Python.",
+  "Colab에는 기본 설치되어 있다. 셀에서는 !pip install pandas처럼 느낌표(!)를 붙여 '파이썬 밖(운영체제)에서 실행'. 이미 있으면 'Requirement already satisfied'.",
+  "import pandas as pd: pandas를 pd로 줄여 쓰는 관례. 예제 코드의 pd는 pandas.",
+  "Series: 1차원 데이터(엑셀의 열 하나). 보이지 않는 인덱스 0, 1, 2…가 있고 a, b, c처럼 직접 붙일 수도 있다. 자료형을 가진다.",
+  "DataFrame: Series를 묶은 2차원 테이블(엑셀 시트 하나). 열 이름(레이블)과 행 인덱스를 가진다.",
+  "3차원 이상은 별도 구조 대신 DataFrame을 여러 개 쓰는 방식으로 통합되었다.",
+  "DataFrame은 딕셔너리·리스트·NumPy 배열·다른 Series/DataFrame으로 만들 수 있다.",
+  "딕셔너리로 만들면 키가 열 이름, 값 리스트가 데이터가 되고, 인덱스는 0부터 자동 부여. 열마다 자료형이 달라도 된다.",
+  "더 흔한 방법은 파일 읽기: pd.read_csv('sample_data/california_housing_test.csv'). 데이터 처리의 출발점.",
+  "read_ 뒤에 excel, hdf, html, json, sql, xml 등을 붙여 다양한 형식을 읽는다.",
+  "DataFrame을 출력하면 앞뒤 5줄씩만 보여 준다. df.head()는 위에서 5개(숫자를 넣으면 그 개수).",
+  "캘리포니아 집값 테스트 데이터: 9개 열 × 3000행.",
+  "열 접근: df['median_income'](딕셔너리처럼 대괄호, 권장). df.median_income도 되지만 열 이름에 빈칸이 있으면 쓸 수 없다.",
+  "행 접근 loc: df.loc[0]은 0번 행, df.loc[0:4]는 끝값을 포함해 0~4번(5개).",
+  "여러 행은 리스트로 감싼다: df.loc[[36, 49]] (37등, 50등 → 인덱스 36, 49).",
+  "df.loc[행, 열]: 쉼표 앞은 행 범위, 뒤는 열. df.loc[:, 'median_income']은 df['median_income']과 같다.",
+  "조건 선택(불리언 인덱싱): df['median_income'] >= 4는 True/False 3000개짜리 Series. df[이 조건]은 True인 행 전체(1159행).",
+  "df.loc[조건, 'median_house_value']는 조건을 만족하는 행의 특정 열만 가져온다.",
+  "조건 여러 개: 각 조건을 괄호로 감싸고 &(그리고), |(또는)로 결합. 예) (df['median_income'] >= 4) & (df['median_house_value'] >= 250).",
+  "연습: 북동쪽 주택 → (df['longitude'] >= -118) & (df['latitude'] >= 34).",
+  "iloc의 i는 integer. 행·열 모두 정수 순서(위치)로 접근하며, 파이썬 슬라이싱처럼 끝값을 포함하지 않는다.",
+  "df.iloc[:1500]은 0~1499, df.iloc[1500:]는 원래 인덱스 1500~2999를 그대로 유지한다. df.iloc[:len(df)//2]처럼 길이로 계산해도 된다.",
+  "열은 순서가 바뀔 수 있어 열 이름으로 접근하는 loc를 일반적으로 쓴다.",
+  "강의 강조: pandas는 통계 공부하는 동안 계속 쓴다. 코드는 멈춰 놓고 직접 쳐 볼 것."
  ],
  "concepts": [
   {
@@ -92,24 +111,24 @@
    "type": "mc",
    "q": "Colab 셀에서 pandas를 설치하는 명령으로 알맞은 것은?",
    "choices": [
-    "import pandas",
     "!pip install pandas",
-    "pip.install(pandas)",
-    "install pandas"
+    "import pandas",
+    "install pandas",
+    "pip.install(pandas)"
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": "pip는 파이썬 명령이 아니므로 Colab에서는 앞에 !를 붙인다."
   },
   {
    "type": "mc",
    "q": "pandas에서 1차원 데이터를 담는 자료구조는?",
    "choices": [
+    "ndarray",
     "Panel",
-    "Series",
     "DataFrame",
-    "ndarray"
+    "Series"
    ],
-   "answer": 1,
+   "answer": 3,
    "explain": "Series는 1차원, DataFrame은 Series를 묶은 2차원 테이블."
   },
   {
@@ -122,46 +141,46 @@
    "type": "mc",
    "q": "df.loc[0:4]가 반환하는 행의 개수는?",
    "choices": [
-    "5개",
-    "오류",
     "4개",
-    "3개"
+    "오류",
+    "3개",
+    "5개"
    ],
-   "answer": 0,
+   "answer": 3,
    "explain": "loc는 끝값을 포함하므로 0, 1, 2, 3, 4 → 5개."
   },
   {
    "type": "mc",
    "q": "df.iloc[1:3]이 반환하는 행의 위치는?",
    "choices": [
-    "0, 1, 2",
+    "1, 2, 3",
     "2, 3",
-    "1, 2",
-    "1, 2, 3"
+    "0, 1, 2",
+    "1, 2"
    ],
-   "answer": 2,
+   "answer": 3,
    "explain": "iloc는 파이썬 리스트 슬라이싱처럼 끝값을 포함하지 않는다."
   },
   {
    "type": "mc",
    "q": "36번과 49번 행을 함께 선택하는 올바른 코드는?",
    "choices": [
-    "df[36, 49]",
-    "df.loc[36, 49]",
     "df.loc[[36, 49]]",
-    "df.iloc(36, 49)"
+    "df.iloc(36, 49)",
+    "df.loc[36, 49]",
+    "df[36, 49]"
    ],
-   "answer": 2,
+   "answer": 0,
    "explain": "여러 행은 리스트로 감싼다. 쉼표만 쓰면 '행, 열'로 해석된다."
   },
   {
    "type": "mc",
    "q": "median_income이 4 이상인 행들의 median_house_value만 보려면?",
    "choices": [
-    "df[\"median_income\" >= 4]",
-    "df.loc[df[\"median_income\"] >= 4, \"median_house_value\"]",
     "df.iloc[df[\"median_income\"] >= 4]",
-    "df.median_house_value >= 4"
+    "df.loc[df[\"median_income\"] >= 4, \"median_house_value\"]",
+    "df.median_house_value >= 4",
+    "df[\"median_income\" >= 4]"
    ],
    "answer": 1,
    "explain": "loc[조건, 열 이름] 형태로 조건과 열을 조합한다."
@@ -177,6 +196,136 @@
    "q": "열 이름에 빈칸이 있어도 df.열이름 방식으로 접근할 수 있다.",
    "answer": false,
    "explain": "빈칸이 있으면 점(.) 방식은 쓸 수 없어 df[\"열 이름\"]을 권장한다."
+  },
+  {
+   "type": "mc",
+   "q": "pandas를 pd라는 이름으로 불러오는 코드는?",
+   "choices": [
+    "import pandas as pd",
+    "import pd from pandas",
+    "pandas as pd",
+    "from pandas import pd"
+   ],
+   "answer": 0,
+   "explain": "import 모듈명 as 별칭 형식이다."
+  },
+  {
+   "type": "mc",
+   "q": "pd.read_csv()가 돌려주는 자료구조는?",
+   "choices": [
+    "Series",
+    "list",
+    "DataFrame",
+    "dict"
+   ],
+   "answer": 2,
+   "explain": "CSV 파일을 읽어 행·열로 된 DataFrame으로 만든다."
+  },
+  {
+   "type": "mc",
+   "q": "df['median_income'] >= 4 의 결과는?",
+   "choices": [
+    "조건을 만족하는 행만 담은 DataFrame",
+    "True/False 값으로 된 Series",
+    "조건을 만족하는 행의 개수",
+    "오류"
+   ],
+   "answer": 1,
+   "explain": "불리언 Series이며, 이것을 df[...]에 넣어야 행이 걸러진다."
+  },
+  {
+   "type": "mc",
+   "q": "pandas가 기본으로 다룰 수 있는 데이터 차원으로, 3차원 이상은 어떻게 처리하는가?",
+   "choices": [
+    "Series 하나에 모두 담는다",
+    "3차원 전용 Panel 자료구조를 쓴다",
+    "DataFrame을 여러 개 쓰는 방식으로 처리한다",
+    "pandas로는 다룰 수 없다"
+   ],
+   "answer": 2,
+   "explain": "강의에서 3차원 이상은 DataFrame 여러 개로 통합되었다고 설명했다."
+  }
+ ],
+ "cards": [
+  {
+   "f": "pandas의 위상",
+   "b": "파이썬 데이터 분석의 사실상 표준 라이브러리"
+  },
+  {
+   "f": "pandas 탄생",
+   "b": "금융회사에서 2008년 내부용 → 2009년 공개"
+  },
+  {
+   "f": "pip",
+   "b": "Package Installer for Python. pip install pandas"
+  },
+  {
+   "f": "Colab 셀에서 ! 의 의미",
+   "b": "파이썬 밖(운영체제 명령)으로 실행. !pip install pandas"
+  },
+  {
+   "f": "import pandas as pd",
+   "b": "pandas를 pd로 줄여 쓰는 관례"
+  },
+  {
+   "f": "Series",
+   "b": "1차원 데이터(엑셀의 열 하나), 인덱스와 자료형을 가짐"
+  },
+  {
+   "f": "DataFrame",
+   "b": "2차원 테이블. 열 이름(레이블)과 행 인덱스"
+  },
+  {
+   "f": "딕셔너리로 DataFrame을 만들면",
+   "b": "키 → 열 이름, 값 리스트 → 데이터, 인덱스 0부터 자동"
+  },
+  {
+   "f": "CSV를 DataFrame으로 읽기",
+   "b": "pd.read_csv('경로')"
+  },
+  {
+   "f": "df.head()",
+   "b": "위에서 5개 행"
+  },
+  {
+   "f": "캘리포니아 집값 테스트 데이터 크기",
+   "b": "3000행 × 9열"
+  },
+  {
+   "f": "열 접근 권장 방식",
+   "b": "df['열이름'] (df.열이름은 빈칸 있는 이름 불가)"
+  },
+  {
+   "f": "df.loc[0:4]의 행 수",
+   "b": "5개 (loc는 끝 포함)"
+  },
+  {
+   "f": "df.iloc[0:3]의 행",
+   "b": "0, 1, 2 (iloc는 끝 미포함)"
+  },
+  {
+   "f": "여러 행 선택",
+   "b": "df.loc[[36, 49]] (리스트로 감싸기)"
+  },
+  {
+   "f": "df.loc[:, 'median_income']",
+   "b": "df['median_income']과 같음"
+  },
+  {
+   "f": "df[df['median_income'] >= 4]",
+   "b": "조건이 True인 행 전체(1159행)"
+  },
+  {
+   "f": "pandas 조건 결합",
+   "b": "(조건1) & (조건2), (조건1) | (조건2)"
+  },
+  {
+   "f": "loc vs iloc",
+   "b": "loc: 레이블·조건 기반. iloc: 정수 위치 기반"
+  },
+  {
+   "f": "df.iloc[1500:]의 인덱스",
+   "b": "원래 인덱스 1500~2999 유지"
   }
  ]
 }
