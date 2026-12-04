@@ -1,0 +1,46 @@
+{
+  "no": 4,
+  "title": "다양한 자료형: 리스트·튜플·집합·딕셔너리",
+  "sources": ["transcript", "pdf"],
+  "summary": [
+    "리스트·튜플·집합·딕셔너리는 하나의 이름으로 여러 원소에 접근하는 컨테이너 자료형이다.",
+    "리스트 [ ]: mutable(변경 가능), sequential(순서·인덱스 있음). C의 배열과 달리 서로 다른 타입을 함께 저장할 수 있다. 인덱스는 0~n-1, 음수 인덱스(-1은 마지막 원소)도 허용.",
+    "슬라이싱 list[start:end:step]: start부터 end '바로 앞'까지. [:5], [5:], [2:5:2], [::-1](역순) 등.",
+    "튜플 ( ): immutable(변경 불가), sequential. 바꾸면 안 되는 값(원주율, 확정된 명단)에 사용. 함수는 count(), index()만. 값을 바꾸려면 리스트로 변환 → 수정 → 다시 튜플로. 패킹(mytuple = 1,2,3,4)과 언패킹(x,y,z,w = mytuple).",
+    "집합 { }: mutable, non-sequential(순서 없음), 중복 원소는 하나로 간주. 인덱스 접근 불가 → in 연산자로 포함 여부 확인. |(합집합), &(교집합), -(차집합), ^(대칭 차집합).",
+    "딕셔너리 {key: value}: 키-값 쌍, mutable, 순서 없음(인덱스 대신 키로 접근). 같은 키가 여러 번 나오면 마지막 값만 남는다. mydict['Jack'] = 'LA'로 추가."
+  ],
+  "concepts": [
+    {"term": "mutable / immutable", "desc": "저장된 값을 변경할 수 있으면 mutable(리스트, 집합, 딕셔너리), 없으면 immutable(튜플)."},
+    {"term": "sequential / non-sequential", "desc": "원소에 순서(인덱스)가 있으면 sequential(리스트, 튜플), 없으면 non-sequential(집합, 딕셔너리)."},
+    {"term": "음수 인덱스", "desc": "-1은 마지막 원소, -2는 그 앞. [1, \"Hello\", True, 3.14]에서 [-1]=3.14, [-4]=1."},
+    {"term": "append / extend / insert", "desc": "append(x): 맨 뒤에 원소 하나 추가. extend(list): 다른 리스트의 모든 원소를 뒤에 연결. insert(i, x): 인덱스 i 위치에 x를 넣고 뒤 원소는 한 칸씩 밀림."},
+    {"term": "remove / pop / del", "desc": "remove(x): 값 x인 첫 원소 제거. pop(i): i 위치 원소를 제거하고 반환. del my_list[1]: 인덱스 1 원소 삭제."},
+    {"term": "set의 remove vs discard", "desc": "remove는 없는 원소를 지우려 하면 KeyError, discard는 오류 없이 넘어간다. pop()은 임의의 원소를 제거·반환."},
+    {"term": "대칭 차집합 ^", "desc": "합집합에서 교집합을 뺀 것. {1,2,3,4} ^ {3,4,5,6} = {1,2,5,6}."},
+    {"term": "dict.get / pop / popitem / fromkeys", "desc": "get('키')는 키가 없으면 None, get('키', 0)은 기본값 0 반환. pop('키')는 없는 키면 오류, pop('키', 0)은 0. popitem()은 키-값 쌍을 제거·반환. dict.fromkeys(keys, 0)은 지정 키로 새 딕셔너리 생성."}
+  ],
+  "code": [
+    {"title": "슬라이싱 (강의자료)", "code": "mylist = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\nmylist[2:4]    # [2, 3]\nmylist[:5]     # [0, 1, 2, 3, 4]\nmylist[5:]     # [5, 6, 7, 8, 9]\nmylist[2:5:2]  # [2, 4]\nmylist[::-1]   # [9, 8, 7, ..., 0]"},
+    {"title": "리스트 함수 (강의자료)", "code": "my_list = [1, 2, 3, 4, 5]\nmy_list.insert(3, 10)   # [1, 2, 3, 10, 4, 5]\nmy_list = [1, 2, 3, 4, 5]\nmy_list.extend([6, 7, 8, 9])  # [1, ..., 9]"},
+    {"title": "튜플 (강의자료)", "code": "mytuple = (1, 1, 2, 2, 2, 3, 4, 5)\nmytuple.count(2)   # 3\nmytuple.index(1)   # 0\nmytuple.index(6)   # 오류\nmytuple[0] = 5     # 오류 (immutable)\nx, y, z, w = (1, 2, 3, 4)  # 언패킹"},
+    {"title": "집합 (강의자료)", "code": "set1 = {1, 2, 3, 4}; set2 = {3, 4, 5, 6}\nset1 | set2   # {1, 2, 3, 4, 5, 6}\nset1 & set2   # {3, 4}\nset1 - set2   # {1, 2}\nset1 ^ set2   # {1, 2, 5, 6}\n# 고유 단어 수\nlen(set(sentence.split()))"},
+    {"title": "딕셔너리 (강의자료)", "code": "mydict = {\"Tom\": \"New York\", \"Jane\": \"Chicago\", \"Tom\": \"Boston\"}\nprint(mydict[\"Tom\"])   # Boston (같은 키는 마지막 값)\nfruit = {'apple': 5, 'banana': 3, 'cherry': 8}\nfruit.get('orange')      # None\nfruit.get('orange', 0)   # 0\nfruit.pop('apple')       # 5"}
+  ],
+  "tips": [
+    "네 자료형을 [괄호 모양 / mutable 여부 / 순서 여부 / 인덱스 접근 가능 여부] 표로 정리해 두기.",
+    "슬라이싱은 end 바로 앞까지라는 점, 음수 인덱스와 [::-1]을 결과값으로 묻는 문제에 대비.",
+    "remove/discard, get/pop의 '없는 원소·키' 처리 차이."
+  ],
+  "quiz": [
+    {"type": "mc", "q": "다음 중 immutable(값 변경 불가)한 자료형은?", "choices": ["리스트", "튜플", "집합", "딕셔너리"], "answer": 1, "explain": "튜플만 immutable이다."},
+    {"type": "mc", "q": "mylist = [0,1,2,3,4,5,6,7,8,9]일 때 mylist[2:5:2]의 결과는?", "choices": ["[2, 3, 4]", "[2, 4]", "[2, 4, 6]", "[3, 5]"], "answer": 1, "explain": "인덱스 2부터 5 바로 앞까지 2칸씩: 2, 4."},
+    {"type": "mc", "q": "my_list = [1,2,3,4,5]에 my_list.insert(3, 10)을 하면?", "choices": ["[1, 2, 10, 3, 4, 5]", "[1, 2, 3, 10, 4, 5]", "[1, 2, 3, 4, 10, 5]", "[1, 2, 3, 10, 5]"], "answer": 1, "explain": "인덱스 3 위치에 10이 들어가고 4, 5는 한 칸씩 밀린다."},
+    {"type": "ox", "q": "집합은 순서가 없으므로 myset[0]처럼 인덱스로 원소에 접근할 수 없다.", "answer": true, "explain": "대신 in 연산자로 포함 여부를 확인한다."},
+    {"type": "mc", "q": "{1,2,3,4} ^ {3,4,5,6}의 결과는?", "choices": ["{3, 4}", "{1, 2}", "{1, 2, 5, 6}", "{1, 2, 3, 4, 5, 6}"], "answer": 2, "explain": "대칭 차집합 = 합집합 − 교집합."},
+    {"type": "ox", "q": "집합에서 discard()로 없는 원소를 제거하려 하면 KeyError가 발생한다.", "answer": false, "explain": "KeyError는 remove()에서 발생한다. discard()는 오류 없이 넘어간다."},
+    {"type": "mc", "q": "mydict = {\"Tom\": \"New York\", \"Jane\": \"Chicago\", \"Tom\": \"Boston\"}일 때 mydict[\"Tom\"]은?", "choices": ["New York", "Boston", "오류 발생", "['New York', 'Boston']"], "answer": 1, "explain": "같은 키가 여러 번 나오면 마지막 값만 남는다."},
+    {"type": "mc", "q": "fruit = {'apple': 5}일 때 fruit.get('orange', 0)의 결과는?", "choices": ["None", "0", "오류", "5"], "answer": 1, "explain": "키가 없으면 지정한 기본값 0을 반환한다."}
+  ],
+  "notes": "강의자료는 popitem()을 '임의의 키-값 쌍 제거'로 설명한다. 참고로 파이썬 3.7 이후 공식 문서 기준으로는 마지막에 추가된 쌍(LIFO)을 제거한다."
+}

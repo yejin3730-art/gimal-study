@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기말 공부방</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: calm, exact, a little exam-day tension
+   IDEA the OMR answer sheet: printed coloured grid, numbered rows, bubbles you fill with a black pen
+   PICTURE each subject is a 15-column answer strip; cells fill as lectures are read and quizzes are solved
+   COLOUR white paper, near-black pen, subject print colour (python red, math blue), highlighter yellow for the one thing to remember
+   TYPE Gothic A1 800 for titles, IBM Plex Sans KR for text, IBM Plex Mono for code
+   LAYOUT laptop: two answer strips stacked full width under the title; lecture view = sticky lecture rail + reading column. phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15161a);--ink:light-dark(#17181c,#ececef);--mute:light-dark(#5b5e66,#a3a6ad);--rule:light-dark(#e6e7ea,#2c2e34);--paper:light-dark(#fbfbfc,#1c1d22);--hl:light-dark(#ffe066,#6b5a12);--ok:light-dark(#13795b,#5fd3a3);--bad:light-dark(#c0392b,#ff8a7a);--c:light-dark(#d7263d,#ff6b7d);--tint:color-mix(in srgb,var(--c) 9%,var(--bg))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:"Gothic A1","IBM Plex Sans KR",sans-serif;letter-spacing:-.02em;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px);font-weight:800;text-wrap:balance}
+h2{font-size:22px;font-weight:800;margin:0 0 14px}
+h3{font-size:17px;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:2px solid var(--c)}
+.top .wrap{display:flex;align-items:center;gap:8px;min-height:56px;flex-wrap:wrap}
+.brand{font:800 19px "Gothic A1",sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--ink);display:inline-block}
+.nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
+.nav a[aria-current]{background:var(--tint);color:var(--c)}
+main.wrap{padding-top:32px;padding-bottom:64px}
+.lede{color:var(--mute);margin:10px 0 0;max-width:62ch}
+.strip{--tint:color-mix(in srgb,var(--c) 9%,var(--bg));border:2px solid var(--c);border-radius:6px;margin-top:22px;background:var(--bg)}
+.strip header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding:14px 16px;background:var(--tint);border-bottom:1px solid var(--c)}
+.strip header h2{margin:0;color:var(--c)}
+.strip header .stat{color:var(--mute);font-size:14px}
+.strip header .go{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--c);background:var(--bg);color:var(--c);font-weight:600;text-decoration:none;font-size:15px}
+.btn.fill{background:var(--c);color:#fff}
+.btn:focus-visible,.cell:focus-visible,.bub:focus-visible,.rail a:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(15,minmax(0,1fr))}
+.cell{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 2px 12px;text-decoration:none;border-right:1px solid color-mix(in srgb,var(--c) 35%,transparent);min-height:132px}
+.cell:last-child{border-right:0}
+.cell:hover{background:var(--tint)}
+.cell b{color:var(--c);font:700 15px "IBM Plex Mono",monospace}
+.cell .dot{width:22px;height:30px;border-radius:50%;border:1.5px solid var(--c);display:block}
+.cell .dot.on{background:var(--ink);border-color:var(--ink)}
+.cell .dot.half{background:linear-gradient(var(--bg) 50%,var(--ink) 50%);border-color:var(--ink)}
+.cell .pct{font:500 12px "IBM Plex Mono",monospace;color:var(--mute);white-space:nowrap}
+.cell .t{font-size:13px;line-height:1.3;color:var(--mute);text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;padding:0 2px}
+.cell.miss .dot{border-style:dashed}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:16px;border-radius:50%;border:1.5px solid var(--ink);display:inline-block}
+.resume{margin-top:22px;padding:14px 16px;background:var(--paper);border-left:4px solid var(--c);border-radius:4px}
+.rows{list-style:none;margin:18px 0 0;padding:0;border-top:2px solid var(--c)}
+.rows li{border-bottom:1px solid var(--rule)}
+.rows a{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 6px;text-decoration:none}
+.rows a:hover{background:var(--tint)}
+.rows .n{font:700 18px "IBM Plex Mono",monospace;color:var(--c)}
+.rows .s{font-size:13px;color:var(--mute);white-space:nowrap;text-align:right}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid var(--rule);color:var(--mute);margin-left:6px;white-space:nowrap;vertical-align:2px}
+.tag.warn{border-color:var(--c);color:var(--c)}
+.lec{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+.rail{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;border-top:2px solid var(--c);font-size:14px}
+.rail a{display:flex;gap:8px;padding:8px 6px;text-decoration:none;border-bottom:1px solid var(--rule);line-height:1.35}
+.rail a b{font-family:"IBM Plex Mono",monospace;color:var(--c);flex:none;width:2em}
+.rail a[aria-current]{background:var(--tint);font-weight:600}
+.crumb{font-size:14px;color:var(--mute);margin-bottom:8px}
+.crumb a{color:var(--c);text-decoration:none;font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.notice{margin-top:16px;padding:12px 14px;border:1.5px dashed var(--c);border-radius:6px;background:var(--tint);font-size:15px}
+section{margin-top:36px}
+section>h2{display:flex;align-items:center;gap:10px}
+section>h2::before{content:"";width:12px;height:16px;border-radius:50%;background:var(--c);flex:none}
+.sum{margin:0;padding-left:1.2em}
+.sum li{margin:0 0 10px;max-width:72ch}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0;border-top:1px solid var(--rule)}
+.terms div{padding:12px 14px 12px 0;border-bottom:1px solid var(--rule)}
+.terms dt{font-weight:700}
+.terms dd{margin:2px 0 0;color:var(--mute);font-size:15px}
+.code{margin:0 0 18px;border:1px solid var(--rule);border-radius:6px;background:var(--paper)}
+.code header{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border-bottom:1px solid var(--rule);font-size:14px;font-weight:600}
+.code header button{margin-left:auto;min-height:36px;padding:0 12px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);font-size:13px}
+pre{overflow-x:auto;margin:0;padding:14px;font:14px/1.6 "IBM Plex Mono",monospace;tab-size:4}
+.tips{margin:0;padding:0;list-style:none}
+.tips li{padding:8px 0 8px 28px;position:relative;max-width:72ch}
+.tips li::before{content:"";position:absolute;left:0;top:13px;width:18px;height:10px;background:var(--hl);transform:skewX(-12deg)}
+.q{padding:16px 0 18px;border-bottom:1px solid var(--rule)}
+.q p{margin:0 0 10px;font-weight:600;max-width:72ch}
+.q p b{font-family:"IBM Plex Mono",monospace;color:var(--c);margin-right:6px}
+.opts{display:grid;gap:6px}
+.bub{display:flex;align-items:center;gap:12px;min-height:44px;width:100%;text-align:left;padding:6px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg)}
+.bub:hover:not(:disabled){border-color:var(--c)}
+.bub i{flex:none;width:24px;height:32px;border-radius:50%;border:1.5px solid var(--c);display:grid;place-items:center;font:normal 600 13px "IBM Plex Mono",monospace;color:var(--c)}
+.bub:disabled{cursor:default}
+.bub.pick i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.bub.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--bg))}
+.bub.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--bg))}
+.ox{grid-template-columns:repeat(2,minmax(0,160px))}
+.ox .bub{justify-content:center}
+.ex{margin:10px 0 0;font-size:15px;padding:8px 12px;border-radius:6px;background:var(--paper)}
+.ex strong.ok{color:var(--ok)}
+.ex strong.no{color:var(--bad)}
+.score{position:sticky;top:58px;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 0;background:var(--bg);border-bottom:2px solid var(--c)}
+.score strong{font:700 22px "IBM Plex Mono",monospace;color:var(--c);white-space:nowrap}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px}
+.note{font-size:14px;color:var(--mute);border-top:1px solid var(--rule);padding-top:12px;max-width:80ch}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.steps li{counter-increment:s;padding:16px;border:1.5px solid var(--c);border-radius:6px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 14px "IBM Plex Mono",monospace;margin-bottom:10px}
+.foot{margin-top:56px;font-size:13px;color:var(--mute)}
+.load{padding:60px 0;color:var(--mute)}
+@media(max-width:999px){.lec{grid-template-columns:minmax(0,1fr)}.rail{display:none}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}.cell{border-bottom:1px solid color-mix(in srgb,var(--c) 35%,transparent);min-height:0}.cell:nth-child(5n){border-right:0}.cell .t{display:none}}
+@media(max-width:600px){.rows a{grid-template-columns:2.4em minmax(0,1fr)}.rows .s{grid-column:2;text-align:left}.strip header .go{margin-left:0}}
+@media(prefers-reduced-motion:no-preference){.bub i{transition:background .15s,color .15s}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<a class="brand" href="#home"><i></i>기말 공부방</a>
+<nav class="nav" id="nav"></nav>
+</div></div>
+<main class="wrap" id="app"><p class="load">강의 정리를 불러오는 중…</p></main>
+<script>
+{
+const app=document.getElementById('app'),nav=document.getElementById('nav');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='gimal-study-v1';
+let P={};
+try{P=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){P={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const rec=(s,n)=>((P[s]??={})[n]??={q:{}});
+let SUBS=[],DATA={},mock=null;
+const lecStat=(s,L)=>{const r=P[s]?.[L.no],qs=L.quiz||[],ans=r?Object.keys(r.q||{}).length:0;
+  let ok=0;for(const k in r?.q||{})if(isRight(qs[k],r.q[k]))ok++;
+  return{read:!!r?.read,ans,ok,total:qs.length,done:qs.length>0&&ans>=qs.length}};
+const isRight=(q,v)=>q&&(q.type==='ox'?v===(q.answer?1:0):v===q.answer);
+function setSub(s){const S=SUBS.find(x=>x.id===s);document.documentElement.style.setProperty('--c',S?`light-dark(${S.color},${S.dark})`:'')}
+function navHtml(cur){return SUBS.map(S=>`<a href="#${S.id}"${cur===S.id?' aria-current="page"':''}>${esc(S.short)}</a>`).join('')+`<a href="#method"${cur==='method'?' aria-current="page"':''}>공부 방법</a>`}
+function summary(S){const L=DATA[S.id].lectures;let read=0,ans=0,ok=0;for(const l of L){const t=lecStat(S.id,l);if(t.read)read++;ans+=t.ans;ok+=t.ok}
+  return{read,ans,ok,pct:ans?Math.round(ok/ans*100):null}}
+function home(){setSub(null);nav.innerHTML=navHtml('home');
+  const last=P._last;let resume='';
+  if(last){const S=SUBS.find(x=>x.id===last.s),L=S&&DATA[S.id].lectures.find(l=>l.no===last.n);
+    if(L)resume=`<div class="resume">이어서 공부하기: <a href="#${S.id}-${String(L.no).padStart(2,'0')}"><strong>${esc(S.name)} ${L.no}강 · ${esc(L.title)}</strong></a></div>`}
+  app.innerHTML=`<h1>기말 공부방</h1>
+<p class="lede">강의 전사본과 강의자료를 강의별로 정리했습니다. 칸을 눌러 요약을 읽고 퀴즈를 풀면 답안지가 채워집니다.</p>${resume}
+${SUBS.map(S=>{const m=summary(S);return `<div class="strip" style="--c:light-dark(${S.color},${S.dark})"><header><h2>${esc(S.name)}</h2>
+<span class="stat">${S.count}/${S.total}강 정리 · 읽음 ${m.read} · 퀴즈 ${m.ans}/${S.quizCount}문항${m.pct!=null?` · 정답률 ${m.pct}%`:''}</span>
+<span class="go"><a class="btn" href="#${S.id}">강의 목록</a><a class="btn fill" href="#${S.id}-mock">모의고사 25문항</a></span></header>
+<div class="grid">${DATA[S.id].lectures.map(L=>{const t=lecStat(S.id,L),miss=L.missing?' miss':'';
+  const dot=t.done?'on':(t.read||t.ans)?'half':'';
+  return `<a class="cell${miss}" href="#${S.id}-${String(L.no).padStart(2,'0')}" title="${L.no}강 ${esc(L.title)}"><b>${L.no}</b><span class="dot ${dot}"></span><span class="pct">${t.ans?Math.round(t.ok/t.total*100)+'%':'–'}</span><span class="t">${esc(L.title.split(/[:(]/)[0])}</span></a>`}).join('')}</div></div>`}).join('')}
+<div class="legend"><span><i></i>안 봄</span><span><i style="background:linear-gradient(transparent 50%,var(--ink) 50%)"></i>읽는 중</span><span><i style="background:var(--ink)"></i>퀴즈 완료</span><span><i style="border-style:dashed"></i>전사본 없음(강의자료로만 정리)</span></div>
+<p class="foot">진도와 퀴즈 기록은 이 브라우저에만 저장됩니다.</p>`}
+function subject(s){const S=SUBS.find(x=>x.id===s);setSub(s);nav.innerHTML=navHtml(s);const m=summary(S);
+  app.innerHTML=`<div class="crumb"><a href="#home">기말 공부방</a></div><h1>${esc(S.name)}</h1>
+<p class="lede">${S.total}강 중 ${S.count}강 정리 · 퀴즈 ${S.quizCount}문항 · 지금까지 ${m.ans}문항 풀이${m.pct!=null?`, 정답률 ${m.pct}%`:''}</p>
+<div class="meta"><a class="btn fill" href="#${s}-mock">모의고사 25문항</a></div>
+<ul class="rows">${DATA[s].lectures.map(L=>{const t=lecStat(s,L);return `<li><a href="#${s}-${String(L.no).padStart(2,'0')}"><span class="n">${String(L.no).padStart(2,'0')}</span><span>${esc(L.title)}${L.missing?'<span class="tag warn">전사본 없음</span>':''}</span><span class="s">${t.total?`퀴즈 ${t.ok}/${t.total}`:''}${t.read?' · 읽음':''}</span></a></li>`}).join('')}</ul>`}
+function quizHtml(qs,picked,prefix,hide){return qs.map((q,i)=>{const v=picked[i],has=v!==undefined&&!hide;
+  const ch=q.type==='ox'?['O','X']:q.choices,correct=q.type==='ox'?(q.answer?0:1):q.answer;
+  const opts=ch.map((c,j)=>{let cls='bub';if(hide&&j===v)cls+=' pick';if(has){if(j===v)cls+=' pick';if(j===correct)cls+=' right';else if(j===v)cls+=' wrong'}
+    return `<button class="${cls}" data-q="${i}" data-v="${j}"${has?' disabled':''}><i>${q.type==='ox'?c:j+1}</i>${q.type==='ox'?'':`<span>${esc(c)}</span>`}</button>`}).join('');
+  return `<div class="q" id="${prefix}${i}"><p><b>${i+1}</b>${q.lec?`<span class="tag">${q.lec}강</span> `:''}${esc(q.q)}</p><div class="opts${q.type==='ox'?' ox':''}">${opts}</div>${has?`<p class="ex"><strong class="${v===correct?'ok':'no'}">${v===correct?'정답':'오답'}</strong> · 답 ${q.type==='ox'?ch[correct]:correct+1+'번'}. ${esc(q.explain)}</p>`:''}</div>`}).join('')}
+function lecture(s,n){const S=SUBS.find(x=>x.id===s),Ls=DATA[s].lectures,L=Ls.find(l=>l.no===n);if(!L)return subject(s);
+  setSub(s);nav.innerHTML=navHtml(s);const r=rec(s,n);r.read=true;P._last={s,n};save();
+  const pad=x=>String(x).padStart(2,'0'),prev=Ls.find(l=>l.no===n-1),next=Ls.find(l=>l.no===n+1);
+  const t=lecStat(s,L);
+  app.innerHTML=`<div class="lec"><nav class="rail" aria-label="강의 목록">${Ls.map(l=>`<a href="#${s}-${pad(l.no)}"${l.no===n?' aria-current="page"':''}><b>${pad(l.no)}</b><span>${esc(l.title)}</span></a>`).join('')}</nav>
+<article><div class="crumb"><a href="#${s}">${esc(S.name)}</a> · ${n}강</div><h1>${esc(L.title)}</h1>
+<div class="meta">${(L.sources||[]).map(x=>`<span class="tag">${x==='pdf'?'강의자료 PDF':'강의 전사본'}</span>`).join('')}${(L.quiz||[]).length?`<a class="tag" href="#quiz" data-jump="quiz">퀴즈 ${L.quiz.length}문항</a>`:''}</div>
+${L.missing?`<div class="notice">${esc(L.missing)}</div>`:''}
+${L.summary?`<section><h2>핵심 요약</h2><ol class="sum">${L.summary.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>`:''}
+${L.concepts?.length?`<section><h2>개념 정리</h2><dl class="terms">${L.concepts.map(c=>`<div><dt>${esc(c.term)}</dt><dd>${esc(c.desc)}</dd></div>`).join('')}</dl></section>`:''}
+${L.code?.length?`<section><h2>${s==='math'?'예제 풀이·코드':'코드'}</h2>${L.code.map((c,i)=>`<div class="code"><header><span>${esc(c.title)}</span><button data-copy="${i}">복사</button></header><pre><code>${esc(c.code)}</code></pre></div>`).join('')}</section>`:''}
+${L.tips?.length?`<section><h2>시험 포인트</h2><ul class="tips">${L.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:''}
+${L.quiz?.length?`<section id="quiz"><h2>확인 퀴즈</h2><div class="score"><strong id="sc">${t.ok}/${t.total}</strong><span id="sct">${t.ans}문항 풀이</span><button class="btn" id="reset" style="margin-left:auto">다시 풀기</button></div><div id="qz">${quizHtml(L.quiz,r.q,'q')}</div></section>`:''}
+${L.notes?`<section><h2>참고·교정 메모</h2><p class="note">${esc(L.notes)}</p></section>`:''}
+<div class="pager">${prev?`<a class="btn" href="#${s}-${pad(prev.no)}">← ${prev.no}강</a>`:'<span></span>'}${next?`<a class="btn" href="#${s}-${pad(next.no)}">${next.no}강 →</a>`:`<a class="btn fill" href="#${s}-mock">모의고사 풀기</a>`}</div></article></div>`;
+  app.onclick=e=>{const b=e.target.closest('.bub');
+    if(b&&!b.disabled){r.q[b.dataset.q]=+b.dataset.v;save();refreshQuiz(L,r);return}
+    const c=e.target.closest('[data-copy]');if(c){navigator.clipboard?.writeText(L.code[c.dataset.copy].code).then(()=>{c.textContent='복사됨'},()=>{c.textContent='복사 안 됨'});return}
+    if(e.target.closest('#reset')){r.q={};save();refreshQuiz(L,r);return}
+    const j=e.target.closest('[data-jump]');if(j){e.preventDefault();document.getElementById(j.dataset.jump)?.scrollIntoView()}};
+  window.scrollTo(0,0)}
+function refreshQuiz(L,r){const y=window.scrollY;document.getElementById('qz').innerHTML=quizHtml(L.quiz,r.q,'q');
+  const t=lecStat(cur.s,L);document.getElementById('sc').textContent=`${t.ok}/${t.total}`;document.getElementById('sct').textContent=`${t.ans}문항 풀이`;window.scrollTo(0,y)}
+function startMock(s){const pool=[];for(const L of DATA[s].lectures)(L.quiz||[]).forEach(q=>pool.push({...q,lec:L.no}));
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  const by={};for(const q of pool)if(q.type==='mc')(by[q.lec]??=[]).push(q);const out=[],keys=Object.keys(by).sort(()=>Math.random()-.5);
+  while(out.length<25&&keys.some(k=>by[k].length))for(const k of keys){if(by[k].length&&out.length<25)out.push(by[k].pop())}
+  mock={s,qs:out.sort((a,b)=>a.lec-b.lec),ans:{},exam:mock?.exam??true,done:false}}
+function mockView(s){const S=SUBS.find(x=>x.id===s);setSub(s);nav.innerHTML=navHtml(s);if(!mock||mock.s!==s)startMock(s);
+  const draw=()=>{const hide=mock.exam&&!mock.done,n=Object.keys(mock.ans).length,ok=Object.entries(mock.ans).filter(([k,v])=>isRight(mock.qs[k],v)).length;
+    app.innerHTML=`<div class="crumb"><a href="#${s}">${esc(S.name)}</a> · 모의고사</div><h1>${esc(S.name)} 모의고사</h1>
+<p class="lede">실제 시험처럼 4지선다 25문항입니다. 전체 4지선다 문항에서 강의가 고르게 섞이도록 무작위로 뽑았습니다. ${mock.exam?'다 푼 뒤 채점하기를 누르면 정답과 해설이 나옵니다.':'고르는 즉시 채점됩니다.'} 틀린 문항은 강의 번호를 눌러 복습하세요.</p>
+<div class="meta"><button class="btn${mock.exam?' fill':''}" id="mExam">시험 모드</button><button class="btn${mock.exam?'':' fill'}" id="mNow">바로 채점 모드</button></div>
+<div class="score"><strong>${hide?n+'/'+mock.qs.length:ok+'/'+mock.qs.length}</strong><span>${hide?'문항 답함':`맞힘 · ${n}문항 풀이${n===mock.qs.length?` · 100점 환산 ${Math.round(ok/mock.qs.length*100)}점`:''}`}</span>${hide?'<button class="btn fill" id="grade">채점하기</button>':''}<button class="btn" id="again" style="margin-left:auto">새 문제 뽑기</button></div>
+${quizHtml(mock.qs,mock.ans,'m',hide).replace(/<span class="tag">(\d+)강<\/span>/g,(m,d)=>`<a class="tag" href="#${s}-${d.padStart(2,'0')}">${d}강</a>`)}`};
+  draw();app.onclick=e=>{const b=e.target.closest('.bub');
+    if(b&&!b.disabled){const y=window.scrollY;mock.ans[b.dataset.q]=+b.dataset.v;draw();window.scrollTo(0,y);return}
+    if(e.target.closest('#grade')){const left=mock.qs.length-Object.keys(mock.ans).length;const g=e.target.closest('#grade');if(left&&g.dataset.ok!=='1'){g.dataset.ok='1';g.textContent=`${left}문항 남음 · 그래도 채점`;return}mock.done=true;draw();window.scrollTo(0,0);return}
+    if(e.target.closest('#mExam')||e.target.closest('#mNow')){mock.exam=!!e.target.closest('#mExam');startMock(s);draw();return}
+    if(e.target.closest('#again')){startMock(s);draw();window.scrollTo(0,0)}};window.scrollTo(0,0)}
+function method(){setSub(null);nav.innerHTML=navHtml('method');app.onclick=null;
+  app.innerHTML=`<h1>공부 방법</h1><p class="lede">이 사이트는 강의 전사본과 강의자료 PDF만으로 정리했습니다. 아래 순서로 한 강씩 끝내면 답안지 칸이 까맣게 채워집니다.</p>
+<section><ol class="steps"><li><h3>핵심 요약 읽기</h3><p>강의 흐름대로 정리한 요약을 먼저 읽습니다. 모르는 용어는 바로 아래 개념 정리에서 확인합니다.</p></li>
+<li><h3>코드·예제 손으로 따라 하기</h3><p>파이썬은 코드를 복사해 Colab에서 실행하고, 수학은 예제 풀이를 가린 채 직접 풀어 본 뒤 맞춰 봅니다.</p></li>
+<li><h3>시험 포인트 확인</h3><p>강의에서 강조하거나 출제되기 쉬운 계산·구분을 노란 표시로 모았습니다.</p></li>
+<li><h3>확인 퀴즈 풀기</h3><p>OX와 4지선다로 바로 채점됩니다. 틀린 문항은 해설을 읽고 다시 풀기로 반복합니다.</p></li>
+<li><h3>과목 모의고사</h3><p>실제 시험과 같은 4지선다 25문항을 강의별로 고르게 뽑습니다. 시험 모드는 다 푼 뒤 한 번에 채점합니다. 틀린 문항의 강의 번호를 눌러 해당 강의로 돌아갑니다.</p></li></ol></section>
+<section><h2>자료에 대해</h2><p class="note">대학수학의이해 1·3·4강은 전사본이 없어 강의자료 PDF만으로 정리했고, 해당 칸은 점선으로 표시했습니다. 전사 과정의 오인식(예: 수혈→수열, 연세법칙→연쇄법칙)은 강의자료로 바로잡았으며, 바로잡은 내용은 각 강의 맨 아래 '참고·교정 메모'에 적어 두었습니다. 퀴즈는 강의 내용으로 만든 연습 문제이며 실제 시험 문제가 아닙니다.</p></section>`}
+let cur={};
+function route(){const h=decodeURIComponent(location.hash.slice(1))||'home';let m;app.onclick=null;
+  if(h==='method')method();
+  else if((m=h.match(/^([a-z0-9]+)-mock$/))&&DATA[m[1]]){cur={s:m[1]};mockView(m[1])}
+  else if((m=h.match(/^([a-z0-9]+)-(\d{1,2})$/))&&DATA[m[1]]){cur={s:m[1]};lecture(m[1],+m[2])}
+  else if(DATA[h]){cur={s:h};subject(h)}
+  else home();
+  document.title=(h==='home'?'':'')+'기말 공부방'}
+window.addEventListener('hashchange',route);
+fetch('data/subjects.json').then(r=>r.json()).then(async subs=>{SUBS=subs;
+  await Promise.all(subs.map(S=>fetch(`data/${S.id}.json`).then(r=>r.json()).then(d=>{DATA[S.id]=d})));route()})
+  .catch(()=>{app.innerHTML='<p class="load">자료를 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p>'});
+}
+</script>
+</body>
+</html>

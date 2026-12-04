@@ -1,0 +1,48 @@
+{
+  "no": 7,
+  "title": "클래스와 객체: 상속·오버라이딩·객체지향 4대 특징",
+  "sources": ["transcript", "pdf"],
+  "summary": [
+    "객체(object)는 여러 변수(속성)를 모아 하나의 개념을 표현한 것. 속성은 객체의 상태를 나타내고, 속성은 메서드(멤버 함수)를 통해서만 접근하도록 해 외부로부터 보호한다.",
+    "클래스는 class 키워드로 정의하고, 내부 변수는 self.x1처럼 self.를 붙인다. 생성자(constructor)는 __init__ 메서드로, 객체를 만들면서 매개변수를 받아 속성을 저장한다.",
+    "클래스는 정보가 담기지 않은 그릇이고, 정보를 담아 생성한 데이터 요소가 인스턴스(instance). 하나의 클래스로 여러 인스턴스를 만들 수 있다(rectangle1, rectangle2). 메서드 호출은 인스턴스.메서드().",
+    "상속(inheritance): 기존 객체를 기반으로 새 객체를 만든다. 파이썬·자바는 상속을 주는 쪽을 슈퍼 클래스, 받는 쪽을 서브 클래스라 부른다(C++은 부모/자식). class ColorRectangle(Rectangle): 처럼 괄호 안에 슈퍼 클래스를 쓰고, super().__init__(...)으로 슈퍼 클래스 생성자를 호출.",
+    "서브 클래스는 슈퍼 클래스의 메서드를 정의하지 않아도 그대로 쓸 수 있고(area, perimeter), 자신만의 새 메서드(which_color)를 추가할 수 있다.",
+    "메서드 오버라이딩: 슈퍼 클래스의 메서드와 같은 이름의 메서드를 서브 클래스에서 다시 정의. 호출 시 오버라이딩된 서브 클래스 메서드가 우선 실행되고, 없으면 슈퍼 클래스 메서드를 사용.",
+    "객체지향 4대 특징: 추상화(abstraction), 캡슐화(encapsulation), 상속(inheritance), 다형성(polymorphism)."
+  ],
+  "concepts": [
+    {"term": "생성자 __init__", "desc": "객체 생성과 동시에 매개변수를 받아 속성을 초기화하는 메서드. 이름이 make, produce 등 제각각이면 혼란스러우므로 __init__으로 통일."},
+    {"term": "self", "desc": "클래스 자신의 속성을 가리킨다. 메서드 안에서 self.x1처럼 써야 하며 빼면 오류."},
+    {"term": "클래스 vs 인스턴스", "desc": "Rectangle은 클래스(그릇), Rectangle(1,1,5,5)로 만든 rectangle1은 인스턴스."},
+    {"term": "super()", "desc": "서브 클래스에서 슈퍼 클래스의 메서드(생성자 등)를 호출할 때 사용."},
+    {"term": "메서드 오버라이딩", "desc": "같은 이름, 다른 역할. ColorRectangle의 area가 면적×2를 반환하면 crectangle1.area()는 32, perimeter는 슈퍼 클래스 것을 써서 16."},
+    {"term": "추상화", "desc": "여러 객체의 공통 속성을 추출해 일반화. 중요하지 않은 세부는 숨김(정보 은닉). 사각형들의 공통점: 꼭짓점 4개(x1~y4 8개 값), area()."},
+    {"term": "추상 클래스·추상 메서드", "desc": "from abc import ABC, abstractmethod. @abstractmethod로 선언하고 내용은 pass. 구현 없는 메서드이며, 상속받은 서브 클래스는 반드시 구현해야 한다(Shape → Circle, Rectangle의 area)."},
+    {"term": "캡슐화", "desc": "데이터와 그 데이터를 처리하는 메서드를 함께 묶고 필요한 부분만 공개. 데이터 무결성(integrity) 유지, 정보 은닉. 예) 고객은 서비스 센터만 상대한다."},
+    {"term": "접근 제어", "desc": "public: 어디서나 접근. private: 해당 클래스 내부에서만. protected: 해당 클래스와 상속받은 클래스에서. 파이썬은 self.__speed처럼 밑줄 두 개로 private 선언."},
+    {"term": "getter / setter", "desc": "private 속성의 값을 가져오는(get_speed) / 설정하는(set_speed) 메서드."},
+    {"term": "다형성", "desc": "같은 메서드가 클래스에 따라 다르게 동작(sound: 개 '멍멍', 고양이 '야옹', 소 '음메'). 실행 중 메서드 호출 시점에 결정되는 동적 바인딩."}
+  ],
+  "code": [
+    {"title": "클래스·생성자·메서드 (강의자료)", "code": "class Rectangle:\n    def __init__(self, x1, y1, x2, y2):\n        self.x1 = x1; self.y1 = y1\n        self.x2 = x2; self.y2 = y2\n    def area(self):\n        return (self.x2 - self.x1) * (self.y2 - self.y1)\n    def perimeter(self):\n        return 2 * ((self.x2 - self.x1) + (self.y2 - self.y1))\n\nrectangle1 = Rectangle(1, 1, 5, 5)   # area 16, perimeter 16\nrectangle2 = Rectangle(3, 3, 6, 6)   # area 9,  perimeter 12"},
+    {"title": "상속·오버라이딩 (강의자료)", "code": "class ColorRectangle(Rectangle):\n    def __init__(self, x1, y1, x2, y2, color):\n        super().__init__(x1, y1, x2, y2)\n        self.color = color\n    def area(self):                 # 오버라이딩\n        return 2*(self.x2 - self.x1) * (self.y2 - self.y1)\n    def which_color(self, x, y):    # 새 메서드\n        if (self.x1 < x and x < self.x2 and self.y1 < y and y < self.y2):\n            return self.color\n        else:\n            return \"No color\"\n\nc = ColorRectangle(1, 1, 5, 5, \"Red\")\nc.area()            # 32\nc.perimeter()       # 16 (슈퍼 클래스 메서드)\nc.which_color(3, 3) # Red\nc.which_color(6, 6) # No color"},
+    {"title": "추상 클래스 (강의자료)", "code": "from abc import ABC, abstractmethod\nimport math\nclass Shape(ABC):\n    @abstractmethod\n    def area(self):\n        pass\nclass Circle(Shape):\n    def __init__(self, radius):\n        self.radius = radius\n    def area(self):\n        return math.pi * self.radius ** 2"},
+    {"title": "캡슐화: getter/setter (강의자료)", "code": "class Car:\n    def __init__(self, speed=0):\n        self.__speed = speed      # private\n    def get_speed(self):\n        return self.__speed\n    def set_speed(self, speed):\n        self.__speed = speed"}
+  ],
+  "tips": [
+    "객체지향 4대 특징(추상화·캡슐화·상속·다형성)의 정의와 예시를 짝지어 기억.",
+    "클래스/인스턴스, 슈퍼/서브 클래스 용어 구분.",
+    "오버라이딩된 메서드와 상속만 받은 메서드가 섞인 코드의 출력값(32, 16, Red, No color) 예측."
+  ],
+  "quiz": [
+    {"type": "mc", "q": "파이썬 클래스에서 생성자 역할을 하는 메서드 이름은?", "choices": ["make", "__init__", "self", "super"], "answer": 1, "explain": "__init__이 생성자 함수다."},
+    {"type": "ox", "q": "하나의 클래스로부터 여러 개의 인스턴스를 만들 수 있다.", "answer": true, "explain": "Rectangle 클래스로 rectangle1, rectangle2를 만든 예."},
+    {"type": "mc", "q": "ColorRectangle이 area를 '면적×2'로 오버라이딩했다. ColorRectangle(1,1,5,5,\"Red\").area()의 결과는?", "choices": ["16", "32", "8", "오류"], "answer": 1, "explain": "(5-1)×(5-1)=16, 오버라이딩된 메서드가 ×2 → 32."},
+    {"type": "mc", "q": "같은 메서드가 클래스에 따라 다르게 동작하도록 하는 객체지향 특징은?", "choices": ["추상화", "캡슐화", "상속", "다형성"], "answer": 3, "explain": "다형성(polymorphism): sound()가 개·고양이·소에서 다르게 동작."},
+    {"type": "mc", "q": "고객이 회사 내부 부서가 아닌 서비스 센터만 상대하는 것에 비유된 특징은?", "choices": ["캡슐화", "상속", "다형성", "추상화"], "answer": 0, "explain": "필요한 부분만 공개하고 나머지는 감추는 캡슐화."},
+    {"type": "ox", "q": "추상 메서드를 상속받은 서브 클래스는 그 메서드를 구현하지 않고 그대로 다시 물려줄 수 있다.", "answer": false, "explain": "파이썬에서는 상속받은 추상 메서드를 반드시 구현해야 한다고 강의에서 설명."},
+    {"type": "mc", "q": "해당 클래스와 그 클래스를 상속받은 클래스에서만 접근 가능한 접근 제어는?", "choices": ["public", "private", "protected", "global"], "answer": 2, "explain": "protected."},
+    {"type": "mc", "q": "서브 클래스에서 슈퍼 클래스의 생성자를 호출하는 코드는?", "choices": ["self.__init__()", "super().__init__(...)", "Rectangle.make()", "parent()"], "answer": 1, "explain": "super().__init__(x1, y1, x2, y2)."}
+  ]
+}
