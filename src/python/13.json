@@ -1,56 +1,188 @@
 {
-  "no": 13,
-  "title": "파이썬 통계 라이브러리: NumPy·SciPy·statsmodels",
-  "sources": ["transcript", "pdf"],
-  "summary": [
-    "리스트·반복문으로 선형대수나 정규분포를 직접 구현할 수도 있지만, 많이 쓰는 기능은 이미 누군가 만들어 무료 오픈소스 라이브러리로 공개해 두었으므로 그것을 쓴다.",
-    "NumPy: 수치 계산 라이브러리. 다차원 배열 객체와 이를 다루는 도구, 선형대수 연산, 난수 생성, 기본 통계 연산을 제공. 데이터 규모가 커지면(수백만 개) 파이썬 기본 자료구조보다 훨씬 빠르다. 수리와 통계 사이의 라이브러리.",
-    "SciPy: Science + Python. 과학·수학·공학 계산용 오픈소스 라이브러리로 optimize(최적화), interpolate(보간), signal(신호처리, 시계열 스무딩), linalg(선형대수), sparse(희소행렬, 추천 시스템), stats(통계), spatial(공간 데이터) 등 서브 모듈로 구성. 내부적으로 NumPy를 사용한다.",
-    "pandas: 데이터 처리·분석의 기반. 다른 통계 라이브러리들도 데이터를 pandas DataFrame으로 다루는 경우가 많아, DataFrame은 파이썬 데이터 생태계의 기본 자료구조라 할 수 있다.",
-    "statsmodels: 통계 모델(선형회귀, 로지스틱 회귀 등 학부 과정의 모형)을 모아 둔 라이브러리. 코드 두세 줄로 모델 정의·적합·요약·예측·검정이 가능하고, 결과 보고서(summary)가 R처럼 한눈에 보인다. SciPy보다 한 단계 추상화 수준이 높다(NumPy·SciPy·pandas에 의존).",
-    "Matplotlib은 저수준(세부까지 직접 조작 가능하지만 직접 책임져야 함), Seaborn은 고수준(Matplotlib 위에서 템플릿처럼 쉽게, 특히 다변량 시각화에 유리). 저수준·고수준은 품질이 아니라 추상화 정도를 말한다.",
-    "SciPy는 보통 통째로 import하지 않고 from scipy import stats처럼 필요한 서브 모듈만 불러온다. Colab에는 기본 설치되어 있고, 없으면 !pip install scipy.",
-    "stats.describe(df): pandas describe는 텍스트로만 나오지만 SciPy는 DescribeResult 객체(nobs, minmax, mean, variance, skewness, kurtosis)를 돌려주어 desc.mean[0]처럼 값을 변수로 꺼내 쓸 수 있다.",
-    "확률분포: stats.norm()은 인자를 안 주면 표준정규분포. rvs(난수), pdf(확률밀도), cdf(누적분포), sf(1−CDF), ppf(CDF의 역함수, 분위수), isf, stats(평균·분산·왜도·첨도), moment. stats.norm().cdf([-1, 0, 1])은 약 0.159, 0.5, 0.841. t분포는 stats.t로 바꾸면 된다.",
-    "검정: stats.shapiro(df['median_house_value'].sample(500))로 정규성 검정(Shapiro-Wilk), stats.ttest_1samp(df['median_house_value'], 200000)으로 단일표본 t검정. 결과는 통계량(statistic)과 p값(pvalue).",
-    "SciPy optimize.curve_fit: 모델 함수를 직접 정의한 뒤 x, y 데이터를 넣으면 파라미터(a, b)를 찾아 준다. 어떤 모델이든 적합할 수 있지만 단순한 선형 모델도 직접 정의해야 하고 결과 해석이 번거롭다.",
-    "statsmodels 선형회귀 절차: 모델 생성 → 모델 적합 → 결과 요약. X = sm.add_constant(X)로 상수항 추가(빠뜨리면 결과가 이상해짐) → sm.OLS(y, X).fit() → summary()로 R², 계수, p값, 신뢰구간 확인 → predict()로 새 입력값 예측.",
-    "결과 해석: median_income이 한 단위 오를 때 집값이 약 4만 달러 오르며 p값이 매우 작아 선형관계가 있지만, R²로 보아 median_income만으로는 집값의 절반 정도만 설명된다. 예측: 중위소득 2.5 → 약 15만 달러, 6.5 → 약 31만 달러."
-  ],
-  "concepts": [
-    {"term": "NumPy", "desc": "다차원 배열 기반 고성능 수치 계산. 선형대수, 난수, 기본 통계."},
-    {"term": "SciPy", "desc": "과학·수학·공학 계산. stats, optimize, interpolate, signal, linalg, sparse, spatial 등 서브 모듈."},
-    {"term": "statsmodels", "desc": "통계 모델 정의·적합·요약·예측·검정을 간편하게. 보통 import statsmodels.api as sm."},
-    {"term": "저수준 vs 고수준", "desc": "저수준: 세부 조작 가능하지만 직접 다 지정해야 함(Matplotlib). 고수준: 추상화되어 쉽게 사용(Seaborn, statsmodels)."},
-    {"term": "보간(interpolation)", "desc": "두 지점의 값(예: 미세먼지 농도)으로 그 사이의 값을 채워 넣는 것."},
-    {"term": "희소행렬(sparse array)", "desc": "대부분이 비어 있는 행렬(사용자×품목 구매 이력 등)."},
-    {"term": "stats.describe", "desc": "DescribeResult 객체(nobs, minmax, mean, variance, skewness, kurtosis)를 반환해 값을 바로 꺼내 쓸 수 있다."},
-    {"term": "rvs / pdf / cdf / ppf / sf", "desc": "난수 생성 / 확률밀도함수 / 누적분포함수 / CDF의 역함수(분위수) / 생존함수(1−CDF)."},
-    {"term": "shapiro / ttest_1samp", "desc": "Shapiro-Wilk 정규성 검정 / 단일표본 t검정. 통계량과 p값을 돌려준다."},
-    {"term": "curve_fit", "desc": "scipy.optimize. 직접 정의한 모델의 파라미터를 데이터에 맞춰 추정."},
-    {"term": "add_constant / OLS / fit / summary / predict", "desc": "statsmodels 선형회귀의 상수항 추가 / 최소제곱 모델 / 적합 / 결과 보고서 / 예측."}
-  ],
-  "code": [
-    {"title": "SciPy 기술통계 (강의 실습)", "code": "import pandas as pd\nfrom scipy import stats\ndf = pd.read_csv('/content/sample_data/california_housing_test.csv')\n\ndf.describe()              # pandas: 텍스트 표\ndesc = stats.describe(df)  # SciPy: DescribeResult 객체\nprint(desc.nobs)           # 3000\nprint(desc.mean)           # 열별 평균 배열\nprint(desc.mean[0])        # longitude 평균 ≈ -119.6"},
-    {"title": "확률분포와 검정 (강의 실습)", "code": "norm = stats.norm()             # 표준정규분포\nnorm.cdf([-1, 0, 1])            # 약 [0.159, 0.5, 0.841]\nnorm.rvs(size=1000)             # 난수 1000개\n\nshapiro = stats.shapiro(df['median_house_value'].sample(500))\nprint(shapiro.statistic, shapiro.pvalue)\n\nt_test = stats.ttest_1samp(df['median_house_value'], 200000)\nprint(t_test)                   # 통계량, p값"},
-    {"title": "statsmodels 선형회귀 (강의 실습)", "code": "import statsmodels.api as sm\nX = df['median_income']           # 독립변수\ny = df['median_house_value']      # 종속변수\nX = sm.add_constant(X)            # 상수항 추가 (빠뜨리면 안 됨)\nmodel = sm.OLS(y, X).fit()\nprint(model.summary())            # R², 계수, p값, 신뢰구간\n\nnew_input = pd.DataFrame({'const': [1, 1, 1],\n                          'median_income': [2.5, 4.5, 6.5]})\nmodel.predict(new_input)          # 약 15만 ~ 31만 달러"}
-  ],
-  "tips": [
-    "NumPy·SciPy·pandas·statsmodels·Matplotlib·Seaborn 각각의 역할과 관계(누가 누구 위에서 동작하는지).",
-    "SciPy(범용, 결과는 통계량·p값)와 statsmodels(통계 모델 특화, summary 보고서) 비교.",
-    "확률분포 메서드 이름(rvs, pdf, cdf, ppf, sf)과 의미.",
-    "statsmodels 절차: add_constant → OLS → fit → summary → predict."
-  ],
-  "quiz": [
-    {"type": "mc", "q": "다차원 배열 객체를 기반으로 고성능 수치 계산을 제공하는 라이브러리는?", "choices": ["NumPy", "Seaborn", "statsmodels", "os"], "answer": 0, "explain": "NumPy는 수치 계산 라이브러리이며 SciPy도 내부적으로 NumPy를 사용한다."},
-    {"type": "mc", "q": "SciPy에서 통계 관련 기능이 모여 있는 서브 모듈은?", "choices": ["optimize", "stats", "signal", "sparse"], "answer": 1, "explain": "from scipy import stats로 불러온다."},
-    {"type": "mc", "q": "확률분포 객체에서 누적분포함수 값을 구하는 메서드는?", "choices": ["pdf", "rvs", "cdf", "ppf"], "answer": 2, "explain": "cdf: Cumulative Distribution Function."},
-    {"type": "mc", "q": "stats.norm().cdf(0)의 값은?", "choices": ["0", "0.5", "1", "0.159"], "answer": 1, "explain": "표준정규분포에서 0까지의 누적 확률은 50%."},
-    {"type": "mc", "q": "CDF의 역함수로 분위수를 구할 때 쓰는 메서드는?", "choices": ["sf", "ppf", "pdf", "moment"], "answer": 1, "explain": "ppf: Percent Point Function (Inverse of CDF)."},
-    {"type": "mc", "q": "Shapiro-Wilk 검정의 목적은?", "choices": ["두 집단 평균 비교", "정규성 검정", "독립성 검정", "회귀계수 추정"], "answer": 1, "explain": "데이터가 정규분포를 따르는지 검정한다."},
-    {"type": "ox", "q": "statsmodels로 선형회귀를 할 때 sm.add_constant로 상수항을 추가하지 않으면 절편 없는 모델이 되어 결과가 달라진다.", "answer": true, "explain": "강의에서 상수항을 빠뜨려 이상한 결과가 나온 뒤 add_constant로 고쳤다."},
-    {"type": "mc", "q": "statsmodels에서 R², 계수, p값, 신뢰구간을 한 번에 보여 주는 메서드는?", "choices": ["describe()", "summary()", "info()", "predict()"], "answer": 1, "explain": "fit()으로 적합한 결과에 summary()를 호출한다."},
-    {"type": "ox", "q": "프로그래밍에서 '저수준 라이브러리'는 품질이 낮다는 뜻이다.", "answer": false, "explain": "추상화 정도를 말한다. 저수준은 세부까지 직접 조작할 수 있지만 직접 다 지정해야 한다."}
-  ],
-  "notes": "강의에서는 cdf(-1)을 15.86%라고 말했는데, 표준정규분포의 실제 값은 약 0.1587(15.87%)이다."
+ "no": 13,
+ "title": "파이썬 통계 라이브러리: NumPy·SciPy·statsmodels",
+ "sources": [
+  "transcript",
+  "pdf"
+ ],
+ "summary": [
+  "리스트·반복문으로 선형대수나 정규분포를 직접 구현할 수도 있지만, 많이 쓰는 기능은 이미 누군가 만들어 무료 오픈소스 라이브러리로 공개해 두었으므로 그것을 쓴다.",
+  "NumPy: 수치 계산 라이브러리. 다차원 배열 객체와 이를 다루는 도구, 선형대수 연산, 난수 생성, 기본 통계 연산을 제공. 데이터 규모가 커지면(수백만 개) 파이썬 기본 자료구조보다 훨씬 빠르다. 수리와 통계 사이의 라이브러리.",
+  "SciPy: Science + Python. 과학·수학·공학 계산용 오픈소스 라이브러리로 optimize(최적화), interpolate(보간), signal(신호처리, 시계열 스무딩), linalg(선형대수), sparse(희소행렬, 추천 시스템), stats(통계), spatial(공간 데이터) 등 서브 모듈로 구성. 내부적으로 NumPy를 사용한다.",
+  "pandas: 데이터 처리·분석의 기반. 다른 통계 라이브러리들도 데이터를 pandas DataFrame으로 다루는 경우가 많아, DataFrame은 파이썬 데이터 생태계의 기본 자료구조라 할 수 있다.",
+  "statsmodels: 통계 모델(선형회귀, 로지스틱 회귀 등 학부 과정의 모형)을 모아 둔 라이브러리. 코드 두세 줄로 모델 정의·적합·요약·예측·검정이 가능하고, 결과 보고서(summary)가 R처럼 한눈에 보인다. SciPy보다 한 단계 추상화 수준이 높다(NumPy·SciPy·pandas에 의존).",
+  "Matplotlib은 저수준(세부까지 직접 조작 가능하지만 직접 책임져야 함), Seaborn은 고수준(Matplotlib 위에서 템플릿처럼 쉽게, 특히 다변량 시각화에 유리). 저수준·고수준은 품질이 아니라 추상화 정도를 말한다.",
+  "SciPy는 보통 통째로 import하지 않고 from scipy import stats처럼 필요한 서브 모듈만 불러온다. Colab에는 기본 설치되어 있고, 없으면 !pip install scipy.",
+  "stats.describe(df): pandas describe는 텍스트로만 나오지만 SciPy는 DescribeResult 객체(nobs, minmax, mean, variance, skewness, kurtosis)를 돌려주어 desc.mean[0]처럼 값을 변수로 꺼내 쓸 수 있다.",
+  "확률분포: stats.norm()은 인자를 안 주면 표준정규분포. rvs(난수), pdf(확률밀도), cdf(누적분포), sf(1−CDF), ppf(CDF의 역함수, 분위수), isf, stats(평균·분산·왜도·첨도), moment. stats.norm().cdf([-1, 0, 1])은 약 0.159, 0.5, 0.841. t분포는 stats.t로 바꾸면 된다.",
+  "검정: stats.shapiro(df['median_house_value'].sample(500))로 정규성 검정(Shapiro-Wilk), stats.ttest_1samp(df['median_house_value'], 200000)으로 단일표본 t검정. 결과는 통계량(statistic)과 p값(pvalue).",
+  "SciPy optimize.curve_fit: 모델 함수를 직접 정의한 뒤 x, y 데이터를 넣으면 파라미터(a, b)를 찾아 준다. 어떤 모델이든 적합할 수 있지만 단순한 선형 모델도 직접 정의해야 하고 결과 해석이 번거롭다.",
+  "statsmodels 선형회귀 절차: 모델 생성 → 모델 적합 → 결과 요약. X = sm.add_constant(X)로 상수항 추가(빠뜨리면 결과가 이상해짐) → sm.OLS(y, X).fit() → summary()로 R², 계수, p값, 신뢰구간 확인 → predict()로 새 입력값 예측.",
+  "결과 해석: median_income이 한 단위 오를 때 집값이 약 4만 달러 오르며 p값이 매우 작아 선형관계가 있지만, R²로 보아 median_income만으로는 집값의 절반 정도만 설명된다. 예측: 중위소득 2.5 → 약 15만 달러, 6.5 → 약 31만 달러."
+ ],
+ "concepts": [
+  {
+   "term": "NumPy",
+   "desc": "다차원 배열 기반 고성능 수치 계산. 선형대수, 난수, 기본 통계."
+  },
+  {
+   "term": "SciPy",
+   "desc": "과학·수학·공학 계산. stats, optimize, interpolate, signal, linalg, sparse, spatial 등 서브 모듈."
+  },
+  {
+   "term": "statsmodels",
+   "desc": "통계 모델 정의·적합·요약·예측·검정을 간편하게. 보통 import statsmodels.api as sm."
+  },
+  {
+   "term": "저수준 vs 고수준",
+   "desc": "저수준: 세부 조작 가능하지만 직접 다 지정해야 함(Matplotlib). 고수준: 추상화되어 쉽게 사용(Seaborn, statsmodels)."
+  },
+  {
+   "term": "보간(interpolation)",
+   "desc": "두 지점의 값(예: 미세먼지 농도)으로 그 사이의 값을 채워 넣는 것."
+  },
+  {
+   "term": "희소행렬(sparse array)",
+   "desc": "대부분이 비어 있는 행렬(사용자×품목 구매 이력 등)."
+  },
+  {
+   "term": "stats.describe",
+   "desc": "DescribeResult 객체(nobs, minmax, mean, variance, skewness, kurtosis)를 반환해 값을 바로 꺼내 쓸 수 있다."
+  },
+  {
+   "term": "rvs / pdf / cdf / ppf / sf",
+   "desc": "난수 생성 / 확률밀도함수 / 누적분포함수 / CDF의 역함수(분위수) / 생존함수(1−CDF)."
+  },
+  {
+   "term": "shapiro / ttest_1samp",
+   "desc": "Shapiro-Wilk 정규성 검정 / 단일표본 t검정. 통계량과 p값을 돌려준다."
+  },
+  {
+   "term": "curve_fit",
+   "desc": "scipy.optimize. 직접 정의한 모델의 파라미터를 데이터에 맞춰 추정."
+  },
+  {
+   "term": "add_constant / OLS / fit / summary / predict",
+   "desc": "statsmodels 선형회귀의 상수항 추가 / 최소제곱 모델 / 적합 / 결과 보고서 / 예측."
+  }
+ ],
+ "code": [
+  {
+   "title": "SciPy 기술통계 (강의 실습)",
+   "code": "import pandas as pd\nfrom scipy import stats\ndf = pd.read_csv('/content/sample_data/california_housing_test.csv')\n\ndf.describe()              # pandas: 텍스트 표\ndesc = stats.describe(df)  # SciPy: DescribeResult 객체\nprint(desc.nobs)           # 3000\nprint(desc.mean)           # 열별 평균 배열\nprint(desc.mean[0])        # longitude 평균 ≈ -119.6"
+  },
+  {
+   "title": "확률분포와 검정 (강의 실습)",
+   "code": "norm = stats.norm()             # 표준정규분포\nnorm.cdf([-1, 0, 1])            # 약 [0.159, 0.5, 0.841]\nnorm.rvs(size=1000)             # 난수 1000개\n\nshapiro = stats.shapiro(df['median_house_value'].sample(500))\nprint(shapiro.statistic, shapiro.pvalue)\n\nt_test = stats.ttest_1samp(df['median_house_value'], 200000)\nprint(t_test)                   # 통계량, p값"
+  },
+  {
+   "title": "statsmodels 선형회귀 (강의 실습)",
+   "code": "import statsmodels.api as sm\nX = df['median_income']           # 독립변수\ny = df['median_house_value']      # 종속변수\nX = sm.add_constant(X)            # 상수항 추가 (빠뜨리면 안 됨)\nmodel = sm.OLS(y, X).fit()\nprint(model.summary())            # R², 계수, p값, 신뢰구간\n\nnew_input = pd.DataFrame({'const': [1, 1, 1],\n                          'median_income': [2.5, 4.5, 6.5]})\nmodel.predict(new_input)          # 약 15만 ~ 31만 달러"
+  }
+ ],
+ "tips": [
+  "NumPy·SciPy·pandas·statsmodels·Matplotlib·Seaborn 각각의 역할과 관계(누가 누구 위에서 동작하는지).",
+  "SciPy(범용, 결과는 통계량·p값)와 statsmodels(통계 모델 특화, summary 보고서) 비교.",
+  "확률분포 메서드 이름(rvs, pdf, cdf, ppf, sf)과 의미.",
+  "statsmodels 절차: add_constant → OLS → fit → summary → predict."
+ ],
+ "quiz": [
+  {
+   "type": "mc",
+   "q": "다차원 배열 객체를 기반으로 고성능 수치 계산을 제공하는 라이브러리는?",
+   "choices": [
+    "statsmodels",
+    "Seaborn",
+    "NumPy",
+    "os"
+   ],
+   "answer": 2,
+   "explain": "NumPy는 수치 계산 라이브러리이며 SciPy도 내부적으로 NumPy를 사용한다."
+  },
+  {
+   "type": "mc",
+   "q": "SciPy에서 통계 관련 기능이 모여 있는 서브 모듈은?",
+   "choices": [
+    "optimize",
+    "signal",
+    "stats",
+    "sparse"
+   ],
+   "answer": 2,
+   "explain": "from scipy import stats로 불러온다."
+  },
+  {
+   "type": "mc",
+   "q": "확률분포 객체에서 누적분포함수 값을 구하는 메서드는?",
+   "choices": [
+    "ppf",
+    "cdf",
+    "pdf",
+    "rvs"
+   ],
+   "answer": 1,
+   "explain": "cdf: Cumulative Distribution Function."
+  },
+  {
+   "type": "mc",
+   "q": "stats.norm().cdf(0)의 값은?",
+   "choices": [
+    "0.159",
+    "0.5",
+    "1",
+    "0"
+   ],
+   "answer": 1,
+   "explain": "표준정규분포에서 0까지의 누적 확률은 50%."
+  },
+  {
+   "type": "mc",
+   "q": "CDF의 역함수로 분위수를 구할 때 쓰는 메서드는?",
+   "choices": [
+    "moment",
+    "pdf",
+    "sf",
+    "ppf"
+   ],
+   "answer": 3,
+   "explain": "ppf: Percent Point Function (Inverse of CDF)."
+  },
+  {
+   "type": "mc",
+   "q": "Shapiro-Wilk 검정의 목적은?",
+   "choices": [
+    "두 집단 평균 비교",
+    "회귀계수 추정",
+    "독립성 검정",
+    "정규성 검정"
+   ],
+   "answer": 3,
+   "explain": "데이터가 정규분포를 따르는지 검정한다."
+  },
+  {
+   "type": "ox",
+   "q": "statsmodels로 선형회귀를 할 때 sm.add_constant로 상수항을 추가하지 않으면 절편 없는 모델이 되어 결과가 달라진다.",
+   "answer": true,
+   "explain": "강의에서 상수항을 빠뜨려 이상한 결과가 나온 뒤 add_constant로 고쳤다."
+  },
+  {
+   "type": "mc",
+   "q": "statsmodels에서 R², 계수, p값, 신뢰구간을 한 번에 보여 주는 메서드는?",
+   "choices": [
+    "predict()",
+    "summary()",
+    "describe()",
+    "info()"
+   ],
+   "answer": 1,
+   "explain": "fit()으로 적합한 결과에 summary()를 호출한다."
+  },
+  {
+   "type": "ox",
+   "q": "프로그래밍에서 '저수준 라이브러리'는 품질이 낮다는 뜻이다.",
+   "answer": false,
+   "explain": "추상화 정도를 말한다. 저수준은 세부까지 직접 조작할 수 있지만 직접 다 지정해야 한다."
+  }
+ ],
+ "notes": "강의에서는 cdf(-1)을 15.86%라고 말했는데, 표준정규분포의 실제 값은 약 0.1587(15.87%)이다."
 }

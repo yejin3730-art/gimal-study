@@ -1,53 +1,185 @@
 {
-  "no": 11,
-  "title": "데이터 저장과 조작 ②: 열·행 추가, concat·merge, 데이터 요약",
-  "sources": ["transcript", "pdf"],
-  "summary": [
-    "데이터 추가에는 두 가지 의미가 있다. 새 레코드(새 학생·환자)를 추가하면 행이 늘고, 기존 레코드에 새 속성을 추가하면 열이 는다.",
-    "새 열 추가: df[\"새 열\"] = 값. 하나의 값을 넣으면 모든 행이 그 값으로 채워지고(df[\"new_values\"] = 0), 리스트·딕셔너리도 가능. 실제로는 기존 열에서 새 값을 유도하는 경우가 많다(df[\"housing_median_age_month\"] = df[\"housing_median_age\"] * 12 → 27년이 324개월).",
-    "새 행 추가: 예전에는 append 함수를 썼지만 pandas 버전이 올라가면서 없어졌다. 이제는 같은 속성을 가진 새 DataFrame을 만들어 세로 방향으로 병합(pd.concat)한다. 넣지 않은 속성은 NaN(Not a Number, 결측치)이 된다.",
-    "병합 방법 두 가지: concat(concatenate, 한 축을 따라 기계적으로 이어 붙이는 단순 결합)과 merge(키 값을 기준으로 이질적인 데이터를 결합, SQL의 join과 유사).",
-    "pd.concat([df1, df2], axis=0): 판다스 함수이며 리스트에 여러 DataFrame을 넣을 수 있다. axis=0(기본값)은 세로(행 추가), axis=1은 가로(열 추가). 가로 결합 시 같은 이름의 열도 자동으로 합쳐지지 않고 별개 열로 늘어나며, 인덱스가 다르거나 행 개수가 다르면 NaN이 생긴다. 인덱스가 같은 기준·같은 순서인지 반드시 확인.",
-    "pd.merge(left, right, on=키, how=방법): how는 inner(기본값, 양쪽 모두에 키가 있는 행만), outer(한쪽에라도 있으면 모두 보존, 빈 곳은 NaN), left(왼쪽 기준), right(오른쪽 기준). 3개 이상은 두 개씩 순차적으로 merge.",
-    "성적(김·이·박·최)과 신장(이·박·최·고) 예: inner → 이·박·최 3명, left → 김·이·박·최 4명(김의 신장은 NaN), right → 이·박·최·고 4명(고의 성적은 NaN), outer → 5명 모두.",
-    "데이터 요약: 수천 개의 데이터를 눈으로 다 볼 수 없으므로 요약 함수로 기본 특성을 파악하고, 숫자로 안 보이는 특성은 다음 강의의 시각화로 확인한 뒤 가설을 세운다.",
-    "데이터를 받으면 거의 기계적으로 df.head() → df.describe() → df.info() → 결측치 확인(isnull().sum()) → 범주형은 value_counts() 순서로 본다.",
-    "결측치 확인·형식 변환·이상치 찾기 같은 데이터 전처리는 경험적으로 전체 프로젝트 시간의 70~80%를 차지한다. 결측치를 어떻게 처리할지는 데이터와 분석 목적에 따라 케이스 바이 케이스(제외, 평균으로 채우기 등)."
-  ],
-  "concepts": [
-    {"term": "NaN", "desc": "Not a Number. 값이 비어 있는 결측치를 나타낸다."},
-    {"term": "pd.concat", "desc": "pd.concat([df1, df2], axis=0, ignore_index=...). 판다스에 딸린 함수. axis=0 세로(기본값), axis=1 가로. 인덱스 단위로 기계적으로 결합."},
-    {"term": "pd.merge", "desc": "pd.merge(left, right, on=\"key\", how=\"inner\"). 키 값으로 같은 대상을 찾아 결합. 두 개씩만 가능."},
-    {"term": "inner / outer / left / right join", "desc": "inner: 교집합(기본값). outer: 합집합. left: 왼쪽(첫 번째 인자) 레코드 모두 보존. right: 오른쪽 레코드 모두 보존."},
-    {"term": "키(key) 값", "desc": "두 DataFrame의 레코드가 같은 대상임을 확인하는 값(학번, 이름, 주민번호 등)."},
-    {"term": "df.describe()", "desc": "수치형 열의 기술 통계량: count, mean, std, min, 25%, 50%(중위수), 75%, max. include=\"all\"을 주면 범주형 열도 unique(범주 수), top(최빈값), freq(최빈값 빈도)를 보여 준다."},
-    {"term": "df.info()", "desc": "DataFrame 객체 정보: 열 개수, 각 열의 Non-Null 개수, 데이터 타입(범주형 object, 수치형 float64 등), 메모리 사용량."},
-    {"term": "isnull().sum()", "desc": "isnull()은 결측치면 True. True=1, False=0이므로 sum()을 붙이면 결측치 개수가 된다."},
-    {"term": "value_counts()", "desc": "범주형 열의 고유값별 빈도(도수). a,a,a,b,b → a 3, b 2."},
-    {"term": "데이터 전처리", "desc": "결측치 확인, 데이터 형식 변환, 이상치 찾기 등. 데이터 과학 프로젝트 시간의 대부분(경험적으로 70~80%)을 차지."}
-  ],
-  "code": [
-    {"title": "새 열 추가 (강의 실습)", "code": "df[\"new_values\"] = 0                      # 모든 행을 0으로\ndf[\"housing_median_age_month\"] = df[\"housing_median_age\"] * 12\nprint(df.head())"},
-    {"title": "concat으로 행 추가·가로 결합 (강의 실습)", "code": "data_add = {\"longitude\": [-125], \"latitude\": [38], \"housing_median_age\": [30]}\ndf_add = pd.DataFrame(data_add)\ndf = pd.concat([df, df_add], axis=0)   # axis=0은 생략 가능\nprint(df)          # 마지막 행: 나머지 열은 NaN\n\ndfa = pd.DataFrame({\"A\": [1, 2, 3], \"B\": [4, 5, 6]})\ndfb = pd.DataFrame({\"A\": [1, 2, 3], \"B\": [4, 5, 6]})\ndfc = pd.concat([dfa, dfb], axis=1)    # A, B, A, B 네 개의 열"},
-    {"title": "merge의 how 옵션 (강의자료 예)", "code": "pd.merge(left, right, on=\"key\")                # inner (기본값)\npd.merge(left, right, on=\"key\", how=\"outer\")\npd.merge(left, right, on=\"key\", how=\"left\")\npd.merge(left, right, on=\"key\", how=\"right\")\n# left 키: K0~K3, right 키: K1~K4\n# inner → K1~K3, outer → K0~K4, left → K0~K3, right → K1~K4"},
-    {"title": "데이터 요약 (강의 실습)", "code": "df.describe()                  # 수치형만\ndf[\"category\"] = \"A\"\ndf.describe(include=\"all\")    # 범주형도: unique, top, freq\ndf.info()                      # 타입, Non-Null 개수, 메모리\ndf[\"population\"].isnull()     # True/False\ndf[\"population\"].isnull().sum()   # 결측치 개수 → 2\ndf[\"category\"].value_counts()"}
-  ],
-  "tips": [
-    "concat(단순 결합, axis 0/1)과 merge(키 기준, how 4가지)의 차이.",
-    "merge 결과 행 수 예측: 성적(김이박최)·신장(이박최고) 예에서 inner 3, left 4, right 4, outer 5.",
-    "describe(수치 통계량) vs info(객체 정보: 타입·결측·메모리) vs value_counts(범주 빈도) vs isnull().sum()(결측치 수).",
-    "append는 최신 pandas에서 없어졌다는 점(강의 언급)."
-  ],
-  "quiz": [
-    {"type": "mc", "q": "pd.concat에서 axis를 생략하면 어떤 방향으로 결합되는가?", "choices": ["세로(axis=0, 행 추가)", "가로(axis=1, 열 추가)", "키 기준 결합", "오류 발생"], "answer": 0, "explain": "기본값은 axis=0, 세로축 결합."},
-    {"type": "ox", "q": "concat으로 가로 결합할 때 두 DataFrame에 같은 이름의 열이 있으면 자동으로 하나로 합쳐진다.", "answer": false, "explain": "같은 레이블의 열이 별개로 하나 더 늘어난다."},
-    {"type": "mc", "q": "pd.merge에서 how를 생략했을 때의 기본 조인 방식은?", "choices": ["left", "right", "inner", "outer"], "answer": 2, "explain": "양쪽 모두에 키가 있는 행만 남기는 inner가 기본값."},
-    {"type": "mc", "q": "성적 데이터(김·이·박·최)와 신장 데이터(이·박·최·고)를 outer join하면 몇 명의 데이터가 남는가?", "choices": ["3명", "4명", "5명", "8명"], "answer": 2, "explain": "한쪽에라도 있으면 보존하므로 김·이·박·최·고 5명. 빈 곳은 NaN."},
-    {"type": "mc", "q": "위 예에서 left join(성적이 왼쪽)을 하면 신장 값이 NaN이 되는 사람은?", "choices": ["김", "고", "이", "없음"], "answer": 0, "explain": "김은 성적에만 있으므로 신장이 NaN. 고는 결과에서 빠진다."},
-    {"type": "mc", "q": "각 열의 데이터 타입, Non-Null 개수, 메모리 사용량을 보여 주는 함수는?", "choices": ["df.describe()", "df.info()", "df.head()", "df.value_counts()"], "answer": 1, "explain": "info는 DataFrame 객체에 대한 정보를 보여 준다."},
-    {"type": "mc", "q": "df[\"population\"].isnull().sum()의 결과가 의미하는 것은?", "choices": ["population의 합계", "결측치의 개수", "결측치가 아닌 값의 개수", "고유값의 개수"], "answer": 1, "explain": "True=1, False=0으로 더해져 결측치 개수가 된다."},
-    {"type": "ox", "q": "describe()는 기본적으로 범주형 열까지 포함해 요약한다.", "answer": false, "explain": "기본은 수치형만. 범주형까지 보려면 include=\"all\"."},
-    {"type": "mc", "q": "범주형 열에서 각 범주가 몇 번씩 나오는지 세어 주는 함수는?", "choices": ["value_counts()", "sum()", "info()", "isnull()"], "answer": 0, "explain": "a,a,a,b,b → a 3, b 2."}
-  ],
-  "notes": "강의에서 '버전이 올라가면서 append가 없어졌다'고 한 부분은 pandas 공식 문서 기준 DataFrame.append가 1.4에서 사용 중단 예고, 2.0에서 삭제된 것과 일치한다."
+ "no": 11,
+ "title": "데이터 저장과 조작 ②: 열·행 추가, concat·merge, 데이터 요약",
+ "sources": [
+  "transcript",
+  "pdf"
+ ],
+ "summary": [
+  "데이터 추가에는 두 가지 의미가 있다. 새 레코드(새 학생·환자)를 추가하면 행이 늘고, 기존 레코드에 새 속성을 추가하면 열이 는다.",
+  "새 열 추가: df[\"새 열\"] = 값. 하나의 값을 넣으면 모든 행이 그 값으로 채워지고(df[\"new_values\"] = 0), 리스트·딕셔너리도 가능. 실제로는 기존 열에서 새 값을 유도하는 경우가 많다(df[\"housing_median_age_month\"] = df[\"housing_median_age\"] * 12 → 27년이 324개월).",
+  "새 행 추가: 예전에는 append 함수를 썼지만 pandas 버전이 올라가면서 없어졌다. 이제는 같은 속성을 가진 새 DataFrame을 만들어 세로 방향으로 병합(pd.concat)한다. 넣지 않은 속성은 NaN(Not a Number, 결측치)이 된다.",
+  "병합 방법 두 가지: concat(concatenate, 한 축을 따라 기계적으로 이어 붙이는 단순 결합)과 merge(키 값을 기준으로 이질적인 데이터를 결합, SQL의 join과 유사).",
+  "pd.concat([df1, df2], axis=0): 판다스 함수이며 리스트에 여러 DataFrame을 넣을 수 있다. axis=0(기본값)은 세로(행 추가), axis=1은 가로(열 추가). 가로 결합 시 같은 이름의 열도 자동으로 합쳐지지 않고 별개 열로 늘어나며, 인덱스가 다르거나 행 개수가 다르면 NaN이 생긴다. 인덱스가 같은 기준·같은 순서인지 반드시 확인.",
+  "pd.merge(left, right, on=키, how=방법): how는 inner(기본값, 양쪽 모두에 키가 있는 행만), outer(한쪽에라도 있으면 모두 보존, 빈 곳은 NaN), left(왼쪽 기준), right(오른쪽 기준). 3개 이상은 두 개씩 순차적으로 merge.",
+  "성적(김·이·박·최)과 신장(이·박·최·고) 예: inner → 이·박·최 3명, left → 김·이·박·최 4명(김의 신장은 NaN), right → 이·박·최·고 4명(고의 성적은 NaN), outer → 5명 모두.",
+  "데이터 요약: 수천 개의 데이터를 눈으로 다 볼 수 없으므로 요약 함수로 기본 특성을 파악하고, 숫자로 안 보이는 특성은 다음 강의의 시각화로 확인한 뒤 가설을 세운다.",
+  "데이터를 받으면 거의 기계적으로 df.head() → df.describe() → df.info() → 결측치 확인(isnull().sum()) → 범주형은 value_counts() 순서로 본다.",
+  "결측치 확인·형식 변환·이상치 찾기 같은 데이터 전처리는 경험적으로 전체 프로젝트 시간의 70~80%를 차지한다. 결측치를 어떻게 처리할지는 데이터와 분석 목적에 따라 케이스 바이 케이스(제외, 평균으로 채우기 등)."
+ ],
+ "concepts": [
+  {
+   "term": "NaN",
+   "desc": "Not a Number. 값이 비어 있는 결측치를 나타낸다."
+  },
+  {
+   "term": "pd.concat",
+   "desc": "pd.concat([df1, df2], axis=0, ignore_index=...). 판다스에 딸린 함수. axis=0 세로(기본값), axis=1 가로. 인덱스 단위로 기계적으로 결합."
+  },
+  {
+   "term": "pd.merge",
+   "desc": "pd.merge(left, right, on=\"key\", how=\"inner\"). 키 값으로 같은 대상을 찾아 결합. 두 개씩만 가능."
+  },
+  {
+   "term": "inner / outer / left / right join",
+   "desc": "inner: 교집합(기본값). outer: 합집합. left: 왼쪽(첫 번째 인자) 레코드 모두 보존. right: 오른쪽 레코드 모두 보존."
+  },
+  {
+   "term": "키(key) 값",
+   "desc": "두 DataFrame의 레코드가 같은 대상임을 확인하는 값(학번, 이름, 주민번호 등)."
+  },
+  {
+   "term": "df.describe()",
+   "desc": "수치형 열의 기술 통계량: count, mean, std, min, 25%, 50%(중위수), 75%, max. include=\"all\"을 주면 범주형 열도 unique(범주 수), top(최빈값), freq(최빈값 빈도)를 보여 준다."
+  },
+  {
+   "term": "df.info()",
+   "desc": "DataFrame 객체 정보: 열 개수, 각 열의 Non-Null 개수, 데이터 타입(범주형 object, 수치형 float64 등), 메모리 사용량."
+  },
+  {
+   "term": "isnull().sum()",
+   "desc": "isnull()은 결측치면 True. True=1, False=0이므로 sum()을 붙이면 결측치 개수가 된다."
+  },
+  {
+   "term": "value_counts()",
+   "desc": "범주형 열의 고유값별 빈도(도수). a,a,a,b,b → a 3, b 2."
+  },
+  {
+   "term": "데이터 전처리",
+   "desc": "결측치 확인, 데이터 형식 변환, 이상치 찾기 등. 데이터 과학 프로젝트 시간의 대부분(경험적으로 70~80%)을 차지."
+  }
+ ],
+ "code": [
+  {
+   "title": "새 열 추가 (강의 실습)",
+   "code": "df[\"new_values\"] = 0                      # 모든 행을 0으로\ndf[\"housing_median_age_month\"] = df[\"housing_median_age\"] * 12\nprint(df.head())"
+  },
+  {
+   "title": "concat으로 행 추가·가로 결합 (강의 실습)",
+   "code": "data_add = {\"longitude\": [-125], \"latitude\": [38], \"housing_median_age\": [30]}\ndf_add = pd.DataFrame(data_add)\ndf = pd.concat([df, df_add], axis=0)   # axis=0은 생략 가능\nprint(df)          # 마지막 행: 나머지 열은 NaN\n\ndfa = pd.DataFrame({\"A\": [1, 2, 3], \"B\": [4, 5, 6]})\ndfb = pd.DataFrame({\"A\": [1, 2, 3], \"B\": [4, 5, 6]})\ndfc = pd.concat([dfa, dfb], axis=1)    # A, B, A, B 네 개의 열"
+  },
+  {
+   "title": "merge의 how 옵션 (강의자료 예)",
+   "code": "pd.merge(left, right, on=\"key\")                # inner (기본값)\npd.merge(left, right, on=\"key\", how=\"outer\")\npd.merge(left, right, on=\"key\", how=\"left\")\npd.merge(left, right, on=\"key\", how=\"right\")\n# left 키: K0~K3, right 키: K1~K4\n# inner → K1~K3, outer → K0~K4, left → K0~K3, right → K1~K4"
+  },
+  {
+   "title": "데이터 요약 (강의 실습)",
+   "code": "df.describe()                  # 수치형만\ndf[\"category\"] = \"A\"\ndf.describe(include=\"all\")    # 범주형도: unique, top, freq\ndf.info()                      # 타입, Non-Null 개수, 메모리\ndf[\"population\"].isnull()     # True/False\ndf[\"population\"].isnull().sum()   # 결측치 개수 → 2\ndf[\"category\"].value_counts()"
+  }
+ ],
+ "tips": [
+  "concat(단순 결합, axis 0/1)과 merge(키 기준, how 4가지)의 차이.",
+  "merge 결과 행 수 예측: 성적(김이박최)·신장(이박최고) 예에서 inner 3, left 4, right 4, outer 5.",
+  "describe(수치 통계량) vs info(객체 정보: 타입·결측·메모리) vs value_counts(범주 빈도) vs isnull().sum()(결측치 수).",
+  "append는 최신 pandas에서 없어졌다는 점(강의 언급)."
+ ],
+ "quiz": [
+  {
+   "type": "mc",
+   "q": "pd.concat에서 axis를 생략하면 어떤 방향으로 결합되는가?",
+   "choices": [
+    "가로(axis=1, 열 추가)",
+    "키 기준 결합",
+    "오류 발생",
+    "세로(axis=0, 행 추가)"
+   ],
+   "answer": 3,
+   "explain": "기본값은 axis=0, 세로축 결합."
+  },
+  {
+   "type": "ox",
+   "q": "concat으로 가로 결합할 때 두 DataFrame에 같은 이름의 열이 있으면 자동으로 하나로 합쳐진다.",
+   "answer": false,
+   "explain": "같은 레이블의 열이 별개로 하나 더 늘어난다."
+  },
+  {
+   "type": "mc",
+   "q": "pd.merge에서 how를 생략했을 때의 기본 조인 방식은?",
+   "choices": [
+    "right",
+    "inner",
+    "outer",
+    "left"
+   ],
+   "answer": 1,
+   "explain": "양쪽 모두에 키가 있는 행만 남기는 inner가 기본값."
+  },
+  {
+   "type": "mc",
+   "q": "성적 데이터(김·이·박·최)와 신장 데이터(이·박·최·고)를 outer join하면 몇 명의 데이터가 남는가?",
+   "choices": [
+    "4명",
+    "5명",
+    "8명",
+    "3명"
+   ],
+   "answer": 1,
+   "explain": "한쪽에라도 있으면 보존하므로 김·이·박·최·고 5명. 빈 곳은 NaN."
+  },
+  {
+   "type": "mc",
+   "q": "위 예에서 left join(성적이 왼쪽)을 하면 신장 값이 NaN이 되는 사람은?",
+   "choices": [
+    "이",
+    "고",
+    "없음",
+    "김"
+   ],
+   "answer": 3,
+   "explain": "김은 성적에만 있으므로 신장이 NaN. 고는 결과에서 빠진다."
+  },
+  {
+   "type": "mc",
+   "q": "각 열의 데이터 타입, Non-Null 개수, 메모리 사용량을 보여 주는 함수는?",
+   "choices": [
+    "df.describe()",
+    "df.info()",
+    "df.head()",
+    "df.value_counts()"
+   ],
+   "answer": 1,
+   "explain": "info는 DataFrame 객체에 대한 정보를 보여 준다."
+  },
+  {
+   "type": "mc",
+   "q": "df[\"population\"].isnull().sum()의 결과가 의미하는 것은?",
+   "choices": [
+    "고유값의 개수",
+    "population의 합계",
+    "결측치가 아닌 값의 개수",
+    "결측치의 개수"
+   ],
+   "answer": 3,
+   "explain": "True=1, False=0으로 더해져 결측치 개수가 된다."
+  },
+  {
+   "type": "ox",
+   "q": "describe()는 기본적으로 범주형 열까지 포함해 요약한다.",
+   "answer": false,
+   "explain": "기본은 수치형만. 범주형까지 보려면 include=\"all\"."
+  },
+  {
+   "type": "mc",
+   "q": "범주형 열에서 각 범주가 몇 번씩 나오는지 세어 주는 함수는?",
+   "choices": [
+    "sum()",
+    "value_counts()",
+    "isnull()",
+    "info()"
+   ],
+   "answer": 1,
+   "explain": "a,a,a,b,b → a 3, b 2."
+  }
+ ],
+ "notes": "강의에서 '버전이 올라가면서 append가 없어졌다'고 한 부분은 pandas 공식 문서 기준 DataFrame.append가 1.4에서 사용 중단 예고, 2.0에서 삭제된 것과 일치한다."
 }

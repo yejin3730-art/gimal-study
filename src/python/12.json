@@ -1,58 +1,199 @@
 {
-  "no": 12,
-  "title": "데이터 시각화: 막대그래프·히스토그램·상자 그림·바이올린·산점도·모자이크",
-  "sources": ["transcript", "pdf"],
-  "summary": [
-    "대표 시각화 패키지는 Matplotlib(기초적·기본 라이브러리)과 Seaborn(추상화 수준이 높아 더 편리하고 예쁘게 그림). Seaborn을 써도 Matplotlib 객체로 설정할 일이 많아 둘 다 알아야 한다. 모자이크 그림은 statsmodels의 mosaic 함수를 쓴다.",
-    "Colab의 패키지 버전이 바뀌어 코드가 안 돌면 !pip install matplotlib==3.7.1처럼 버전을 지정해 설치한다. 데이터는 !wget으로 받아 !unzip으로 풀고, pd.read_excel / pd.read_csv(sep=';')로 읽는다(신용카드 연체 default, 은행 마케팅 bank, 레드와인 redwine, 캘리포니아 집값 house).",
-    "데이터 과학자가 데이터를 볼 때 가장 먼저 생각하는 것은 '어떤 분포에서 나온 데이터인가'. 분포 파악에는 검정과 시각화가 상호 보완적이다.",
-    "변수 유형 파악: nunique()로 열별 고유값 개수를 세어, 표본 크기에 비해 값의 종류가 적으면 범주형(marital 3, education 4, default 2), 많으면 연속형(balance 7168)으로 추정.",
-    "막대그래프: 범주형 변수의 값별 빈도. bank['job'].value_counts().sort_index()로 빈도 Series를 만든 뒤 .plot(kind='bar', ax=ax).",
-    "Figure와 Axes: plt.subplots()가 반환. Figure는 그래프들을 담는 전체 그림(캔버스·컨테이너), Axes는 그 안의 그래프 하나(x축·y축 '축들'이라 복수형). plt.subplots(1, 2)는 1행 2열로 Axes 2개, (2, 2)는 4개. 전체 크기는 figsize, 그래프별 제목·축 이름은 Axes 메서드(set_title, set_xlabel, set_ylim).",
-    "히스토그램: 값의 범위를 구간(bin)으로 나누고 구간별 빈도를 막대로 표시, 연속형 변수의 분포 파악. bins 수에 따라 모양이 크게 달라지므로 여러 값으로 그려 본다. pandas의 plot·hist는 내부적으로 Matplotlib을 사용한다.",
-    "상자 그림(box plot): 강의에서 '오늘 그래프 중 가장 중요'. 상자 안의 선은 중앙값, 상자 아래·위는 1사분위수(Q1, 25%)·3사분위수(Q3, 75%). 상자 높이가 IQR(사분위 범위). 수염(whisker)은 IQR×1.5 범위 안의 최솟값·최댓값까지, 그 밖의 값은 점으로 표시되며 이상치(outlier) 후보로 의심해 볼 수 있다.",
-    "연체(DEFAULT=1)와 비연체(0) 그룹을 나눠 상자 그림 두 개를 나란히 그리고 ax1.set_ylim(ax2.get_ylim())으로 y축 범위를 맞춰 비교 → 연체 그룹의 LIMIT_BAL이 전반적으로 낮아, 연체 예측에 영향이 있는 변수임을 짐작할 수 있다.",
-    "바이올린 그림: 상자 그림 + 커널 밀도 추정(KDE)으로 추정한 데이터 밀도를 바깥 윤곽으로 표시. sns.violinplot.",
-    "산점도(scatter plot): 연속형 변수 간 관계(상관관계)를 시각화. sns.scatterplot(x=..., y=...). 여러 변수 쌍을 한 번에 보려면 sns.pairplot(kind='scatter')로 산점도 행렬을 그리며, 주대각선(같은 변수)에는 히스토그램이 그려진다.",
-    "모자이크 그림: 범주형 변수 간 관계를 시각화. 상자의 가로·세로 길이가 상대 빈도. housing이 no일 때 y=yes 비율이 더 크면 두 변수에 관계가 있다고 볼 수 있고, 비율이 똑같으면 영향이 없다고 본다. poutcome(이전 마케팅 성공 여부)이 success일 때 y(이번 예금 가입) yes 비율이 월등히 높다."
-  ],
-  "concepts": [
-    {"term": "Matplotlib / Seaborn", "desc": "import matplotlib.pyplot as plt, import seaborn as sns. Matplotlib은 기본, Seaborn은 더 높은 수준의 편리한 시각화."},
-    {"term": "Figure / Axes", "desc": "fig, ax = plt.subplots(figsize=(5, 5)). Figure는 전체 그림(캔버스), Axes는 그 안의 개별 그래프."},
-    {"term": "plt.show()", "desc": "노트북(Colab)에서는 생략해도 그림이 그려진다. 파이썬 스크립트·터미널 환경에서 그림을 보여 줄 때 필요."},
-    {"term": "nunique()", "desc": "Series의 고유값 개수. [1, 1, 2, 2, 3] → 3."},
-    {"term": "막대그래프", "desc": "범주형 변수의 값별 빈도. value_counts() 결과에 plot(kind='bar')."},
-    {"term": "히스토그램과 bin", "desc": "범위를 구간(bin)으로 나눠 빈도를 막대로. hist(bins=100). bin 수에 따라 모양이 달라진다."},
-    {"term": "사분위수와 IQR", "desc": "정렬했을 때 25% 위치 Q1, 50% 중앙값, 75% Q3. IQR = Q3 − Q1 (상자의 높이)."},
-    {"term": "수염(whisker)과 이상치", "desc": "수염은 IQR×1.5 이내의 최소·최대까지. 그 밖의 점은 이상치(outlier) 후보."},
-    {"term": "바이올린 그림", "desc": "상자 그림 + 커널 밀도 추정(Kernel Density Estimation) 결과."},
-    {"term": "산점도 행렬(pair plot)", "desc": "여러 연속형 변수의 모든 쌍에 대한 산점도. 주대각선은 히스토그램."},
-    {"term": "모자이크 그림", "desc": "from statsmodels.graphics.mosaicplot import mosaic. 범주형 변수 간 관계를 상대 빈도의 넓이로 표현."},
-    {"term": "분포 vs 관계", "desc": "막대·히스토그램·상자·바이올린 = 분포 파악. 산점도(연속형)·모자이크(범주형) = 변수 간 관계 파악."}
-  ],
-  "code": [
-    {"title": "패키지 불러오기와 데이터 준비 (강의자료)", "code": "import pandas as pd\nimport os\nimport seaborn as sns\nimport matplotlib.pyplot as plt\nfrom statsmodels.graphics.mosaicplot import mosaic\n\n!pip install matplotlib==3.7.1     # 버전 지정 설치\n\nbank = pd.read_csv(os.path.join('bank', 'bank-full.csv'), sep=';')\nhouse = pd.read_csv(os.path.join('sample_data', 'california_housing_train.csv'))\ndefault.rename({'default payment next month': 'DEFAULT'}, axis=1, inplace=True)"},
-    {"title": "변수별 고유값 개수와 막대그래프 (강의자료)", "code": "def count_value(df):\n    for column in df.columns:\n        print('{}: {}'.format(column, df[column].nunique()))\ncount_value(bank)    # age: 77, job: 12, marital: 3 ...\n\njob_count = bank['job'].value_counts().sort_index()\nplt.style.use('seaborn')\nfig, ax = plt.subplots(figsize=(5, 5))\njob_count.plot(kind='bar', ax=ax)\nax.set_xlabel('Job', fontsize=12)\nax.set_ylabel('Count', fontsize=12)\nax.set_title('Job Count', fontsize=14)\nplt.show()"},
-    {"title": "히스토그램 (강의자료)", "code": "bins = int(bank['age'].max() - bank['age'].min() + 1)\nbank['age'].hist(bins=bins)\nhouse['median_house_value'].hist(bins=100)\nhouse[['median_house_value', 'median_income',\n       'housing_median_age', 'households']].hist(bins=100, figsize=(10, 8))"},
-    {"title": "상자 그림 비교 (강의자료)", "code": "fig, ax = plt.subplots(figsize=(3, 6))\nsns.boxplot(house['median_house_value'], ax=ax)\n\ndefault_y = default[default['DEFAULT'] == 1]\ndefault_n = default[default['DEFAULT'] == 0]\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6, 6))\ndefault_y['LIMIT_BAL'].plot.box(ax=ax1, grid=True)\ndefault_n['LIMIT_BAL'].plot.box(ax=ax2, grid=True)\nax1.set_ylim(ax2.get_ylim())     # y축 범위 맞추기\nax1.set_title('Default')\nax2.set_title('No Default')"},
-    {"title": "바이올린·산점도·모자이크 (강의자료)", "code": "sns.violinplot(bank['age'], ax=ax, fill=False)\n\nsns.scatterplot(x=redwine['fixed acidity'], y=redwine['pH'])\nsns.pairplot(redwine[['fixed acidity', 'citric acid', 'density', 'pH']],\n             kind='scatter')\n\nfig, ax = plt.subplots(figsize=(5, 5))\nmosaic(bank, ['housing', 'y'], ax=ax)\nmosaic(bank, ['poutcome', 'y'], ax=ax,\n       labelizer=lambda x: '', label_rotation=[90, 0])"}
-  ],
-  "tips": [
-    "그래프 종류별 용도: 분포(막대·히스토그램·상자·바이올린) vs 관계(산점도=연속형, 모자이크=범주형).",
-    "상자 그림 읽는 법(중앙값, Q1, Q3, IQR, 수염 IQR×1.5, 이상치)은 강의에서 가장 중요하다고 강조.",
-    "Figure(전체 캔버스)와 Axes(개별 그래프)의 구분, plt.subplots(1, 2)의 반환값.",
-    "막대그래프는 범주형, 히스토그램은 연속형 변수에 쓴다는 구분."
-  ],
-  "quiz": [
-    {"type": "mc", "q": "상자 그림에서 상자 안의 선이 나타내는 값은?", "choices": ["평균", "중앙값", "최빈값", "최댓값"], "answer": 1, "explain": "상자 아래는 Q1, 위는 Q3, 안의 선은 중앙값."},
-    {"type": "mc", "q": "상자 그림에서 수염 바깥에 점으로 표시되는 값의 기준은?", "choices": ["평균 ± 표준편차", "IQR × 1.5를 벗어난 값", "상위 10% 값", "중앙값의 2배를 넘는 값"], "answer": 1, "explain": "상자 끝에서 IQR×1.5보다 더 바깥의 값은 점으로 표시되며 이상치 후보가 된다."},
-    {"type": "mc", "q": "plt.subplots()가 만드는 객체 중 '그래프들을 담는 전체 그림(캔버스)'은?", "choices": ["Axes", "Figure", "Series", "Plot"], "answer": 1, "explain": "Figure는 전체 그림, Axes는 개별 그래프."},
-    {"type": "mc", "q": "범주형 변수 두 개의 관계를 파악하는 데 쓰는 그림은?", "choices": ["산점도", "히스토그램", "모자이크 그림", "바이올린 그림"], "answer": 2, "explain": "산점도는 연속형 변수 간 관계, 모자이크 그림은 범주형 변수 간 관계."},
-    {"type": "ox", "q": "히스토그램은 bin(구간)의 개수를 바꿔도 모양이 거의 달라지지 않는다.", "answer": false, "explain": "bin 수에 따라 모양이 많이 달라지므로 여러 값으로 그려 보는 것이 좋다."},
-    {"type": "mc", "q": "바이올린 그림이 상자 그림에 더해 보여 주는 정보는?", "choices": ["평균의 신뢰구간", "추정된 데이터 밀도", "변수 간 상관계수", "결측치 개수"], "answer": 1, "explain": "커널 밀도 추정(KDE)으로 추정한 밀도를 바깥 윤곽으로 그린다."},
-    {"type": "mc", "q": "sns.pairplot으로 산점도 행렬을 그릴 때 주대각선(같은 변수끼리)에 그려지는 것은?", "choices": ["빈칸", "직선", "히스토그램", "상자 그림"], "answer": 2, "explain": "같은 변수끼리의 산점도는 의미가 없어 히스토그램을 그려 준다."},
-    {"type": "ox", "q": "Colab 노트북에서는 plt.show()를 생략해도 그림이 그려진다.", "answer": true, "explain": "plt.show()는 스크립트·터미널 환경에서 필요하다."},
-    {"type": "mc", "q": "Series [1, 1, 2, 2, 3]에 nunique()를 호출한 결과는?", "choices": ["5", "3", "2", "1"], "answer": 1, "explain": "고유값은 1, 2, 3으로 3개."}
-  ],
-  "notes": "강의자료의 plt.style.use('seaborn')은 강의에서 쓴 matplotlib 3.7.1에서는 동작하지만, 3.6부터 'seaborn-v0_8'로 이름이 바뀌었고 3.8 이후에는 'seaborn' 이름이 제거되었다. 최신 Colab에서 오류가 나면 강의 안내대로 버전을 맞추거나 'seaborn-v0_8'을 쓰면 된다. 또 강의는 LIMIT_BAL을 '잔고'로 설명했는데, UCI 데이터 설명 기준으로는 신용 한도(Amount of the given credit)다."
+ "no": 12,
+ "title": "데이터 시각화: 막대그래프·히스토그램·상자 그림·바이올린·산점도·모자이크",
+ "sources": [
+  "transcript",
+  "pdf"
+ ],
+ "summary": [
+  "대표 시각화 패키지는 Matplotlib(기초적·기본 라이브러리)과 Seaborn(추상화 수준이 높아 더 편리하고 예쁘게 그림). Seaborn을 써도 Matplotlib 객체로 설정할 일이 많아 둘 다 알아야 한다. 모자이크 그림은 statsmodels의 mosaic 함수를 쓴다.",
+  "Colab의 패키지 버전이 바뀌어 코드가 안 돌면 !pip install matplotlib==3.7.1처럼 버전을 지정해 설치한다. 데이터는 !wget으로 받아 !unzip으로 풀고, pd.read_excel / pd.read_csv(sep=';')로 읽는다(신용카드 연체 default, 은행 마케팅 bank, 레드와인 redwine, 캘리포니아 집값 house).",
+  "데이터 과학자가 데이터를 볼 때 가장 먼저 생각하는 것은 '어떤 분포에서 나온 데이터인가'. 분포 파악에는 검정과 시각화가 상호 보완적이다.",
+  "변수 유형 파악: nunique()로 열별 고유값 개수를 세어, 표본 크기에 비해 값의 종류가 적으면 범주형(marital 3, education 4, default 2), 많으면 연속형(balance 7168)으로 추정.",
+  "막대그래프: 범주형 변수의 값별 빈도. bank['job'].value_counts().sort_index()로 빈도 Series를 만든 뒤 .plot(kind='bar', ax=ax).",
+  "Figure와 Axes: plt.subplots()가 반환. Figure는 그래프들을 담는 전체 그림(캔버스·컨테이너), Axes는 그 안의 그래프 하나(x축·y축 '축들'이라 복수형). plt.subplots(1, 2)는 1행 2열로 Axes 2개, (2, 2)는 4개. 전체 크기는 figsize, 그래프별 제목·축 이름은 Axes 메서드(set_title, set_xlabel, set_ylim).",
+  "히스토그램: 값의 범위를 구간(bin)으로 나누고 구간별 빈도를 막대로 표시, 연속형 변수의 분포 파악. bins 수에 따라 모양이 크게 달라지므로 여러 값으로 그려 본다. pandas의 plot·hist는 내부적으로 Matplotlib을 사용한다.",
+  "상자 그림(box plot): 강의에서 '오늘 그래프 중 가장 중요'. 상자 안의 선은 중앙값, 상자 아래·위는 1사분위수(Q1, 25%)·3사분위수(Q3, 75%). 상자 높이가 IQR(사분위 범위). 수염(whisker)은 IQR×1.5 범위 안의 최솟값·최댓값까지, 그 밖의 값은 점으로 표시되며 이상치(outlier) 후보로 의심해 볼 수 있다.",
+  "연체(DEFAULT=1)와 비연체(0) 그룹을 나눠 상자 그림 두 개를 나란히 그리고 ax1.set_ylim(ax2.get_ylim())으로 y축 범위를 맞춰 비교 → 연체 그룹의 LIMIT_BAL이 전반적으로 낮아, 연체 예측에 영향이 있는 변수임을 짐작할 수 있다.",
+  "바이올린 그림: 상자 그림 + 커널 밀도 추정(KDE)으로 추정한 데이터 밀도를 바깥 윤곽으로 표시. sns.violinplot.",
+  "산점도(scatter plot): 연속형 변수 간 관계(상관관계)를 시각화. sns.scatterplot(x=..., y=...). 여러 변수 쌍을 한 번에 보려면 sns.pairplot(kind='scatter')로 산점도 행렬을 그리며, 주대각선(같은 변수)에는 히스토그램이 그려진다.",
+  "모자이크 그림: 범주형 변수 간 관계를 시각화. 상자의 가로·세로 길이가 상대 빈도. housing이 no일 때 y=yes 비율이 더 크면 두 변수에 관계가 있다고 볼 수 있고, 비율이 똑같으면 영향이 없다고 본다. poutcome(이전 마케팅 성공 여부)이 success일 때 y(이번 예금 가입) yes 비율이 월등히 높다."
+ ],
+ "concepts": [
+  {
+   "term": "Matplotlib / Seaborn",
+   "desc": "import matplotlib.pyplot as plt, import seaborn as sns. Matplotlib은 기본, Seaborn은 더 높은 수준의 편리한 시각화."
+  },
+  {
+   "term": "Figure / Axes",
+   "desc": "fig, ax = plt.subplots(figsize=(5, 5)). Figure는 전체 그림(캔버스), Axes는 그 안의 개별 그래프."
+  },
+  {
+   "term": "plt.show()",
+   "desc": "노트북(Colab)에서는 생략해도 그림이 그려진다. 파이썬 스크립트·터미널 환경에서 그림을 보여 줄 때 필요."
+  },
+  {
+   "term": "nunique()",
+   "desc": "Series의 고유값 개수. [1, 1, 2, 2, 3] → 3."
+  },
+  {
+   "term": "막대그래프",
+   "desc": "범주형 변수의 값별 빈도. value_counts() 결과에 plot(kind='bar')."
+  },
+  {
+   "term": "히스토그램과 bin",
+   "desc": "범위를 구간(bin)으로 나눠 빈도를 막대로. hist(bins=100). bin 수에 따라 모양이 달라진다."
+  },
+  {
+   "term": "사분위수와 IQR",
+   "desc": "정렬했을 때 25% 위치 Q1, 50% 중앙값, 75% Q3. IQR = Q3 − Q1 (상자의 높이)."
+  },
+  {
+   "term": "수염(whisker)과 이상치",
+   "desc": "수염은 IQR×1.5 이내의 최소·최대까지. 그 밖의 점은 이상치(outlier) 후보."
+  },
+  {
+   "term": "바이올린 그림",
+   "desc": "상자 그림 + 커널 밀도 추정(Kernel Density Estimation) 결과."
+  },
+  {
+   "term": "산점도 행렬(pair plot)",
+   "desc": "여러 연속형 변수의 모든 쌍에 대한 산점도. 주대각선은 히스토그램."
+  },
+  {
+   "term": "모자이크 그림",
+   "desc": "from statsmodels.graphics.mosaicplot import mosaic. 범주형 변수 간 관계를 상대 빈도의 넓이로 표현."
+  },
+  {
+   "term": "분포 vs 관계",
+   "desc": "막대·히스토그램·상자·바이올린 = 분포 파악. 산점도(연속형)·모자이크(범주형) = 변수 간 관계 파악."
+  }
+ ],
+ "code": [
+  {
+   "title": "패키지 불러오기와 데이터 준비 (강의자료)",
+   "code": "import pandas as pd\nimport os\nimport seaborn as sns\nimport matplotlib.pyplot as plt\nfrom statsmodels.graphics.mosaicplot import mosaic\n\n!pip install matplotlib==3.7.1     # 버전 지정 설치\n\nbank = pd.read_csv(os.path.join('bank', 'bank-full.csv'), sep=';')\nhouse = pd.read_csv(os.path.join('sample_data', 'california_housing_train.csv'))\ndefault.rename({'default payment next month': 'DEFAULT'}, axis=1, inplace=True)"
+  },
+  {
+   "title": "변수별 고유값 개수와 막대그래프 (강의자료)",
+   "code": "def count_value(df):\n    for column in df.columns:\n        print('{}: {}'.format(column, df[column].nunique()))\ncount_value(bank)    # age: 77, job: 12, marital: 3 ...\n\njob_count = bank['job'].value_counts().sort_index()\nplt.style.use('seaborn')\nfig, ax = plt.subplots(figsize=(5, 5))\njob_count.plot(kind='bar', ax=ax)\nax.set_xlabel('Job', fontsize=12)\nax.set_ylabel('Count', fontsize=12)\nax.set_title('Job Count', fontsize=14)\nplt.show()"
+  },
+  {
+   "title": "히스토그램 (강의자료)",
+   "code": "bins = int(bank['age'].max() - bank['age'].min() + 1)\nbank['age'].hist(bins=bins)\nhouse['median_house_value'].hist(bins=100)\nhouse[['median_house_value', 'median_income',\n       'housing_median_age', 'households']].hist(bins=100, figsize=(10, 8))"
+  },
+  {
+   "title": "상자 그림 비교 (강의자료)",
+   "code": "fig, ax = plt.subplots(figsize=(3, 6))\nsns.boxplot(house['median_house_value'], ax=ax)\n\ndefault_y = default[default['DEFAULT'] == 1]\ndefault_n = default[default['DEFAULT'] == 0]\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6, 6))\ndefault_y['LIMIT_BAL'].plot.box(ax=ax1, grid=True)\ndefault_n['LIMIT_BAL'].plot.box(ax=ax2, grid=True)\nax1.set_ylim(ax2.get_ylim())     # y축 범위 맞추기\nax1.set_title('Default')\nax2.set_title('No Default')"
+  },
+  {
+   "title": "바이올린·산점도·모자이크 (강의자료)",
+   "code": "sns.violinplot(bank['age'], ax=ax, fill=False)\n\nsns.scatterplot(x=redwine['fixed acidity'], y=redwine['pH'])\nsns.pairplot(redwine[['fixed acidity', 'citric acid', 'density', 'pH']],\n             kind='scatter')\n\nfig, ax = plt.subplots(figsize=(5, 5))\nmosaic(bank, ['housing', 'y'], ax=ax)\nmosaic(bank, ['poutcome', 'y'], ax=ax,\n       labelizer=lambda x: '', label_rotation=[90, 0])"
+  }
+ ],
+ "tips": [
+  "그래프 종류별 용도: 분포(막대·히스토그램·상자·바이올린) vs 관계(산점도=연속형, 모자이크=범주형).",
+  "상자 그림 읽는 법(중앙값, Q1, Q3, IQR, 수염 IQR×1.5, 이상치)은 강의에서 가장 중요하다고 강조.",
+  "Figure(전체 캔버스)와 Axes(개별 그래프)의 구분, plt.subplots(1, 2)의 반환값.",
+  "막대그래프는 범주형, 히스토그램은 연속형 변수에 쓴다는 구분."
+ ],
+ "quiz": [
+  {
+   "type": "mc",
+   "q": "상자 그림에서 상자 안의 선이 나타내는 값은?",
+   "choices": [
+    "최댓값",
+    "평균",
+    "최빈값",
+    "중앙값"
+   ],
+   "answer": 3,
+   "explain": "상자 아래는 Q1, 위는 Q3, 안의 선은 중앙값."
+  },
+  {
+   "type": "mc",
+   "q": "상자 그림에서 수염 바깥에 점으로 표시되는 값의 기준은?",
+   "choices": [
+    "IQR × 1.5를 벗어난 값",
+    "중앙값의 2배를 넘는 값",
+    "상위 10% 값",
+    "평균 ± 표준편차"
+   ],
+   "answer": 0,
+   "explain": "상자 끝에서 IQR×1.5보다 더 바깥의 값은 점으로 표시되며 이상치 후보가 된다."
+  },
+  {
+   "type": "mc",
+   "q": "plt.subplots()가 만드는 객체 중 '그래프들을 담는 전체 그림(캔버스)'은?",
+   "choices": [
+    "Plot",
+    "Figure",
+    "Axes",
+    "Series"
+   ],
+   "answer": 1,
+   "explain": "Figure는 전체 그림, Axes는 개별 그래프."
+  },
+  {
+   "type": "mc",
+   "q": "범주형 변수 두 개의 관계를 파악하는 데 쓰는 그림은?",
+   "choices": [
+    "히스토그램",
+    "모자이크 그림",
+    "바이올린 그림",
+    "산점도"
+   ],
+   "answer": 1,
+   "explain": "산점도는 연속형 변수 간 관계, 모자이크 그림은 범주형 변수 간 관계."
+  },
+  {
+   "type": "ox",
+   "q": "히스토그램은 bin(구간)의 개수를 바꿔도 모양이 거의 달라지지 않는다.",
+   "answer": false,
+   "explain": "bin 수에 따라 모양이 많이 달라지므로 여러 값으로 그려 보는 것이 좋다."
+  },
+  {
+   "type": "mc",
+   "q": "바이올린 그림이 상자 그림에 더해 보여 주는 정보는?",
+   "choices": [
+    "변수 간 상관계수",
+    "결측치 개수",
+    "평균의 신뢰구간",
+    "추정된 데이터 밀도"
+   ],
+   "answer": 3,
+   "explain": "커널 밀도 추정(KDE)으로 추정한 밀도를 바깥 윤곽으로 그린다."
+  },
+  {
+   "type": "mc",
+   "q": "sns.pairplot으로 산점도 행렬을 그릴 때 주대각선(같은 변수끼리)에 그려지는 것은?",
+   "choices": [
+    "히스토그램",
+    "직선",
+    "빈칸",
+    "상자 그림"
+   ],
+   "answer": 0,
+   "explain": "같은 변수끼리의 산점도는 의미가 없어 히스토그램을 그려 준다."
+  },
+  {
+   "type": "ox",
+   "q": "Colab 노트북에서는 plt.show()를 생략해도 그림이 그려진다.",
+   "answer": true,
+   "explain": "plt.show()는 스크립트·터미널 환경에서 필요하다."
+  },
+  {
+   "type": "mc",
+   "q": "Series [1, 1, 2, 2, 3]에 nunique()를 호출한 결과는?",
+   "choices": [
+    "5",
+    "1",
+    "2",
+    "3"
+   ],
+   "answer": 3,
+   "explain": "고유값은 1, 2, 3으로 3개."
+  }
+ ],
+ "notes": "강의자료의 plt.style.use('seaborn')은 강의에서 쓴 matplotlib 3.7.1에서는 동작하지만, 3.6부터 'seaborn-v0_8'로 이름이 바뀌었고 3.8 이후에는 'seaborn' 이름이 제거되었다. 최신 Colab에서 오류가 나면 강의 안내대로 버전을 맞추거나 'seaborn-v0_8'을 쓰면 된다. 또 강의는 LIMIT_BAL을 '잔고'로 설명했는데, UCI 데이터 설명 기준으로는 신용 한도(Amount of the given credit)다."
 }

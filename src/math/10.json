@@ -1,49 +1,626 @@
 {
-  "no": 10,
-  "title": "함수의 미분 (2): 연쇄법칙, 음함수 미분, 초월함수 미분, 로피탈 정리",
-  "sources": ["transcript", "pdf"],
-  "summary": [
-    "합성함수는 회전수가 다른 톱니바퀴의 연결처럼 x가 y를(y = g(x)), y가 z를(z = f(y)) 차례로 변화시킨다.",
-    "연쇄법칙(chain rule): dz/dx = dz/dy · dy/dx = f′(g(x))·g′(x). 미분 기호가 분수처럼 약분되는 직관적 형태(실제 약분은 아님). 증명은 t = g(x+h) − g(x)로 두고 g가 연속이라 h → 0이면 t → 0임을 이용(t ≠ 0 부분은 추가 증명 필요해 생략).",
-    "양함수(explicit): y = f(x)처럼 명시적으로 정리된 함수. 음함수(implicit, '숨어 있다'는 뉘앙스): F(x, y) = 0처럼 방정식으로 주어지고 y가 x에 의해 간접적으로 결정되는 함수. 원 x² + y² = 1을 양함수로 쓰면 y = ±√(1 − x²) 두 개로 나뉘어 비효율적.",
-    "음함수 미분법: y를 x의 함수로 보고 연쇄법칙을 적용해 방정식 양변을 x로 미분. 원: 2x + 2y·dy/dx = 0 → dy/dx = −x/y. y가 남아도 접선 문제는 점의 좌표를 대입하면 된다. 양함수라도 미분이 어려우면 식을 변형해 음함수 미분을 쓸 수 있다.",
-    "초월함수 미분(공식 활용 중심): (sin x)′ = cos x, (cos x)′ = −sin x, (tan x)′ = sec²x. 몫의 미분법으로 (cosec x)′ = −cot x·cosec x, (sec x)′ = tan x·sec x, (cot x)′ = −cosec²x.",
-    "역삼각함수: y = arctan x (−π/2 < y < π/2) ⇔ x = tan y. 음함수 미분 1 = sec²y·dy/dx, sec²y = tan²y + 1 = x² + 1 → (arctan x)′ = 1/(x² + 1).",
-    "지수·로그함수: (aˣ)′ = ln a·aˣ, (eˣ)′ = eˣ(미분해도 자기 자신), (logₐx)′ = 1/(ln a·x), (ln x)′ = 1/x.",
-    "실수 지수 거듭제곱: (x^α)′ = αx^(α−1) (α ∈ R). x^α = e^(α ln x)에 연쇄법칙을 적용해 증명. 무리함수 미분이 가능해진다.",
-    "로그 미분법: 곱·몫·거듭제곱이 얽힌 함수는 g(x) = ln f(x)로 바꿔 미분하면 g′ = f′/f이므로 f′ = f·g′.",
-    "로피탈의 정리: x = a 근방에서 미분가능한 f, g에 대해 lim f = lim g = 0 또는 lim |f| = lim |g| = ∞이고 lim f′/g′이 존재하면 lim f/g = lim f′/g′. 0/0, ∞/∞ 부정형의 극한을 미분으로 구한다.",
-    "부록: 파이썬 SymPy 패키지로 대수적·초월함수 미분과 음함수 미분을 할 수 있다(sp.symbols, sp.diff, sp.Function, sp.solve, sp.Eq, sp.atan, sp.Rational)."
-  ],
-  "concepts": [
-    {"term": "연쇄법칙", "desc": "겉함수의 미분 × 속함수의 미분. ((x³+x+1)¹⁰)′ = 10(x³+x+1)⁹(3x²+1)."},
-    {"term": "음함수 미분", "desc": "y를 x의 함수로 보고 y가 들어간 항은 (y에 대한 미분)·dy/dx. xy 항은 곱의 미분법: y + x·dy/dx."},
-    {"term": "삼각함수 도함수", "desc": "sin → cos, cos → −sin, tan → sec², sec → sec·tan, cosec → −cosec·cot, cot → −cosec²."},
-    {"term": "지수·로그 도함수", "desc": "eˣ → eˣ, aˣ → aˣ ln a, ln x → 1/x, logₐx → 1/(x ln a)."},
-    {"term": "로피탈의 정리", "desc": "0/0 또는 ∞/∞ 꼴일 때만 적용. 분자·분모를 '각각' 미분한다(몫의 미분법 아님)."}
-  ],
-  "code": [
-    {"title": "예제 5.11·5.12 음함수 미분으로 접선", "code": "타원 x²/32 + y²/8 = 1, 점 (4, 2)\n2x/32 + (2y/8)·dy/dx = 0 → dy/dx = −x/(4y) = −1/2\n접선: y = −(1/2)(x − 4) + 2 = −x/2 + 4\n\n곡선 x³ + xy + y² = 1, 점 (1, 0)\n3x² + y + x·dy/dx + 2y·dy/dx = 0 → dy/dx = −(3x² + y)/(x + 2y) = −3\n접선: y = −3x + 3"},
-    {"title": "예제 5.13 양함수를 음함수로", "code": "y = √(x − 1) + 2 (x > 1) ⇔ x = (y − 2)² + 1 (y > 2)\n1 = 2(y − 2)·dy/dx → dy/dx = 1/(2(y − 2)) = 1/(2√(x − 1))"},
-    {"title": "예제 5.17·5.19 초월함수와 실수 지수", "code": "f(x) = e^(x²)          → f′ = 2x·e^(x²)\ng(x) = sin(x²)·ln(5x)  → g′ = 2x·cos(x²)·ln(5x) + sin(x²)/x\nh(x) = 5ˣ·log₅x        → h′ = 5ˣ(ln x + 1/(x ln 5))\ny = ∛(2 − x²) = (2 − x²)^(1/3)\ndy/dx = (1/3)(2 − x²)^(−2/3)·(−2x), 점 (1,1)에서 −2/3\n접선: y = −(2/3)x + 5/3"},
-    {"title": "로피탈의 정리", "code": "lim_{x→0} tan x / sin x   (0/0 꼴)\n= lim sec²x / cos x = 1/1 = 1"},
-    {"title": "SymPy로 미분 (부록)", "code": "import sympy as sp\nx = sp.symbols('x')\nsp.diff((x**3 + x + 1)**10, x)   # 10*(3*x**2 + 1)*(x**3 + x + 1)**9\nsp.diff(sp.atan(x), x)            # 1/(x**2 + 1)\n\n# 음함수 미분\ny = sp.Function('y')(x)\nF = x**3 + x*y + y**2 - 1\ndydx = sp.solve(sp.diff(F, x), sp.diff(y, x))[0]\nsp.Eq(sp.diff(y, x), dydx)        # -(3x² + y)/(x + 2y)"}
-  ],
-  "tips": [
-    "연쇄법칙: 속함수를 y로 치환해 dz/dy · dy/dx.",
-    "음함수 미분 후 접선: 점을 대입해 기울기만 구하면 된다.",
-    "삼각·지수·로그 도함수 공식 암기, (arctan x)′ = 1/(1 + x²).",
-    "로피탈의 정리는 0/0, ∞/∞ 부정형에서만, 분자·분모를 각각 미분."
-  ],
-  "quiz": [
-    {"type": "mc", "q": "z = (x³ + x + 1)¹⁰의 도함수는?", "choices": ["10(x³ + x + 1)⁹", "10(x³ + x + 1)⁹(3x² + 1)", "(3x² + 1)¹⁰", "10(3x² + 1)⁹"], "answer": 1, "explain": "겉함수 미분 10y⁹에 속함수 미분 3x² + 1을 곱한다."},
-    {"type": "mc", "q": "원 x² + y² = 1에서 dy/dx는?", "choices": ["x/y", "−x/y", "−y/x", "2x"], "answer": 1, "explain": "2x + 2y·dy/dx = 0."},
-    {"type": "mc", "q": "(cos x)′는?", "choices": ["sin x", "−sin x", "sec²x", "−cos x"], "answer": 1, "explain": "cos x를 미분하면 −sin x."},
-    {"type": "mc", "q": "(arctan x)′는?", "choices": ["sec²x", "1/(1 + x²)", "1/√(1 − x²)", "−1/(1 + x²)"], "answer": 1, "explain": "x = tan y로 놓고 음함수 미분."},
-    {"type": "mc", "q": "(ln x)′는?", "choices": ["ln x", "1/x", "eˣ", "x ln x"], "answer": 1, "explain": "자연로그의 도함수."},
-    {"type": "ox", "q": "eˣ는 미분해도 자기 자신이다.", "answer": true, "explain": "(eˣ)′ = ln e · eˣ = eˣ."},
-    {"type": "mc", "q": "lim_{x→0} tan x / sin x의 값은?", "choices": ["0", "1", "∞", "존재하지 않음"], "answer": 1, "explain": "0/0 꼴, 로피탈: sec²x / cos x → 1."},
-    {"type": "ox", "q": "로피탈의 정리는 극한이 0/0 또는 ∞/∞ 꼴일 때 적용할 수 있다.", "answer": true, "explain": "그 외의 꼴에는 바로 적용할 수 없다."}
-  ],
-  "notes": "강의자료 예제 5.17 ②는 sin(x²)·ln(5x)의 곱이다(전사본의 '플러스'는 오인식). 전사본의 '연세법칙'은 연쇄법칙, '목세·고배·모개 미분법'은 몫·곱의 미분법, '자연상수 2'는 e, '심파이'는 SymPy다."
+ "no": 10,
+ "title": "함수의 미분 (2): 연쇄법칙, 음함수 미분, 초월함수 미분, 로피탈 정리",
+ "sources": [
+  "transcript",
+  "pdf"
+ ],
+ "summary": [
+  "10강은 교재 5장 함수의 미분(2). 연쇄법칙, 음함수 미분법, 초월함수의 미분, 실수 지수 거듭제곱의 미분, 로그 미분법, 로피탈의 정리, SymPy 미분을 다룬다.",
+  "합성함수는 회전수가 다른 톱니바퀴처럼 x가 y = g(x)를, y가 z = f(y)를 차례로 변화시키는 함수다.",
+  "연쇄법칙(chain rule): 미분가능한 z = f(y), y = g(x)의 합성함수 z = f(g(x))도 미분가능하고 dz/dx = (dz/dy)(dy/dx) = f′(g(x))·g′(x).",
+  "말로 하면 '겉함수의 미분 × 속함수의 미분'. 미분 기호가 분수처럼 약분되는 모양이지만 실제 약분은 아니다(외우기 쉬운 직관).",
+  "연쇄법칙의 직관적 증명: t = g(x + h) − g(x)로 두면 극한을 (f(y + t) − f(y))/t × (g(x + h) − g(x))/h로 나눌 수 있다. g가 연속이라 h → 0이면 t → 0. (t ≠ 0에 대한 엄밀한 부분은 생략.)",
+  "예: z = (x³ + x + 1)¹⁰ → z = y¹⁰, y = x³ + x + 1 → dz/dx = 10(x³ + x + 1)⁹(3x² + 1).",
+  "예: z = (x³ − 1)⁵ + (x³ − 1)³ + 1 → 겉함수 y⁵ + y³ + 1, 속함수 y = x³ − 1 → dz/dx = (5y⁴ + 3y²)·3x² = 3x²(x³ − 1)²{5(x³ − 1)² + 3}.",
+  "양함수(explicit function): y = f(x)처럼 y가 x에 대해 명시적으로 정리된 함수.",
+  "음함수(implicit function): F(x, y) = 0처럼 방정식으로 주어지고 y가 x에 의해 간접적으로 결정되는 함수. implicit에는 '숨어 있다'는 뉘앙스가 있다.",
+  "모든 곡선을 양함수로 바꾸는 것은 비효율적이거나 불가능하다. 원 x² + y² = 1을 양함수로 쓰면 y = ±√(1 − x²) 두 개로 나뉜다.",
+  "음함수 미분법: y를 x의 함수로 보고 연쇄법칙을 적용해 방정식 전체를 x로 미분한 뒤 dy/dx에 대해 정리한다. y² → 2y·dy/dx.",
+  "예: x² + y² = 1 → 2x + 2y·dy/dx = 0 → dy/dx = −x/y. 결과에 y가 남아도, 접선 문제에서는 점의 좌표를 넣어 미분계수를 구하면 된다.",
+  "예제: 타원 x²/32 + y²/8 = 1 위 점 (4, 2) → dy/dx = −x/(4y) = −1/2 → 접선 y = −x/2 + 4.",
+  "xy처럼 x와 y가 곱해진 항은 곱의 미분법을 쓴다: (xy)′ = y + x·dy/dx.",
+  "예제: x³ + xy + y² = 1 위 점 (1, 0) → 3x² + y + (x + 2y)dy/dx = 0 → dy/dx = −(3x² + y)/(x + 2y) = −3 → 접선 y = −3x + 3.",
+  "양함수라도 미분이 어려우면 음함수로 바꿔 미분할 수 있다. y = √(x − 1) + 2 (x > 1) ⇔ x = (y − 2)² + 1 (y > 2) → 1 = 2(y − 2)dy/dx → dy/dx = 1/(2√(x − 1)). 정의역 조건이 있어야 두 식이 같다.",
+  "초월함수: 삼각함수, 지수함수, 로그함수 등. 주기·진동 분석, 공학 신호 제어 등에 쓰인다. 강의는 공식 유도보다 활용에 중점을 둔다.",
+  "삼각함수 기본 도함수: (sin x)′ = cos x, (cos x)′ = −sin x, (tan x)′ = sec²x (tan은 sin/cos에 몫의 미분법).",
+  "몫의 미분법으로 유도: (cosec x)′ = −cot x·cosec x, (sec x)′ = tan x·sec x, (cot x)′ = −cosec²x.",
+  "arctan x: tan x를 (−π/2, π/2)로 제한하면 실수 전체와 일대일 대응이라 역함수 y = arctan x가 존재. 정의역은 실수 전체, 치역은 (−π/2, π/2).",
+  "(arctan x)′ 유도: x = tan y를 음함수 미분 → 1 = sec²y·dy/dx. sin²y + cos²y = 1을 cos²y로 나누면 sec²y = tan²y + 1 = x² + 1 → (arctan x)′ = 1/(x² + 1).",
+  "지수함수: (aˣ)′ = aˣ ln a (a > 0). 밑이 e이면 ln e = 1이라 (eˣ)′ = eˣ, 미분해도 자기 자신이라 자연지수함수를 많이 쓴다.",
+  "로그함수: (logₐx)′ = 1/(x ln a) (a > 0, a ≠ 1). 밑이 e이면 (ln x)′ = 1/x.",
+  "예제: f(x) = e^(x²) → f′ = 2x·e^(x²) (연쇄법칙).",
+  "예제: g(x) = sin(x²)·ln(5x) → 곱의 미분 + 연쇄법칙 → g′ = 2x cos(x²) ln(5x) + sin(x²)/x.",
+  "예제: h(x) = 5ˣ·log₅x → h′ = 5ˣ ln 5·log₅x + 5ˣ/(x ln 5). log₅x = ln x/ln 5(밑변환)를 쓰면 5ˣ(ln x + 1/(x ln 5)).",
+  "실수 지수 거듭제곱: α가 임의의 실수일 때 (x^α)′ = αx^(α−1). 정수 지수일 때와 같은 공식이 실수로 확장된다.",
+  "증명: x^α = e^(α ln x)로 쓰고 연쇄법칙 적용 → e^(α ln x)·(α/x) = x^α·α/x = αx^(α−1).",
+  "이 공식으로 무리함수를 미분할 수 있다. 예: y = ∛(2 − x²) = (2 − x²)^(1/3) → dy/dx = (1/3)(2 − x²)^(−2/3)(−2x). 점 (1, 1)에서 기울기 −2/3, 접선 y = −(2/3)x + 5/3.",
+  "로그 미분법: 곱·몫·거듭제곱이 복잡하게 얽힌 f(x) > 0은 g(x) = ln f(x)로 두면 g′ = f′/f이므로 f′ = f·g′. 로그를 취하면 곱은 합, 몫은 차, 지수는 계수로 바뀐다.",
+  "예제: f(x) = √x·(x − 1)^(1/4) / ((1 + x²)³(1 + x⁴)⁶) (x > 1) → g = ½ln x + ¼ln(x − 1) − 3ln(1 + x²) − 6ln(1 + x⁴) → g′ = 1/(2x) + 1/(4(x − 1)) − 6x/(1 + x²) − 24x³/(1 + x⁴) → f′ = f·g′.",
+  "로피탈의 정리: x = a 근방에서 미분가능한 f, g에 대해 lim f = lim g = 0이거나 lim |f| = lim |g| = ∞이고, lim f′/g′이 존재하면 lim f/g = lim f′/g′.",
+  "로피탈의 정리는 극한에 관한 정리지만 미분으로 극한을 구하므로 미분 단원에서 다룬다. 0/0, ∞/∞ 부정형에만 적용한다(분자·분모를 각각 미분, 몫의 미분이 아님).",
+  "예제: lim(x→0) tan x/sin x는 0/0 꼴 → lim sec²x/cos x = 1/1 = 1.",
+  "부록 SymPy: 대수함수·초월함수 미분과 음함수 미분을 지원한다. import sympy as sp, x = sp.symbols('x')로 기호변수 선언, sp.diff(f, x)로 도함수.",
+  "SymPy 음함수 미분: y = sp.Function('y')(x)로 y가 x의 함수임을 선언 → 방정식을 F = 0 꼴로 입력 → sp.diff(F, x) → sp.solve(…, sp.diff(y, x))[0]으로 dy/dx (solve 결과가 리스트라 [0]).",
+  "SymPy 기타: sp.Eq로 보기 좋게 출력, 역탄젠트는 sp.atan, 분수 지수는 sp.Rational(1, 2)처럼 써야 0.5 같은 소수 대신 분수로 나온다."
+ ],
+ "concepts": [
+  {
+   "term": "연쇄법칙",
+   "desc": "겉함수의 미분 × 속함수의 미분. ((x³+x+1)¹⁰)′ = 10(x³+x+1)⁹(3x²+1)."
+  },
+  {
+   "term": "음함수 미분",
+   "desc": "y를 x의 함수로 보고 y가 들어간 항은 (y에 대한 미분)·dy/dx. xy 항은 곱의 미분법: y + x·dy/dx."
+  },
+  {
+   "term": "삼각함수 도함수",
+   "desc": "sin → cos, cos → −sin, tan → sec², sec → sec·tan, cosec → −cosec·cot, cot → −cosec²."
+  },
+  {
+   "term": "지수·로그 도함수",
+   "desc": "eˣ → eˣ, aˣ → aˣ ln a, ln x → 1/x, logₐx → 1/(x ln a)."
+  },
+  {
+   "term": "로피탈의 정리",
+   "desc": "0/0 또는 ∞/∞ 꼴일 때만 적용. 분자·분모를 '각각' 미분한다(몫의 미분법 아님)."
+  }
+ ],
+ "code": [
+  {
+   "title": "예제 5.11·5.12 음함수 미분으로 접선",
+   "code": "타원 x²/32 + y²/8 = 1, 점 (4, 2)\n2x/32 + (2y/8)·dy/dx = 0 → dy/dx = −x/(4y) = −1/2\n접선: y = −(1/2)(x − 4) + 2 = −x/2 + 4\n\n곡선 x³ + xy + y² = 1, 점 (1, 0)\n3x² + y + x·dy/dx + 2y·dy/dx = 0 → dy/dx = −(3x² + y)/(x + 2y) = −3\n접선: y = −3x + 3"
+  },
+  {
+   "title": "예제 5.13 양함수를 음함수로",
+   "code": "y = √(x − 1) + 2 (x > 1) ⇔ x = (y − 2)² + 1 (y > 2)\n1 = 2(y − 2)·dy/dx → dy/dx = 1/(2(y − 2)) = 1/(2√(x − 1))"
+  },
+  {
+   "title": "예제 5.17·5.19 초월함수와 실수 지수",
+   "code": "f(x) = e^(x²)          → f′ = 2x·e^(x²)\ng(x) = sin(x²)·ln(5x)  → g′ = 2x·cos(x²)·ln(5x) + sin(x²)/x\nh(x) = 5ˣ·log₅x        → h′ = 5ˣ(ln x + 1/(x ln 5))\ny = ∛(2 − x²) = (2 − x²)^(1/3)\ndy/dx = (1/3)(2 − x²)^(−2/3)·(−2x), 점 (1,1)에서 −2/3\n접선: y = −(2/3)x + 5/3"
+  },
+  {
+   "title": "로피탈의 정리",
+   "code": "lim_{x→0} tan x / sin x   (0/0 꼴)\n= lim sec²x / cos x = 1/1 = 1"
+  },
+  {
+   "title": "SymPy로 미분 (부록)",
+   "code": "import sympy as sp\nx = sp.symbols('x')\nsp.diff((x**3 + x + 1)**10, x)   # 10*(3*x**2 + 1)*(x**3 + x + 1)**9\nsp.diff(sp.atan(x), x)            # 1/(x**2 + 1)\n\n# 음함수 미분\ny = sp.Function('y')(x)\nF = x**3 + x*y + y**2 - 1\ndydx = sp.solve(sp.diff(F, x), sp.diff(y, x))[0]\nsp.Eq(sp.diff(y, x), dydx)        # -(3x² + y)/(x + 2y)"
+  }
+ ],
+ "tips": [
+  "연쇄법칙: 속함수를 y로 치환해 dz/dy · dy/dx.",
+  "음함수 미분 후 접선: 점을 대입해 기울기만 구하면 된다.",
+  "삼각·지수·로그 도함수 공식 암기, (arctan x)′ = 1/(1 + x²).",
+  "로피탈의 정리는 0/0, ∞/∞ 부정형에서만, 분자·분모를 각각 미분."
+ ],
+ "quiz": [
+  {
+   "type": "mc",
+   "q": "z = (x³ + x + 1)¹⁰의 도함수는?",
+   "choices": [
+    "10(3x² + 1)⁹",
+    "(3x² + 1)¹⁰",
+    "10(x³ + x + 1)⁹(3x² + 1)",
+    "10(x³ + x + 1)⁹"
+   ],
+   "answer": 2,
+   "explain": "겉함수 미분 10y⁹에 속함수 미분 3x² + 1을 곱한다."
+  },
+  {
+   "type": "mc",
+   "q": "원 x² + y² = 1에서 dy/dx는?",
+   "choices": [
+    "x/y",
+    "−x/y",
+    "−y/x",
+    "2x"
+   ],
+   "answer": 1,
+   "explain": "2x + 2y·dy/dx = 0."
+  },
+  {
+   "type": "mc",
+   "q": "(cos x)′는?",
+   "choices": [
+    "−sin x",
+    "sec²x",
+    "sin x",
+    "−cos x"
+   ],
+   "answer": 0,
+   "explain": "cos x를 미분하면 −sin x."
+  },
+  {
+   "type": "mc",
+   "q": "(arctan x)′는?",
+   "choices": [
+    "1/√(1 − x²)",
+    "sec²x",
+    "−1/(1 + x²)",
+    "1/(1 + x²)"
+   ],
+   "answer": 3,
+   "explain": "x = tan y로 놓고 음함수 미분."
+  },
+  {
+   "type": "mc",
+   "q": "(ln x)′는?",
+   "choices": [
+    "x ln x",
+    "1/x",
+    "ln x",
+    "eˣ"
+   ],
+   "answer": 1,
+   "explain": "자연로그의 도함수."
+  },
+  {
+   "type": "ox",
+   "q": "eˣ는 미분해도 자기 자신이다.",
+   "answer": true,
+   "explain": "(eˣ)′ = ln e · eˣ = eˣ."
+  },
+  {
+   "type": "mc",
+   "q": "lim_{x→0} tan x / sin x의 값은?",
+   "choices": [
+    "존재하지 않음",
+    "0",
+    "1",
+    "∞"
+   ],
+   "answer": 2,
+   "explain": "0/0 꼴, 로피탈: sec²x / cos x → 1."
+  },
+  {
+   "type": "ox",
+   "q": "로피탈의 정리는 극한이 0/0 또는 ∞/∞ 꼴일 때 적용할 수 있다.",
+   "answer": true,
+   "explain": "그 외의 꼴에는 바로 적용할 수 없다."
+  },
+  {
+   "type": "mc",
+   "q": "연쇄법칙을 바르게 나타낸 것은?",
+   "choices": [
+    "(f(g(x)))′ = f′(g(x)) + g′(x)",
+    "(f(g(x)))′ = f′(x)g′(x)",
+    "(f(g(x)))′ = f(g′(x))",
+    "(f(g(x)))′ = f′(g(x))·g′(x)"
+   ],
+   "answer": 3,
+   "explain": "겉함수의 미분 × 속함수의 미분."
+  },
+  {
+   "type": "mc",
+   "q": "y = (2x + 1)⁵의 도함수는?",
+   "choices": [
+    "(2x + 1)⁴",
+    "10x(2x + 1)⁴",
+    "5(2x + 1)⁴",
+    "10(2x + 1)⁴"
+   ],
+   "answer": 3,
+   "explain": "5(2x + 1)⁴ × 2."
+  },
+  {
+   "type": "mc",
+   "q": "음함수 미분법에서 y³을 x로 미분하면?",
+   "choices": [
+    "3x²",
+    "3y²",
+    "3y²·dy/dx",
+    "y³·dy/dx"
+   ],
+   "answer": 2,
+   "explain": "y를 x의 함수로 보고 연쇄법칙."
+  },
+  {
+   "type": "mc",
+   "q": "양함수 대신 음함수 미분법이 유리한 경우로 강의에서 든 예는?",
+   "choices": [
+    "y = 3x + 1",
+    "원 x² + y² = 1",
+    "y = x²",
+    "y = eˣ"
+   ],
+   "answer": 1,
+   "explain": "양함수로 쓰면 y = ±√(1 − x²) 두 개로 나뉜다."
+  },
+  {
+   "type": "mc",
+   "q": "곡선 x³ + xy + y² = 1 위 점 (1, 0)에서 접선의 기울기는?",
+   "choices": [
+    "−1/3",
+    "3",
+    "−3",
+    "0"
+   ],
+   "answer": 2,
+   "explain": "dy/dx = −(3x² + y)/(x + 2y) = −3."
+  },
+  {
+   "type": "mc",
+   "q": "타원 x²/32 + y²/8 = 1 위 점 (4, 2)에서 접선의 방정식은?",
+   "choices": [
+    "y = −x/2 + 4",
+    "y = −x/4 + 3",
+    "y = x/2",
+    "y = −2x + 10"
+   ],
+   "answer": 0,
+   "explain": "dy/dx = −x/(4y) = −1/2."
+  },
+  {
+   "type": "mc",
+   "q": "x² + y² = 25 위 점 (3, 4)에서 접선의 기울기는?",
+   "choices": [
+    "4/3",
+    "−4/3",
+    "3/4",
+    "−3/4"
+   ],
+   "answer": 3,
+   "explain": "dy/dx = −x/y = −3/4."
+  },
+  {
+   "type": "mc",
+   "q": "(tan x)′는?",
+   "choices": [
+    "cos²x",
+    "sec x",
+    "sec²x",
+    "−cosec²x"
+   ],
+   "answer": 2,
+   "explain": "sin x/cos x에 몫의 미분법."
+  },
+  {
+   "type": "mc",
+   "q": "(sec x)′는?",
+   "choices": [
+    "sec²x",
+    "cot x·cosec x",
+    "−tan x·sec x",
+    "tan x·sec x"
+   ],
+   "answer": 3,
+   "explain": "(1/cos x)′ = sin x/cos²x."
+  },
+  {
+   "type": "mc",
+   "q": "(cot x)′는?",
+   "choices": [
+    "−sec²x",
+    "−cot x·cosec x",
+    "cosec²x",
+    "−cosec²x"
+   ],
+   "answer": 3,
+   "explain": "(cos x/sin x)′ = −1/sin²x."
+  },
+  {
+   "type": "mc",
+   "q": "(arctan x)′를 구할 때 사용한 방법은?",
+   "choices": [
+    "부분적분",
+    "로그 미분법",
+    "로피탈의 정리",
+    "x = tan y로 두고 음함수 미분"
+   ],
+   "answer": 3,
+   "explain": "1 = sec²y·dy/dx, sec²y = 1 + x²."
+  },
+  {
+   "type": "mc",
+   "q": "(3ˣ)′는?",
+   "choices": [
+    "3ˣ",
+    "3ˣ/ln 3",
+    "x·3ˣ⁻¹",
+    "3ˣ ln 3"
+   ],
+   "answer": 3,
+   "explain": "(aˣ)′ = aˣ ln a."
+  },
+  {
+   "type": "mc",
+   "q": "(log₂x)′는?",
+   "choices": [
+    "1/x",
+    "ln 2/x",
+    "x ln 2",
+    "1/(x ln 2)"
+   ],
+   "answer": 3,
+   "explain": "(logₐx)′ = 1/(x ln a)."
+  },
+  {
+   "type": "mc",
+   "q": "f(x) = e^(x²)의 도함수는?",
+   "choices": [
+    "2x·e^(x²)",
+    "x²e^(x²−1)",
+    "e^(x²)",
+    "2e^(x²)"
+   ],
+   "answer": 0,
+   "explain": "겉 eʸ, 속 x² → eʸ·2x."
+  },
+  {
+   "type": "mc",
+   "q": "g(x) = sin(x²)·ln(5x)의 도함수는?",
+   "choices": [
+    "cos(x²)/(5x)",
+    "cos(x²) ln(5x) + sin(x²)/(5x)",
+    "2x cos(x²) + 1/x",
+    "2x cos(x²) ln(5x) + sin(x²)/x"
+   ],
+   "answer": 3,
+   "explain": "곱의 미분 + 연쇄법칙. (ln 5x)′ = 5/(5x) = 1/x."
+  },
+  {
+   "type": "mc",
+   "q": "(√x)′는?",
+   "choices": [
+    "2√x",
+    "1/(2√x)",
+    "1/√x",
+    "√x/2"
+   ],
+   "answer": 1,
+   "explain": "(x^(1/2))′ = (1/2)x^(−1/2)."
+  },
+  {
+   "type": "mc",
+   "q": "(x^α)′ = αx^(α−1)이 α가 실수일 때도 성립함을 보일 때 쓴 식은?",
+   "choices": [
+    "x^α = e^(α ln x)",
+    "x^α = α ln x",
+    "x^α = (eˣ)^α",
+    "x^α = ln(αx)"
+   ],
+   "answer": 0,
+   "explain": "e^(α ln x)에 연쇄법칙."
+  },
+  {
+   "type": "mc",
+   "q": "y = ∛(2 − x²) 위 점 (1, 1)에서 접선의 기울기는?",
+   "choices": [
+    "−1/3",
+    "−2",
+    "2/3",
+    "−2/3"
+   ],
+   "answer": 3,
+   "explain": "(1/3)(1)^(−2/3)(−2) = −2/3."
+  },
+  {
+   "type": "mc",
+   "q": "로그 미분법에서 g(x) = ln f(x)일 때 f′(x)는?",
+   "choices": [
+    "ln g′(x)",
+    "f(x)·g′(x)",
+    "g′(x)/f(x)",
+    "g′(x)"
+   ],
+   "answer": 1,
+   "explain": "g′ = f′/f → f′ = f·g′."
+  },
+  {
+   "type": "mc",
+   "q": "로피탈의 정리를 적용할 수 있는 극한의 꼴은?",
+   "choices": [
+    "1/0",
+    "0 × 1",
+    "0/0 또는 ∞/∞",
+    "∞ − ∞만"
+   ],
+   "answer": 2,
+   "explain": "0/0, ∞/∞ 부정형."
+  },
+  {
+   "type": "mc",
+   "q": "로피탈의 정리에서 하는 계산은?",
+   "choices": [
+    "f/g를 몫의 미분법으로 미분",
+    "분모만 미분",
+    "분자만 미분",
+    "분자와 분모를 각각 미분"
+   ],
+   "answer": 3,
+   "explain": "lim f′/g′을 구한다."
+  },
+  {
+   "type": "mc",
+   "q": "lim(x→0) (eˣ − 1)/x의 값은?",
+   "choices": [
+    "0",
+    "e",
+    "∞",
+    "1"
+   ],
+   "answer": 3,
+   "explain": "0/0 꼴 → lim eˣ/1 = 1."
+  },
+  {
+   "type": "mc",
+   "q": "SymPy로 함수 f를 x에 대해 미분하는 명령은?",
+   "choices": [
+    "sp.diff(f, x)",
+    "sp.limit(f, x)",
+    "sp.solve(f, x)",
+    "sp.integrate(f, x)"
+   ],
+   "answer": 0,
+   "explain": "diff는 differentiation."
+  },
+  {
+   "type": "mc",
+   "q": "SymPy 음함수 미분에서 y를 x의 함수로 선언하는 코드는?",
+   "choices": [
+    "y = sp.Eq(x)",
+    "y = sp.Function('y')(x)",
+    "y = sp.diff(x)",
+    "y = sp.symbols('y')"
+   ],
+   "answer": 1,
+   "explain": "Function으로 y(x)를 만든다."
+  },
+  {
+   "type": "mc",
+   "q": "SymPy에서 1/2을 0.5가 아닌 분수로 다루려면?",
+   "choices": [
+    "float(1/2)",
+    "sp.Frac(1, 2)",
+    "sp.Rational(1, 2)",
+    "1/2"
+   ],
+   "answer": 2,
+   "explain": "Rational은 유리수를 정확히 표현."
+  }
+ ],
+ "notes": "강의자료 예제 5.17 ②는 sin(x²)·ln(5x)의 곱이다(전사본의 '플러스'는 오인식). 전사본의 '연세법칙'은 연쇄법칙, '목세·고배·모개 미분법'은 몫·곱의 미분법, '자연상수 2'는 e, '심파이'는 SymPy다.",
+ "cards": [
+  {
+   "f": "연쇄법칙 (chain rule)",
+   "b": "dz/dx = (dz/dy)(dy/dx) = f′(g(x))·g′(x)"
+  },
+  {
+   "f": "연쇄법칙 한 줄 요약",
+   "b": "겉함수의 미분 × 속함수의 미분"
+  },
+  {
+   "f": "((x³ + x + 1)¹⁰)′",
+   "b": "10(x³ + x + 1)⁹(3x² + 1)"
+  },
+  {
+   "f": "양함수 (explicit function)",
+   "b": "y = f(x)처럼 명시적으로 정리된 함수"
+  },
+  {
+   "f": "음함수 (implicit function)",
+   "b": "F(x, y) = 0처럼 y가 간접적으로 정해지는 함수"
+  },
+  {
+   "f": "음함수 미분법",
+   "b": "y를 x의 함수로 보고 연쇄법칙으로 양변을 x로 미분"
+  },
+  {
+   "f": "d/dx (y²)",
+   "b": "2y·dy/dx"
+  },
+  {
+   "f": "d/dx (xy)",
+   "b": "y + x·dy/dx (곱의 미분)"
+  },
+  {
+   "f": "x² + y² = 1의 dy/dx",
+   "b": "−x/y"
+  },
+  {
+   "f": "타원 x²/32 + y²/8 = 1, 점 (4, 2)의 접선",
+   "b": "y = −x/2 + 4"
+  },
+  {
+   "f": "x³ + xy + y² = 1, 점 (1, 0)의 접선",
+   "b": "y = −3x + 3"
+  },
+  {
+   "f": "(sin x)′",
+   "b": "cos x"
+  },
+  {
+   "f": "(cos x)′",
+   "b": "−sin x"
+  },
+  {
+   "f": "(tan x)′",
+   "b": "sec²x"
+  },
+  {
+   "f": "(cosec x)′",
+   "b": "−cot x·cosec x"
+  },
+  {
+   "f": "(sec x)′",
+   "b": "tan x·sec x"
+  },
+  {
+   "f": "(cot x)′",
+   "b": "−cosec²x"
+  },
+  {
+   "f": "arctan x의 정의역·치역",
+   "b": "실수 전체 / (−π/2, π/2)"
+  },
+  {
+   "f": "(arctan x)′",
+   "b": "1/(x² + 1)"
+  },
+  {
+   "f": "sec²y와 tan²y의 관계",
+   "b": "sec²y = tan²y + 1"
+  },
+  {
+   "f": "(aˣ)′",
+   "b": "aˣ ln a"
+  },
+  {
+   "f": "(eˣ)′",
+   "b": "eˣ (자기 자신)"
+  },
+  {
+   "f": "(logₐx)′",
+   "b": "1/(x ln a)"
+  },
+  {
+   "f": "(ln x)′",
+   "b": "1/x"
+  },
+  {
+   "f": "(e^(x²))′",
+   "b": "2x·e^(x²)"
+  },
+  {
+   "f": "(x^α)′ (α는 실수)",
+   "b": "αx^(α−1)"
+  },
+  {
+   "f": "실수 지수 미분 증명 아이디어",
+   "b": "x^α = e^(α ln x) + 연쇄법칙"
+  },
+  {
+   "f": "로그 미분법",
+   "b": "g = ln f → g′ = f′/f → f′ = f·g′"
+  },
+  {
+   "f": "로그 미분법을 쓰는 경우",
+   "b": "곱·몫·거듭제곱이 복잡하게 얽힌 함수"
+  },
+  {
+   "f": "로피탈의 정리",
+   "b": "0/0 또는 ∞/∞ 꼴이면 lim f/g = lim f′/g′"
+  },
+  {
+   "f": "lim(x→0) tan x/sin x",
+   "b": "1"
+  },
+  {
+   "f": "SymPy 도함수",
+   "b": "sp.diff(f, x)"
+  },
+  {
+   "f": "SymPy에서 y를 x의 함수로 선언",
+   "b": "y = sp.Function('y')(x)"
+  },
+  {
+   "f": "SymPy 역탄젠트",
+   "b": "sp.atan(x)"
+  },
+  {
+   "f": "SymPy 분수를 정확히 쓰기",
+   "b": "sp.Rational(1, 2)"
+  }
+ ]
 }

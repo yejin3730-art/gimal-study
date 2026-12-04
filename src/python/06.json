@@ -1,52 +1,182 @@
 {
-  "no": 6,
-  "title": "함수의 정의와 호출, 고차 함수, 람다",
-  "sources": ["transcript", "pdf"],
-  "summary": [
-    "함수(function)는 재사용 가능한 코드 블록. 특정 기능을 독립적으로 수행하고 결과를 반환한다.",
-    "함수의 구성 요소 4가지: 이름(identifier), 매개변수(parameter), 내용(body), 반환값(return value). 정의는 def 함수이름(매개변수): … return 결과.",
-    "매개변수(parameter)는 함수가 받는 변수로 변하지 않고, 인수(argument)는 호출할 때 전달하는 값으로 매번 바뀐다. 개수가 일치해야 한다.",
-    "함수 안에서 바꾼 값은 함수 안에서만 유효(지역 변수). 함수 밖에도 반영하려면 global 키워드(전역 변수).",
-    "호출 형태: 매개변수·출력 없음(banner) / 매개변수만 / 출력만(현재 시간) / 둘 다(가장 일반적).",
-    "파이썬 고유 기능: *args(개수가 정해지지 않은 입력), 키워드 인자 hello(name=\"Tom\", age=20)(순서 무관), **kargs(키워드 인자 개수 미정), 여러 값 반환(튜플로 반환, _로 버리기), 매개변수 기본값 home=\"No where\".",
-    "고차 함수(higher-order function): 다른 함수를 인자로 받아 처리하는 함수. map, filter, reduce, sorted, any, all. reduce는 from functools import reduce가 필요. sort는 고차 함수가 아니고 sorted가 고차 함수.",
-    "람다(lambda): 이름 없는 한 줄짜리 함수(익명 함수·인라인 함수). lambda 매개변수: 식. 예) add = lambda a, b: a + b."
-  ],
-  "concepts": [
-    {"term": "함수의 구성 요소", "desc": "identifier(이름), parameter(매개변수), body(내용), return value(반환값)."},
-    {"term": "매개변수 vs 인수", "desc": "def add(a, b)의 a, b가 매개변수(parameter), add(3, 4)의 3, 4가 인수(argument)."},
-    {"term": "지역 변수 / global", "desc": "change(a) 안에서 a=a+10 해도 밖의 a는 5 그대로. global a로 선언하면 밖의 a도 15로 바뀐다."},
-    {"term": "*args", "desc": "매개변수 앞에 별표(asterisk) 하나: 개수가 정해지지 않은 인수를 묶어 받는다. add_unfixed(1,2,3,4) → 10."},
-    {"term": "키워드 인자 / **kargs", "desc": "hello(age=20, name=\"Tom\")처럼 이름을 지정하면 순서와 무관. 별표 두 개(**)는 개수 미정의 키워드 인자를 딕셔너리처럼 받는다."},
-    {"term": "여러 값 반환", "desc": "return a+b, a*b → 튜플 (30, 200)로 반환. a, _ = add_n_mult(10, 20)이면 a=30만 사용."},
-    {"term": "매개변수 기본값", "desc": "def hello(name, home=\"No where\"): hello(\"Tom\")이면 home은 No where, hello(\"Tom\", \"London\")이면 London."},
-    {"term": "map", "desc": "map(함수, iterable): 모든 원소에 함수를 적용해 같은 개수(n개)의 결과를 반환."},
-    {"term": "filter", "desc": "filter(함수, iterable): 함수 결과가 참인 원소만 반환(m ≤ n개)."},
-    {"term": "reduce", "desc": "reduce(함수, iterable): 원소들에 함수를 누적 적용해 하나의 값으로 줄인다. functools에서 import."},
-    {"term": "sorted", "desc": "sorted(iterable, key=None, reverse=False). reverse=True 내림차순, key=abs 절댓값 기준, key=len 길이 기준, key=str.lower 대소문자 무시."},
-    {"term": "any / all", "desc": "any: 하나라도 참이면 True. all: 모두 참이어야 True. 숫자 0은 거짓으로 취급."},
-    {"term": "lambda", "desc": "익명 함수(anonymous function), 인라인 함수. lambda arguments: expression."}
-  ],
-  "code": [
-    {"title": "지역 변수 vs 전역 변수 (강의자료)", "code": "def change(a):\n    a = a + 10\n    print(a)   # 15\na = 5\nchange(a)\nprint(a)       # 5\n\ndef change():\n    global a\n    a = a + 10\n    print(a)   # 15\na = 5\nchange()\nprint(a)       # 15"},
-    {"title": "가변 인자와 키워드 인자 (강의자료)", "code": "def add_unfixed(*args):\n    result = 0\n    for arg in args:\n        result = result + arg\n    return result\nadd_unfixed(1, 2, 3, 4)   # 10\n\ndef hello(name, age):\n    print(\"Hi,\", name, \", You are\", age, \"years old.\")\nhello(age=20, name=\"Tom\")   # 순서 바꿔도 OK"},
-    {"title": "고차 함수 (강의자료)", "code": "list(map(square, [1, 2, 3, 4, 5]))        # [1, 4, 9, 16, 25]\nlist(filter(is_even, [1, 2, ..., 10]))    # [2, 4, 6, 8, 10]\nfrom functools import reduce\nreduce(add, [1, 2, 3, 4, 5])               # 15\nsorted([-4, -2, 0, 2, 4], key=abs)         # [0, -2, 2, -4, 4]\nsorted([\"banana\", \"pie\", \"apple\", \"strawberry\"], key=len)\n# ['pie', 'apple', 'banana', 'strawberry']\nany([0, 0, 3, 0])   # True\nall([1, 2, 3, 0])   # False"},
-    {"title": "람다 (강의자료)", "code": "add = lambda a, b: a + b\nprint(add(10, 20))    # 30\nprint(add(1.5, 2.5))  # 4.0"}
-  ],
-  "tips": [
-    "함수 구성 요소 4가지, 매개변수와 인수의 구분.",
-    "global 유무에 따른 출력값 비교(5 vs 15).",
-    "map(개수 유지) / filter(조건 참만) / reduce(하나로) 차이, sorted의 key 옵션 결과 예측.",
-    "sort는 고차 함수가 아니고 sorted가 고차 함수라는 강의 내 언급."
-  ],
-  "quiz": [
-    {"type": "mc", "q": "강의에서 제시한 함수의 구성 요소가 아닌 것은?", "choices": ["identifier(이름)", "parameter(매개변수)", "body(내용)", "compiler(컴파일러)"], "answer": 3, "explain": "구성 요소는 이름, 매개변수, 내용, 반환값."},
-    {"type": "mc", "q": "def add(a, b): return a + b 이고 add(3, 4)를 호출했다. 3과 4는?", "choices": ["매개변수", "인수(argument)", "반환값", "식별자"], "answer": 1, "explain": "호출 시 전달하는 값이 인수, 함수 정의의 a, b가 매개변수."},
-    {"type": "mc", "q": "a = 5; def change(a): a = a + 10. change(a) 호출 후 print(a)의 결과는?", "choices": ["5", "10", "15", "오류"], "answer": 0, "explain": "함수 안에서 바꾼 값은 지역 변수라 밖에는 영향이 없다."},
-    {"type": "mc", "q": "리스트의 각 원소에 함수를 적용해 원소 개수가 같은 결과를 돌려주는 고차 함수는?", "choices": ["filter", "map", "reduce", "any"], "answer": 1, "explain": "map은 n개 입력 → n개 출력."},
-    {"type": "ox", "q": "reduce 함수는 별도 import 없이 바로 사용할 수 있다.", "answer": false, "explain": "from functools import reduce가 필요하다."},
-    {"type": "mc", "q": "sorted([-4, -2, 0, 2, 4], key=abs)의 결과는?", "choices": ["[-4, -2, 0, 2, 4]", "[0, -2, 2, -4, 4]", "[4, 2, 0, -2, -4]", "[0, 2, -2, 4, -4]"], "answer": 1, "explain": "절댓값 기준 정렬, 같은 값은 원래 순서 유지."},
-    {"type": "mc", "q": "all([1, 2, 3, 0])의 결과는?", "choices": ["True", "False", "0", "오류"], "answer": 1, "explain": "0이 거짓이므로 모두 참이 아니다."},
-    {"type": "ox", "q": "람다문은 이름이 없는 함수라서 익명 함수(anonymous function)라고도 부른다.", "answer": true, "explain": "인라인 함수라고도 한다."}
-  ]
+ "no": 6,
+ "title": "함수의 정의와 호출, 고차 함수, 람다",
+ "sources": [
+  "transcript",
+  "pdf"
+ ],
+ "summary": [
+  "함수(function)는 재사용 가능한 코드 블록. 특정 기능을 독립적으로 수행하고 결과를 반환한다.",
+  "함수의 구성 요소 4가지: 이름(identifier), 매개변수(parameter), 내용(body), 반환값(return value). 정의는 def 함수이름(매개변수): … return 결과.",
+  "매개변수(parameter)는 함수가 받는 변수로 변하지 않고, 인수(argument)는 호출할 때 전달하는 값으로 매번 바뀐다. 개수가 일치해야 한다.",
+  "함수 안에서 바꾼 값은 함수 안에서만 유효(지역 변수). 함수 밖에도 반영하려면 global 키워드(전역 변수).",
+  "호출 형태: 매개변수·출력 없음(banner) / 매개변수만 / 출력만(현재 시간) / 둘 다(가장 일반적).",
+  "파이썬 고유 기능: *args(개수가 정해지지 않은 입력), 키워드 인자 hello(name=\"Tom\", age=20)(순서 무관), **kargs(키워드 인자 개수 미정), 여러 값 반환(튜플로 반환, _로 버리기), 매개변수 기본값 home=\"No where\".",
+  "고차 함수(higher-order function): 다른 함수를 인자로 받아 처리하는 함수. map, filter, reduce, sorted, any, all. reduce는 from functools import reduce가 필요. sort는 고차 함수가 아니고 sorted가 고차 함수.",
+  "람다(lambda): 이름 없는 한 줄짜리 함수(익명 함수·인라인 함수). lambda 매개변수: 식. 예) add = lambda a, b: a + b."
+ ],
+ "concepts": [
+  {
+   "term": "함수의 구성 요소",
+   "desc": "identifier(이름), parameter(매개변수), body(내용), return value(반환값)."
+  },
+  {
+   "term": "매개변수 vs 인수",
+   "desc": "def add(a, b)의 a, b가 매개변수(parameter), add(3, 4)의 3, 4가 인수(argument)."
+  },
+  {
+   "term": "지역 변수 / global",
+   "desc": "change(a) 안에서 a=a+10 해도 밖의 a는 5 그대로. global a로 선언하면 밖의 a도 15로 바뀐다."
+  },
+  {
+   "term": "*args",
+   "desc": "매개변수 앞에 별표(asterisk) 하나: 개수가 정해지지 않은 인수를 묶어 받는다. add_unfixed(1,2,3,4) → 10."
+  },
+  {
+   "term": "키워드 인자 / **kargs",
+   "desc": "hello(age=20, name=\"Tom\")처럼 이름을 지정하면 순서와 무관. 별표 두 개(**)는 개수 미정의 키워드 인자를 딕셔너리처럼 받는다."
+  },
+  {
+   "term": "여러 값 반환",
+   "desc": "return a+b, a*b → 튜플 (30, 200)로 반환. a, _ = add_n_mult(10, 20)이면 a=30만 사용."
+  },
+  {
+   "term": "매개변수 기본값",
+   "desc": "def hello(name, home=\"No where\"): hello(\"Tom\")이면 home은 No where, hello(\"Tom\", \"London\")이면 London."
+  },
+  {
+   "term": "map",
+   "desc": "map(함수, iterable): 모든 원소에 함수를 적용해 같은 개수(n개)의 결과를 반환."
+  },
+  {
+   "term": "filter",
+   "desc": "filter(함수, iterable): 함수 결과가 참인 원소만 반환(m ≤ n개)."
+  },
+  {
+   "term": "reduce",
+   "desc": "reduce(함수, iterable): 원소들에 함수를 누적 적용해 하나의 값으로 줄인다. functools에서 import."
+  },
+  {
+   "term": "sorted",
+   "desc": "sorted(iterable, key=None, reverse=False). reverse=True 내림차순, key=abs 절댓값 기준, key=len 길이 기준, key=str.lower 대소문자 무시."
+  },
+  {
+   "term": "any / all",
+   "desc": "any: 하나라도 참이면 True. all: 모두 참이어야 True. 숫자 0은 거짓으로 취급."
+  },
+  {
+   "term": "lambda",
+   "desc": "익명 함수(anonymous function), 인라인 함수. lambda arguments: expression."
+  }
+ ],
+ "code": [
+  {
+   "title": "지역 변수 vs 전역 변수 (강의자료)",
+   "code": "def change(a):\n    a = a + 10\n    print(a)   # 15\na = 5\nchange(a)\nprint(a)       # 5\n\ndef change():\n    global a\n    a = a + 10\n    print(a)   # 15\na = 5\nchange()\nprint(a)       # 15"
+  },
+  {
+   "title": "가변 인자와 키워드 인자 (강의자료)",
+   "code": "def add_unfixed(*args):\n    result = 0\n    for arg in args:\n        result = result + arg\n    return result\nadd_unfixed(1, 2, 3, 4)   # 10\n\ndef hello(name, age):\n    print(\"Hi,\", name, \", You are\", age, \"years old.\")\nhello(age=20, name=\"Tom\")   # 순서 바꿔도 OK"
+  },
+  {
+   "title": "고차 함수 (강의자료)",
+   "code": "list(map(square, [1, 2, 3, 4, 5]))        # [1, 4, 9, 16, 25]\nlist(filter(is_even, [1, 2, ..., 10]))    # [2, 4, 6, 8, 10]\nfrom functools import reduce\nreduce(add, [1, 2, 3, 4, 5])               # 15\nsorted([-4, -2, 0, 2, 4], key=abs)         # [0, -2, 2, -4, 4]\nsorted([\"banana\", \"pie\", \"apple\", \"strawberry\"], key=len)\n# ['pie', 'apple', 'banana', 'strawberry']\nany([0, 0, 3, 0])   # True\nall([1, 2, 3, 0])   # False"
+  },
+  {
+   "title": "람다 (강의자료)",
+   "code": "add = lambda a, b: a + b\nprint(add(10, 20))    # 30\nprint(add(1.5, 2.5))  # 4.0"
+  }
+ ],
+ "tips": [
+  "함수 구성 요소 4가지, 매개변수와 인수의 구분.",
+  "global 유무에 따른 출력값 비교(5 vs 15).",
+  "map(개수 유지) / filter(조건 참만) / reduce(하나로) 차이, sorted의 key 옵션 결과 예측.",
+  "sort는 고차 함수가 아니고 sorted가 고차 함수라는 강의 내 언급."
+ ],
+ "quiz": [
+  {
+   "type": "mc",
+   "q": "강의에서 제시한 함수의 구성 요소가 아닌 것은?",
+   "choices": [
+    "body(내용)",
+    "identifier(이름)",
+    "compiler(컴파일러)",
+    "parameter(매개변수)"
+   ],
+   "answer": 2,
+   "explain": "구성 요소는 이름, 매개변수, 내용, 반환값."
+  },
+  {
+   "type": "mc",
+   "q": "def add(a, b): return a + b 이고 add(3, 4)를 호출했다. 3과 4는?",
+   "choices": [
+    "인수(argument)",
+    "매개변수",
+    "식별자",
+    "반환값"
+   ],
+   "answer": 0,
+   "explain": "호출 시 전달하는 값이 인수, 함수 정의의 a, b가 매개변수."
+  },
+  {
+   "type": "mc",
+   "q": "a = 5; def change(a): a = a + 10. change(a) 호출 후 print(a)의 결과는?",
+   "choices": [
+    "15",
+    "5",
+    "오류",
+    "10"
+   ],
+   "answer": 1,
+   "explain": "함수 안에서 바꾼 값은 지역 변수라 밖에는 영향이 없다."
+  },
+  {
+   "type": "mc",
+   "q": "리스트의 각 원소에 함수를 적용해 원소 개수가 같은 결과를 돌려주는 고차 함수는?",
+   "choices": [
+    "filter",
+    "any",
+    "reduce",
+    "map"
+   ],
+   "answer": 3,
+   "explain": "map은 n개 입력 → n개 출력."
+  },
+  {
+   "type": "ox",
+   "q": "reduce 함수는 별도 import 없이 바로 사용할 수 있다.",
+   "answer": false,
+   "explain": "from functools import reduce가 필요하다."
+  },
+  {
+   "type": "mc",
+   "q": "sorted([-4, -2, 0, 2, 4], key=abs)의 결과는?",
+   "choices": [
+    "[4, 2, 0, -2, -4]",
+    "[0, 2, -2, 4, -4]",
+    "[0, -2, 2, -4, 4]",
+    "[-4, -2, 0, 2, 4]"
+   ],
+   "answer": 2,
+   "explain": "절댓값 기준 정렬, 같은 값은 원래 순서 유지."
+  },
+  {
+   "type": "mc",
+   "q": "all([1, 2, 3, 0])의 결과는?",
+   "choices": [
+    "오류",
+    "False",
+    "True",
+    "0"
+   ],
+   "answer": 1,
+   "explain": "0이 거짓이므로 모두 참이 아니다."
+  },
+  {
+   "type": "ox",
+   "q": "람다문은 이름이 없는 함수라서 익명 함수(anonymous function)라고도 부른다.",
+   "answer": true,
+   "explain": "인라인 함수라고도 한다."
+  }
+ ]
 }

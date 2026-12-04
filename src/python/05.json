@@ -1,48 +1,161 @@
 {
-  "no": 5,
-  "title": "조건문과 반복문 (if, while, for)",
-  "sources": ["transcript", "pdf"],
-  "summary": [
-    "조건문은 컴퓨팅 사고의 선택 구조를 반영한 문법. 'if 조건식:' 다음 줄은 들여쓰기한 코드 블록이며, 이 형식은 반드시 암기해야 한다고 강조.",
-    "여러 조건은 논리 연산 and(둘 다 참일 때만 참), or(둘 다 거짓일 때만 거짓), not(참·거짓 반전)으로 결합.",
-    "단일 선택(if), 이중 선택(if-else: 둘 중 하나만, 반드시 하나는 실행), 다중 선택(if-elif-else: elif는 else if의 축약, 앞 조건이 모두 거짓일 때만 검사).",
-    "if text: 처럼 문자열만 쓰면 비어 있으면 거짓, 아니면 참. 'apple' in fruits, 'address' in person처럼 in으로 리스트·딕셔너리 키 포함 여부 확인.",
-    "while문 구조(암기): <조건 초기화> → while <조건식>: <반복 연산> … <조건 수정>. 조건식은 '~하는 동안'으로 세운다('10보다 크면 끝낸다' → '10보다 작은 동안 계속').",
-    "break(탈출 조건): 만족하면 즉시 반복문을 빠져나감. continue(복귀 조건): 아래 연산을 건너뛰고 조건식으로 돌아감. 반복 연산 1과 2 사이에 둔다.",
-    "이중 while문은 바깥·안쪽 각각 조건 초기화·조건식·조건 수정이 필요(예: 행렬 출력, 범위 내 소수 찾기).",
-    "for문: for 변수 in 리스트(튜플, 문자열): 원소를 차례로 방문(원소 반복). 횟수 반복은 range(a, b) 사용(a부터 b-1까지). zip(keys, values)로 키-값을 묶어 딕셔너리 생성 가능. 이중 for문은 제어 요소가 for 한 줄에 다 들어가 while보다 단순."
-  ],
-  "concepts": [
-    {"term": "if 조건식: 형식", "desc": "조건식 뒤 콜론(:)은 다음 줄부터 들여쓰기 블록이 온다는 뜻."},
-    {"term": "and / or / not", "desc": "and: 둘 다 참일 때만 참. or: 하나라도 참이면 참(둘 다 거짓일 때만 거짓). not: 참↔거짓."},
-    {"term": "elif에 숨은 조건", "desc": "score >= 80인 elif에는 'score < 90'이 숨어 있다. 85점이면 B만 출력하고 아래 조건은 검사하지 않는다."},
-    {"term": "% 연산자", "desc": "나머지 연산. number % 2 == 0이면 짝수."},
-    {"term": "while문 4요소", "desc": "조건 초기화, 조건식, 반복 연산, 조건 수정. 초기화를 0으로 하면 < , 1로 하면 <= 등 조건식이 달라진다."},
-    {"term": "break", "desc": "탈출 조건. 실행 즉시 반복문 다음 줄로 나간다. 반복이 break로 끝났는지 조건식으로 끝났는지는 변수 값으로 구분해야 한다(나무 찍기 예제)."},
-    {"term": "continue", "desc": "복귀 조건. 이후 문장을 실행하지 않고 다시 조건식으로 돌아간다(짝수면 건너뛰고 홀수만 출력)."},
-    {"term": "range(a, b)", "desc": "a부터 b-1까지. range(5, 10)은 5, 6, 7, 8, 9."},
-    {"term": "zip", "desc": "두 리스트의 원소를 하나씩 묶어 준다. for key, value in zip(keys, values)."}
-  ],
-  "code": [
-    {"title": "다중 선택: 성적 (강의자료)", "code": "score = 85\nif score >= 90:\n    print(\"Grade: A\")\nelif score >= 80:\n    print(\"Grade: B\")   # 출력\nelif score >= 70:\n    print(\"Grade: C\")\nelif score >= 60:\n    print(\"Grade: D\")\nelse:\n    print(\"Grade: F\")"},
-    {"title": "while + continue: n보다 작은 홀수 (강의자료)", "code": "i = 0\nwhile i < n:\n    i += 1\n    if i % 2 == 0:\n        continue\n    print(i)"},
-    {"title": "while + break: 나무 찍기 (강의자료)", "code": "max = 11\ncount = 1\nwhile count <= max:\n    if count == 1:\n        print(\"I hit a tree %d time.\" % count)\n    else:\n        print(\"I hit a tree %d times.\" % count)\n    count = count + 1\n    if count > 5: break\nif count < 10:\n    print(\"I retire hitting the tree.\")\nelse:\n    print(\"The tree is falling.\")"},
-    {"title": "for: 60점 이상 세기 (강의자료)", "code": "scores = [87, 54, 61, 49, 90, 85, 55, 74, 68, 51]\ncount = 0\nfor s in scores:\n    if s >= 60:\n        count = count + 1\nprint(count)   # 6"},
-    {"title": "for + zip: 딕셔너리 만들기 (강의자료)", "code": "keys = [\"name\", \"age\", \"city\"]\nvalues = [\"Alice\", 30, \"New York\"]\nperson = {}\nfor key, value in zip(keys, values):\n    person[key] = value"},
-    {"title": "피보나치 (강의자료)", "code": "n = 10\nfibonacci = [0, 1]\nfor i in range(2, n):\n    next_value = fibonacci[i-1] + fibonacci[i-2]\n    fibonacci.append(next_value)"}
-  ],
-  "tips": [
-    "if 조건식: 형식과 while 4요소(조건 초기화·조건식·반복 연산·조건 수정)는 강의에서 '반드시 암기'라고 강조.",
-    "elif가 실행될 때 숨어 있는 조건(앞 조건 거짓)을 해석하는 문제.",
-    "break vs continue 동작 차이, 코드 실행 결과(출력값·count 값) 예측 문제 연습."
-  ],
-  "quiz": [
-    {"type": "mc", "q": "x와 y가 모두 거짓일 때만 거짓이 되는 논리 연산은?", "choices": ["and", "or", "not", "in"], "answer": 1, "explain": "or는 하나라도 참이면 참이다."},
-    {"type": "mc", "q": "score = 85일 때 강의 예제의 if-elif 성적 코드는 무엇을 출력하는가?", "choices": ["Grade: A", "Grade: B", "Grade: B와 Grade: C", "Grade: C"], "answer": 1, "explain": "첫 조건(>=90) 거짓, 두 번째(>=80) 참 → B 출력 후 나머지는 검사하지 않음."},
-    {"type": "ox", "q": "continue를 만나면 반복문을 완전히 빠져나간다.", "answer": false, "explain": "완전히 빠져나가는 것은 break. continue는 아래 문장을 건너뛰고 조건식으로 돌아간다."},
-    {"type": "mc", "q": "scores = [87, 54, 61, 49, 90, 85, 55, 74, 68, 51]에서 60점 이상을 세는 for문의 결과는?", "choices": ["5", "6", "7", "10"], "answer": 1, "explain": "87, 61, 90, 85, 74, 68 → 6명."},
-    {"type": "mc", "q": "range(5, 10)이 만드는 값은?", "choices": ["5~10", "5~9", "6~10", "0~9"], "answer": 1, "explain": "range(a, b)는 a부터 b-1까지."},
-    {"type": "ox", "q": "while문에서 '사용자 입력이 10보다 크면 끝낸다'를 구현할 때 조건식은 '입력이 10보다 작은 동안'으로 세운다.", "answer": true, "explain": "조건식은 반드시 '~하는 동안'으로 해석해야 한다."},
-    {"type": "mc", "q": "while문의 4요소가 아닌 것은?", "choices": ["조건 초기화", "조건식", "조건 수정", "zip 함수"], "answer": 3, "explain": "while문 4요소: 조건 초기화, 조건식, 반복 연산, 조건 수정."}
-  ]
+ "no": 5,
+ "title": "조건문과 반복문 (if, while, for)",
+ "sources": [
+  "transcript",
+  "pdf"
+ ],
+ "summary": [
+  "조건문은 컴퓨팅 사고의 선택 구조를 반영한 문법. 'if 조건식:' 다음 줄은 들여쓰기한 코드 블록이며, 이 형식은 반드시 암기해야 한다고 강조.",
+  "여러 조건은 논리 연산 and(둘 다 참일 때만 참), or(둘 다 거짓일 때만 거짓), not(참·거짓 반전)으로 결합.",
+  "단일 선택(if), 이중 선택(if-else: 둘 중 하나만, 반드시 하나는 실행), 다중 선택(if-elif-else: elif는 else if의 축약, 앞 조건이 모두 거짓일 때만 검사).",
+  "if text: 처럼 문자열만 쓰면 비어 있으면 거짓, 아니면 참. 'apple' in fruits, 'address' in person처럼 in으로 리스트·딕셔너리 키 포함 여부 확인.",
+  "while문 구조(암기): <조건 초기화> → while <조건식>: <반복 연산> … <조건 수정>. 조건식은 '~하는 동안'으로 세운다('10보다 크면 끝낸다' → '10보다 작은 동안 계속').",
+  "break(탈출 조건): 만족하면 즉시 반복문을 빠져나감. continue(복귀 조건): 아래 연산을 건너뛰고 조건식으로 돌아감. 반복 연산 1과 2 사이에 둔다.",
+  "이중 while문은 바깥·안쪽 각각 조건 초기화·조건식·조건 수정이 필요(예: 행렬 출력, 범위 내 소수 찾기).",
+  "for문: for 변수 in 리스트(튜플, 문자열): 원소를 차례로 방문(원소 반복). 횟수 반복은 range(a, b) 사용(a부터 b-1까지). zip(keys, values)로 키-값을 묶어 딕셔너리 생성 가능. 이중 for문은 제어 요소가 for 한 줄에 다 들어가 while보다 단순."
+ ],
+ "concepts": [
+  {
+   "term": "if 조건식: 형식",
+   "desc": "조건식 뒤 콜론(:)은 다음 줄부터 들여쓰기 블록이 온다는 뜻."
+  },
+  {
+   "term": "and / or / not",
+   "desc": "and: 둘 다 참일 때만 참. or: 하나라도 참이면 참(둘 다 거짓일 때만 거짓). not: 참↔거짓."
+  },
+  {
+   "term": "elif에 숨은 조건",
+   "desc": "score >= 80인 elif에는 'score < 90'이 숨어 있다. 85점이면 B만 출력하고 아래 조건은 검사하지 않는다."
+  },
+  {
+   "term": "% 연산자",
+   "desc": "나머지 연산. number % 2 == 0이면 짝수."
+  },
+  {
+   "term": "while문 4요소",
+   "desc": "조건 초기화, 조건식, 반복 연산, 조건 수정. 초기화를 0으로 하면 < , 1로 하면 <= 등 조건식이 달라진다."
+  },
+  {
+   "term": "break",
+   "desc": "탈출 조건. 실행 즉시 반복문 다음 줄로 나간다. 반복이 break로 끝났는지 조건식으로 끝났는지는 변수 값으로 구분해야 한다(나무 찍기 예제)."
+  },
+  {
+   "term": "continue",
+   "desc": "복귀 조건. 이후 문장을 실행하지 않고 다시 조건식으로 돌아간다(짝수면 건너뛰고 홀수만 출력)."
+  },
+  {
+   "term": "range(a, b)",
+   "desc": "a부터 b-1까지. range(5, 10)은 5, 6, 7, 8, 9."
+  },
+  {
+   "term": "zip",
+   "desc": "두 리스트의 원소를 하나씩 묶어 준다. for key, value in zip(keys, values)."
+  }
+ ],
+ "code": [
+  {
+   "title": "다중 선택: 성적 (강의자료)",
+   "code": "score = 85\nif score >= 90:\n    print(\"Grade: A\")\nelif score >= 80:\n    print(\"Grade: B\")   # 출력\nelif score >= 70:\n    print(\"Grade: C\")\nelif score >= 60:\n    print(\"Grade: D\")\nelse:\n    print(\"Grade: F\")"
+  },
+  {
+   "title": "while + continue: n보다 작은 홀수 (강의자료)",
+   "code": "i = 0\nwhile i < n:\n    i += 1\n    if i % 2 == 0:\n        continue\n    print(i)"
+  },
+  {
+   "title": "while + break: 나무 찍기 (강의자료)",
+   "code": "max = 11\ncount = 1\nwhile count <= max:\n    if count == 1:\n        print(\"I hit a tree %d time.\" % count)\n    else:\n        print(\"I hit a tree %d times.\" % count)\n    count = count + 1\n    if count > 5: break\nif count < 10:\n    print(\"I retire hitting the tree.\")\nelse:\n    print(\"The tree is falling.\")"
+  },
+  {
+   "title": "for: 60점 이상 세기 (강의자료)",
+   "code": "scores = [87, 54, 61, 49, 90, 85, 55, 74, 68, 51]\ncount = 0\nfor s in scores:\n    if s >= 60:\n        count = count + 1\nprint(count)   # 6"
+  },
+  {
+   "title": "for + zip: 딕셔너리 만들기 (강의자료)",
+   "code": "keys = [\"name\", \"age\", \"city\"]\nvalues = [\"Alice\", 30, \"New York\"]\nperson = {}\nfor key, value in zip(keys, values):\n    person[key] = value"
+  },
+  {
+   "title": "피보나치 (강의자료)",
+   "code": "n = 10\nfibonacci = [0, 1]\nfor i in range(2, n):\n    next_value = fibonacci[i-1] + fibonacci[i-2]\n    fibonacci.append(next_value)"
+  }
+ ],
+ "tips": [
+  "if 조건식: 형식과 while 4요소(조건 초기화·조건식·반복 연산·조건 수정)는 강의에서 '반드시 암기'라고 강조.",
+  "elif가 실행될 때 숨어 있는 조건(앞 조건 거짓)을 해석하는 문제.",
+  "break vs continue 동작 차이, 코드 실행 결과(출력값·count 값) 예측 문제 연습."
+ ],
+ "quiz": [
+  {
+   "type": "mc",
+   "q": "x와 y가 모두 거짓일 때만 거짓이 되는 논리 연산은?",
+   "choices": [
+    "in",
+    "not",
+    "or",
+    "and"
+   ],
+   "answer": 2,
+   "explain": "or는 하나라도 참이면 참이다."
+  },
+  {
+   "type": "mc",
+   "q": "score = 85일 때 강의 예제의 if-elif 성적 코드는 무엇을 출력하는가?",
+   "choices": [
+    "Grade: A",
+    "Grade: B와 Grade: C",
+    "Grade: B",
+    "Grade: C"
+   ],
+   "answer": 2,
+   "explain": "첫 조건(>=90) 거짓, 두 번째(>=80) 참 → B 출력 후 나머지는 검사하지 않음."
+  },
+  {
+   "type": "ox",
+   "q": "continue를 만나면 반복문을 완전히 빠져나간다.",
+   "answer": false,
+   "explain": "완전히 빠져나가는 것은 break. continue는 아래 문장을 건너뛰고 조건식으로 돌아간다."
+  },
+  {
+   "type": "mc",
+   "q": "scores = [87, 54, 61, 49, 90, 85, 55, 74, 68, 51]에서 60점 이상을 세는 for문의 결과는?",
+   "choices": [
+    "6",
+    "5",
+    "7",
+    "10"
+   ],
+   "answer": 0,
+   "explain": "87, 61, 90, 85, 74, 68 → 6명."
+  },
+  {
+   "type": "mc",
+   "q": "range(5, 10)이 만드는 값은?",
+   "choices": [
+    "5~9",
+    "5~10",
+    "0~9",
+    "6~10"
+   ],
+   "answer": 0,
+   "explain": "range(a, b)는 a부터 b-1까지."
+  },
+  {
+   "type": "ox",
+   "q": "while문에서 '사용자 입력이 10보다 크면 끝낸다'를 구현할 때 조건식은 '입력이 10보다 작은 동안'으로 세운다.",
+   "answer": true,
+   "explain": "조건식은 반드시 '~하는 동안'으로 해석해야 한다."
+  },
+  {
+   "type": "mc",
+   "q": "while문의 4요소가 아닌 것은?",
+   "choices": [
+    "zip 함수",
+    "조건 초기화",
+    "조건식",
+    "조건 수정"
+   ],
+   "answer": 0,
+   "explain": "while문 4요소: 조건 초기화, 조건식, 반복 연산, 조건 수정."
+  }
+ ]
 }
