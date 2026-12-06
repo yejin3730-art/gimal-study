@@ -129,14 +129,14 @@
  "quiz": [
   {
    "type": "mc",
-   "q": "강의에서 제시한 함수의 구성 요소가 아닌 것은?",
+   "q": "함수의 구성 요소가 아닌 것은?",
    "choices": [
     "identifier(이름)",
-    "body(내용)",
     "parameter(매개변수)",
-    "compiler(컴파일러)"
+    "compiler(컴파일러)",
+    "body(내용)"
    ],
-   "answer": 3,
+   "answer": 2,
    "explain": "강의에서 함수의 구성 요소는 이름(identifier), 매개변수(parameter), 내용(body), 반환값이에요. 컴파일러는 코드를 기계어로 바꾸는 프로그램이지 함수의 부분이 아니에요.\n· 'identifier(이름)': def 뒤에 붙는 함수 이름이에요.\n· 'body(내용)': 들여쓰기 안에 들어가는 실행 코드예요.\n· 'parameter(매개변수)': 괄호 안에서 값을 받는 변수예요."
   },
   {
@@ -153,15 +153,16 @@
   },
   {
    "type": "mc",
-   "q": "a = 5; def change(a): a = a + 10. change(a) 호출 후 print(a)의 결과는?",
+   "q": "다음 코드의 출력 결과는?",
    "choices": [
-    "5",
-    "10",
+    "15",
     "오류",
-    "15"
+    "10",
+    "5"
    ],
-   "answer": 0,
-   "explain": "함수 안의 a는 바깥 a와 이름만 같은 '지역 변수'예요. 함수 안에서 15로 바꿔도 함수가 끝나면 사라지고, 바깥 a는 그대로 5예요.\n· '10': 더한 값 10만 따로 떼어 본 경우예요. 출력하는 것은 바깥 a예요.\n· '오류': 매개변수로 받은 a를 바꾸는 것은 정상 코드예요.\n· '15': 함수 안의 a만 15가 돼요. 바깥까지 바꾸려면 return으로 돌려받거나 global을 써야 해요."
+   "answer": 3,
+   "explain": "함수 안의 a는 바깥 a와 이름만 같은 '지역 변수'예요. 함수 안에서 15로 바꿔도 함수가 끝나면 사라지고, 바깥 a는 그대로 5예요.\n· '10': 더한 값 10만 따로 떼어 본 경우예요. 출력하는 것은 바깥 a예요.\n· '오류': 매개변수로 받은 a를 바꾸는 것은 정상 코드예요.\n· '15': 함수 안의 a만 15가 돼요. 바깥까지 바꾸려면 return으로 돌려받거나 global을 써야 해요.",
+   "code": "def change(a):\n    a = a + 10\na = 5\nchange(a)\nprint(a)"
   },
   {
    "type": "mc",
@@ -176,10 +177,16 @@
    "explain": "map(함수, 리스트)는 모든 원소에 함수를 하나씩 적용해요. 그래서 넣은 원소 수와 결과 원소 수가 같아요.\n· 'any': 하나라도 참이면 True 하나만 돌려줘요.\n· 'reduce': 원소들을 차례로 합쳐 값 하나로 줄여요.\n· 'filter': 조건에 맞는 원소만 남기니 개수가 줄 수 있어요."
   },
   {
-   "type": "ox",
-   "q": "reduce 함수는 별도 import 없이 바로 사용할 수 있다.",
-   "answer": false,
-   "explain": "틀려요(X). reduce는 기본 내장 함수가 아니어서 from functools import reduce로 불러와야 써요. map, filter, sorted는 바로 쓸 수 있어요."
+   "type": "mc",
+   "q": "reduce 함수에 대한 설명으로 옳은 것은?",
+   "choices": [
+    "조건에 맞는 원소만 골라 리스트로 돌려준다",
+    "from functools import reduce로 불러온 뒤 쓸 수 있다",
+    "import 없이 바로 쓸 수 있는 내장 함수이다",
+    "원소 개수가 같은 리스트를 돌려준다"
+   ],
+   "answer": 1,
+   "explain": "reduce는 functools 모듈 안에 있어서 먼저 불러와야 해요. 원소를 차례로 누적해 값 하나를 만들어요.\n· 'import 없이 사용': map·filter와 달리 reduce는 불러와야 해요.\n· '개수가 같은 리스트': map의 특징이에요.\n· '조건에 맞는 원소만': filter의 특징이에요."
   },
   {
    "type": "mc",
@@ -206,10 +213,16 @@
    "explain": "all은 '모두 참이어야 True'예요. 0은 거짓이므로 하나라도 섞이면 False예요.\n· '오류': 리스트를 넣는 정상 사용법이에요.\n· '0': all은 True나 False만 돌려줘요.\n· 'True': 0 하나 때문에 False가 돼요. 하나라도 참이면 True인 것은 any예요."
   },
   {
-   "type": "ox",
-   "q": "람다문은 이름이 없는 함수라서 익명 함수(anonymous function)라고도 부른다.",
-   "answer": true,
-   "explain": "맞아요(O). lambda a, b: a + b처럼 def 없이, 이름 없이 바로 만드는 함수라서 익명 함수라고 불러요. 필요하면 add = lambda ...처럼 변수에 담아 쓸 수 있어요."
+   "type": "mc",
+   "q": "람다(lambda)문에 대한 설명으로 옳은 것은?",
+   "choices": [
+    "이름 없이 한 줄로 만드는 익명 함수이다",
+    "여러 줄의 긴 함수를 만들 때 쓴다",
+    "반드시 return 키워드를 써야 한다",
+    "매개변수를 가질 수 없다"
+   ],
+   "answer": 0,
+   "explain": "lambda는 이름 없이 간단한 함수를 한 줄로 만드는 방법이라 '익명 함수'라고 불러요. 예: lambda a, b: a + b\n· '여러 줄의 긴 함수': 긴 함수는 def로 만들어요.\n· 'return 필수': 콜론 뒤의 식이 자동으로 반환돼요.\n· '매개변수 없음': lambda a, b처럼 매개변수를 쓸 수 있어요."
   },
   {
    "type": "mc",
@@ -225,15 +238,16 @@
   },
   {
    "type": "mc",
-   "q": "global a로 선언한 뒤 함수 안에서 a = a + 10을 실행했다. 처음 a = 5였다면 함수가 끝난 뒤 print(a)의 결과는?",
+   "q": "다음 코드의 출력 결과는?",
    "choices": [
-    "오류",
+    "10",
     "15",
-    "5",
-    "10"
+    "오류",
+    "5"
    ],
    "answer": 1,
-   "explain": "global a를 쓰면 함수 안의 a가 바깥의 a 자체를 가리켜요.\n① 처음 a = 5\n② 함수 안에서 a = 5 + 10 → 바깥 a가 15로 바뀜\n✓ print(a) → 15\n· '오류': global 선언 후 바꾸는 것은 정상이에요.\n· '5': global이 없을 때의 결과예요.\n· '10': 더한 값만 본 경우예요."
+   "explain": "global a를 쓰면 함수 안의 a가 바깥의 a 자체를 가리켜요.\n① 처음 a = 5\n② 함수 안에서 a = 5 + 10 → 바깥 a가 15로 바뀜\n✓ print(a) → 15\n· '오류': global 선언 후 바꾸는 것은 정상이에요.\n· '5': global이 없을 때의 결과예요.\n· '10': 더한 값만 본 경우예요.",
+   "code": "def change():\n    global a\n    a = a + 10\na = 5\nchange()\nprint(a)"
   },
   {
    "type": "mc",
@@ -261,15 +275,16 @@
   },
   {
    "type": "mc",
-   "q": "def add_and_mult(a, b): return a + b, a * b 일 때 add_and_mult(10, 20)의 결과는?",
+   "q": "다음 코드의 출력 결과는?",
    "choices": [
-    "30",
+    "[30, 200]",
     "(30, 200)",
-    "{30, 200}",
-    "[30, 200]"
+    "30",
+    "{30, 200}"
    ],
    "answer": 1,
-   "explain": "return 뒤에 값을 쉼표로 여러 개 쓰면 튜플 하나로 묶여 돌아와요.\n① a + b = 30\n② a * b = 200\n✓ (30, 200) — 소괄호 튜플\n· '30': 첫 번째 값만 본 경우예요.\n· '{30, 200}': 중괄호는 집합이에요.\n· '[30, 200]': 대괄호는 리스트예요. 쉼표로 묶으면 튜플이 돼요."
+   "explain": "return 뒤에 값을 쉼표로 여러 개 쓰면 튜플 하나로 묶여 돌아와요.\n① a + b = 30\n② a * b = 200\n✓ (30, 200) — 소괄호 튜플\n· '30': 첫 번째 값만 본 경우예요.\n· '{30, 200}': 중괄호는 집합이에요.\n· '[30, 200]': 대괄호는 리스트예요. 쉼표로 묶으면 튜플이 돼요.",
+   "code": "def add_and_mult(a, b):\n    return a + b, a * b\nprint(add_and_mult(10, 20))"
   },
   {
    "type": "mc",
@@ -285,15 +300,16 @@
   },
   {
    "type": "mc",
-   "q": "def hello(name, home='Nowhere'): print('Hi', name, 'You are from', home) 일 때 hello('Tom')의 출력에 나오는 고향은?",
+   "q": "다음 코드의 출력 결과는?",
    "choices": [
-    "오류가 난다",
-    "Tom",
-    "Nowhere",
-    "London"
+    "Hi Tom from Nowhere",
+    "Hi Nowhere from Tom",
+    "오류 발생",
+    "Hi Tom from"
    ],
-   "answer": 2,
-   "explain": "home에 기본값 'Nowhere'가 있어요. hello('Tom')처럼 home을 안 주면 기본값이 쓰여요. 출력: Hi Tom You are from Nowhere.\n· '오류가 난다': 기본값이 있는 매개변수는 생략해도 돼요.\n· 'Tom': Tom은 name에 들어가요.\n· 'London': 코드 어디에도 없는 값이에요. hello('Tom', 'London')처럼 줘야 나와요."
+   "answer": 0,
+   "explain": "매개변수에 기본값(home=\"Nowhere\")이 있으면, 인수를 안 넘겼을 때 그 기본값을 써요.\n① hello(\"Tom\") → name = \"Tom\"\n② home은 넘기지 않음 → 기본값 \"Nowhere\"\n✓ Hi Tom from Nowhere\n· 'Hi Tom from': 기본값이 들어가므로 빈칸이 아니에요.\n· 'Hi Nowhere from Tom': 첫 인수는 첫 매개변수 name에 들어가요.\n· '오류 발생': 기본값이 있는 매개변수는 생략해도 돼요.",
+   "code": "def hello(name, home=\"Nowhere\"):\n    print(\"Hi\", name, \"from\", home)\nhello(\"Tom\")"
   },
   {
    "type": "mc",
@@ -321,14 +337,14 @@
   },
   {
    "type": "mc",
-   "q": "다음 중 고차 함수가 아닌 것으로 강의에서 강조한 것은?",
+   "q": "다음 중 고차 함수가 아닌 것은?",
    "choices": [
-    "sorted",
-    "filter",
     "map",
-    "sort"
+    "sort",
+    "filter",
+    "sorted"
    ],
-   "answer": 3,
+   "answer": 1,
    "explain": "강의에서 'sort는 고차 함수가 아니고 sorted가 고차 함수'라고 강조했어요. sort는 리스트에 붙어서(리스트.sort()) 그 리스트 자체를 바꾸는 메서드이고, sorted는 함수처럼 불러 새 리스트를 돌려줘요.\n· 'sorted': 강의에서 고차 함수로 다뤘어요(key에 함수를 받음).\n· 'filter': 함수를 인수로 받는 고차 함수예요.\n· 'map': 함수를 인수로 받는 고차 함수예요."
   },
   {
@@ -366,6 +382,32 @@
    ],
    "answer": 1,
    "explain": "람다는 'lambda 매개변수: 돌려줄 식' 모양이에요. 매개변수 a, b를 콜론 앞에, 계산식 a + b를 뒤에 써요.\n· 'add = lambda: a + b': 매개변수가 빠졌어요. a, b를 받지 못해요.\n· 'lambda add(a, b): a + b': 람다에는 이름과 괄호를 붙이지 않아요.\n· 'add = lambda (a + b): a, b': 매개변수와 식의 자리가 뒤바뀌었어요."
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "10",
+    "오류 발생",
+    "(1, 2, 3, 4)",
+    "1"
+   ],
+   "answer": 0,
+   "explain": "*args는 개수가 정해지지 않은 인수를 튜플 하나로 받아요. for로 하나씩 꺼내 더해요.\n① args = (1, 2, 3, 4)\n② 1 + 2 + 3 + 4\n✓ 10\n· '1': 첫 인수만 받는 게 아니에요.\n· '(1, 2, 3, 4)': args를 그대로 출력한 게 아니라 합을 돌려줘요.\n· '오류 발생': *args는 인수가 몇 개든 받을 수 있어요.",
+   "code": "def add_all(*args):\n    result = 0\n    for a in args:\n        result += a\n    return result\nprint(add_all(1, 2, 3, 4))"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "14",
+    "[1, 2, 3]",
+    "[1, 4, 9]",
+    "[2, 4, 6]"
+   ],
+   "answer": 2,
+   "explain": "map(함수, 리스트)는 각 원소에 함수를 적용해 같은 개수의 결과를 만들어요.\n① 1 → 1, 2 → 4, 3 → 9\n② list로 바꿔 출력\n✓ [1, 4, 9]\n· '[1, 2, 3]': 함수가 적용되지 않은 원래 값이에요.\n· '14': 제곱을 모두 더한 값이에요. map은 더하지 않아요.\n· '[2, 4, 6]': 제곱이 아니라 두 배를 한 경우예요.",
+   "code": "def square(x):\n    return x * x\nprint(list(map(square, [1, 2, 3])))"
   }
  ],
  "cards": [

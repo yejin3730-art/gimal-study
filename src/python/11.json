@@ -113,10 +113,16 @@
    "explain": "concat의 기본값은 axis=0이에요. 표를 '아래로 이어 붙여' 행이 늘어나요.\n· '오류 발생': axis를 안 써도 기본값으로 정상 동작해요.\n· '키 기준 결합': 키(공통 열)로 짝을 맞추는 것은 merge예요.\n· '가로(axis=1, 열 추가)': axis=1을 직접 써야 가로로 붙어요."
   },
   {
-   "type": "ox",
-   "q": "concat으로 가로 결합할 때 두 DataFrame에 같은 이름의 열이 있으면 자동으로 하나로 합쳐진다.",
-   "answer": false,
-   "explain": "틀려요(X). concat은 이름이 같아도 합치지 않고 그냥 옆에 붙여요. 그래서 A, B, A, B처럼 같은 이름의 열이 두 번 나와요. 공통 열로 짝을 맞춰 합치는 것은 merge예요."
+   "type": "mc",
+   "q": "pd.concat으로 두 DataFrame을 가로(axis=1)로 결합할 때에 대한 설명으로 옳은 것은?",
+   "choices": [
+    "같은 이름의 열이 있어도 하나로 합쳐지지 않고 둘 다 남는다",
+    "같은 이름의 열은 자동으로 하나로 합쳐진다",
+    "같은 이름의 열은 왼쪽 것만 남는다",
+    "같은 이름의 열이 있으면 오류가 난다"
+   ],
+   "answer": 0,
+   "explain": "concat은 그냥 '옆에 붙이기'예요. 열 이름이 같아도 합치지 않아서 A, B, A, B처럼 중복된 열이 생겨요.\n· '자동으로 합쳐짐': 키 기준으로 합치는 것은 merge예요.\n· '오류': 중복 열이 생길 뿐 오류는 나지 않아요.\n· '왼쪽 것만': 양쪽 열이 모두 남아요."
   },
   {
    "type": "mc",
@@ -179,10 +185,17 @@
    "explain": "isnull()은 빈 칸이면 True, 아니면 False를 줘요. sum()은 True를 1로 세서 더하니까 결과는 '빈 칸(결측치) 개수'예요.\n· '고유값의 개수': nunique()로 구해요.\n· 'population의 합계': df['population'].sum()이에요. 여기서는 isnull()이 먼저 붙었어요.\n· '결측치가 아닌 값의 개수': notnull().sum()이나 count()예요."
   },
   {
-   "type": "ox",
-   "q": "describe()는 기본적으로 범주형 열까지 포함해 요약한다.",
-   "answer": false,
-   "explain": "틀려요(X). describe()는 기본으로 '숫자 열'만 요약해요. 범주형(문자) 열까지 보려면 describe(include='all')처럼 따로 지정해야 해요."
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "['pop']",
+    "['city', 'pop']",
+    "[]",
+    "['city']"
+   ],
+   "answer": 0,
+   "explain": "describe()는 기본적으로 숫자형 열만 요약해요. 범주형까지 보려면 include='all'을 써요.\n① city는 문자(범주형) → 빠짐\n② pop은 숫자형 → 요약\n✓ ['pop']\n· \"['city', 'pop']\": include='all'일 때의 결과예요.\n· \"['city']\": 숫자 열이 요약 대상이에요.\n· \"[]\": 숫자 열 pop이 있어요.",
+   "code": "import pandas as pd\ndf = pd.DataFrame({\"city\": [\"Seoul\", \"Busan\", \"Seoul\"], \"pop\": [10, 3, 12]})\nprint(df.describe().columns.tolist())"
   },
   {
    "type": "mc",
@@ -246,15 +259,41 @@
   },
   {
    "type": "mc",
-   "q": "강의에서 데이터 과학 프로젝트 시간의 대부분(70~80%)을 차지한다고 한 작업은?",
+   "q": "데이터 과학 프로젝트 시간의 대부분(70~80%)을 차지하는 작업은?",
    "choices": [
-    "보고서 작성",
-    "시각화",
     "데이터 전처리",
-    "모델 학습"
+    "보고서 작성",
+    "모델 학습",
+    "시각화"
    ],
-   "answer": 2,
+   "answer": 0,
    "explain": "강의에서는 결측치 처리, 형식 맞추기, 결합 같은 데이터 전처리가 프로젝트 시간의 70~80%를 차지한다고 했어요.\n· '보고서 작성', '시각화', '모델 학습': 모두 중요하지만, 데이터를 다듬는 전처리가 가장 많은 시간을 차지한다고 했어요."
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "3 3",
+    "2 4",
+    "2 6",
+    "3 4"
+   ],
+   "answer": 1,
+   "explain": "merge는 기본이 inner(양쪽 모두 있는 키만)이고, outer는 어느 한쪽에라도 있으면 남겨요.\n① inner: 공통 이름 이, 박 → 2명\n② outer: 김, 이, 박, 고 → 4명\n✓ 2 4\n· '3 4': inner는 공통 키만 남아요. 김은 b에 없어요.\n· '2 6': outer는 같은 이름을 한 번만 세요.\n· '3 3': left·right 조인과 헷갈린 경우예요.",
+   "code": "import pandas as pd\na = pd.DataFrame({\"name\": [\"김\", \"이\", \"박\"], \"score\": [90, 80, 70]})\nb = pd.DataFrame({\"name\": [\"이\", \"박\", \"고\"], \"height\": [170, 165, 180]})\nprint(len(pd.merge(a, b)), len(pd.merge(a, b, how=\"outer\")))"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "3 4",
+    "1 2",
+    "4 2",
+    "3 2"
+   ],
+   "answer": 3,
+   "explain": "value_counts()는 값별 개수, nunique()는 서로 다른 값의 종류 수예요.\n① A는 3번 → 3\n② 종류는 A, B → 2\n✓ 3 2\n· '1 2': A가 몇 번 나왔는지 세는 함수예요.\n· '3 4': nunique는 중복을 빼고 세요.\n· '4 2': 4는 전체 개수예요.",
+   "code": "import pandas as pd\ns = pd.Series([\"A\", \"B\", \"A\", \"A\"])\nprint(s.value_counts()[\"A\"], s.nunique())"
   }
  ],
  "notes": "강의에서 '버전이 올라가면서 append가 없어졌다'고 한 부분은 pandas 공식 문서 기준 DataFrame.append가 1.4에서 사용 중단 예고, 2.0에서 삭제된 것과 일치한다.",

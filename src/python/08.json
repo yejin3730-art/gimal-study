@@ -88,10 +88,16 @@
    "explain": "import random 후 random.choice(리스트)를 쓰면 리스트에서 하나를 무작위로 골라 줘요. 예: random.choice(['rock', 'papers', 'scissors']).\n· 'random.pick': 그런 함수는 없어요.\n· 'list.random': 리스트에는 그런 메서드가 없어요.\n· 'random.shuffle': 리스트 전체 순서를 섞기만 하고 하나를 골라 주지 않아요."
   },
   {
-   "type": "ox",
-   "q": "'끝장을 보는 가위바위보'에서 비기면 continue로 처음으로 돌아가고, 승부가 나면 break로 빠져나온다.",
-   "answer": true,
-   "explain": "맞아요(O). 비기면 continue로 다시 처음(조건식)으로 돌아가 한 판 더 하고, 승부가 나면 break로 반복을 빠져나와 끝내요."
+   "type": "mc",
+   "q": "'끝장을 보는 가위바위보'에서 continue와 break의 쓰임으로 옳은 것은?",
+   "choices": [
+    "비기든 이기든 break로 바로 끝낸다",
+    "continue와 break 없이 한 번만 실행한다",
+    "비기면 break로 끝내고, 승부가 나면 continue로 다시 한다",
+    "비기면 continue로 다시 하고, 승부가 나면 break로 끝낸다"
+   ],
+   "answer": 3,
+   "explain": "승부가 날 때까지 계속해야 하니 while True로 반복해요. 비기면 continue로 처음으로 돌아가고, 누가 이기면 break로 빠져나와요.\n· '반대로 쓰기': 그러면 비기는 순간 끝나 버려요.\n· '모두 break': 비겨도 끝나서 '끝장'이 아니에요.\n· '한 번만 실행': 반복이 아니에요."
   },
   {
    "type": "mc",
@@ -212,6 +218,32 @@
    ],
    "answer": 0,
    "explain": "공식에 넣어요.\n① K − k = 4 − 1 = 3\n② 3 + 1 = 4\n✓ s = 4 (4번째 칸부터 별 시작, 앞 3칸은 공백)\n· '5': 1을 한 번 더 더했어요.\n· '1': 맨 아래 줄(k = K)일 때의 시작 위치예요.\n· '3': 마지막에 1을 더하지 않았어요."
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "draw",
+    "오류 발생",
+    "B wins",
+    "A wins"
+   ],
+   "answer": 3,
+   "explain": "인덱스는 0부터라 a = hands[0] = \"rock\", b = hands[1] = \"scissors\"예요.\n① a == b? 거짓\n② 첫 괄호 (rock, scissors)가 참 → \"A wins\"\n✓ A wins\n· 'draw': 두 값이 달라요.\n· 'B wins': 바위는 가위를 이겨요. else까지 가지 않아요.\n· '오류 발생': 문법에 문제가 없어요.",
+   "code": "hands = [\"rock\", \"scissors\", \"papers\"]\na = hands[0]\nb = hands[1]\nif a == b:\n    print(\"draw\")\nelif (a == \"rock\" and b == \"scissors\") or (a == \"scissors\" and b == \"papers\") or (a == \"papers\" and b == \"rock\"):\n    print(\"A wins\")\nelse:\n    print(\"B wins\")"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "2 4 6 8",
+    "1 2 3 4",
+    "7 5 3 1",
+    "1 3 5 7"
+   ],
+   "answer": 3,
+   "explain": "삼각형 찍기에서 줄마다 별의 개수 t를 구하는 코드예요.\n① n = 7은 홀수 → K = 7 // 2 + 1 = 4\n② k=1: 7 − 2×3 = 1, k=2: 7 − 2×2 = 3\n③ k=3: 7 − 2×1 = 5, k=4: 7 − 0 = 7\n✓ 1 3 5 7\n· '1 2 3 4': 줄 번호 k를 적은 경우예요.\n· '7 5 3 1': 순서가 거꾸로예요. 위 줄일수록 별이 적어요.\n· '2 4 6 8': 짝수 n일 때 같은 모양이에요.",
+   "code": "n = 7\nif n % 2 == 0:\n    K = n // 2\nelse:\n    K = n // 2 + 1\nfor k in range(1, K + 1):\n    t = n - 2 * (K - k)\n    print(t, end=\" \")"
   }
  ],
  "cards": [
