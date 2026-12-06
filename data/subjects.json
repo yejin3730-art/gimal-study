@@ -20,5 +20,16 @@
   "exam": 25,
   "count": 15,
   "quizCount": 460
+ },
+ {
+  "id": "bigdata",
+  "name": "빅데이터의 이해와 활용",
+  "short": "빅데이터",
+  "color": "#7b3fb8",
+  "dark": "#c39cf2",
+  "total": 15,
+  "exam": 25,
+  "count": 15,
+  "quizCount": 193
  }
 ]

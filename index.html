@@ -172,7 +172,7 @@ function subject(s){const S=SUBS.find(x=>x.id===s),t=subStat(s),Ls=DATA[s].lectu
 <a class="row" href="#${s}-wrong"><span class="ic">✕</span><span class="tx"><b>오답 노트</b><small>${wrong?`지금 틀린 상태인 문제 ${wrong}개`:'아직 틀린 문제가 없어요'}</small></span><span class="chev"></span></a></div>
 <div class="sec"><h2>강의별</h2><div class="grid">${Ls.map(L=>{const x=stat(s,L);return `<a class="row" href="#${s}-${pad(L.no)}"><span class="ic">${L.no}</span><span class="tx"><b>${esc(L.title.split(':')[0])}</b><small>퀴즈 ${x.total}문항 · 카드 ${x.cards}장 · 맞힌 문제 ${x.ok}개${L.missing?' · 강의자료만':''}</small><div class="prog"><i style="width:${pct(x.ok,x.total)}%"></i></div></span></a>`}).join('')}</div></div>`}
 function wrongList(s){const out=[];for(const L of DATA[s].lectures){const r=P[s]?.[L.no];if(!r)continue;for(const k in r.q){const q=L.quiz?.[k];if(q&&!right(q,r.q[k]))out.push({...q,lec:L.no,idx:+k})}}return out}
-function qHtml(q){return `<p class="qtext">${esc(q.q)}</p>`+(q.code?`<div class="code qcode"><pre>${q.code.split('\n').map((l,i)=>`<span class="ln">${i+1}</span>${esc(l)}`).join('\n')}</pre></div>`:'')}
+function qHtml(q){return `<p class="qtext">${esc(q.q)}</p>`+(q.code?`<div class="code qcode"><pre>${q.code.split('\n').map((l,i)=>`<span class="ln">${i+1}</span>${esc(l)}`).join('\n')}</pre></div>`:'')+(q.box?`<div class="code qcode"><pre>${esc(q.box)}</pre></div>`:'')}
 function optsHtml(q,v,done){const ch=q.type==='ox'?['O','X']:q.choices,c=q.type==='ox'?(q.answer?0:1):q.answer;
   return `<div class="opts${q.type==='ox'?' ox':''}">${ch.map((x,j)=>{let k='opt';if(v===j)k+=' sel';if(done){if(j===v)k+=j===c?' ok':' ng';else if(j===c)k+=' ans'}
     return `<button class="${k}" data-v="${j}"${done?' disabled':''}>${q.type==='ox'?x:`<i>${j+1}</i><span>${esc(x)}</span>`}</button>`}).join('')}</div>`+
@@ -183,7 +183,7 @@ function lecture(s,n){const S=SUBS.find(x=>x.id===s),Ls=DATA[s].lectures,L=Ls.fi
 ${L.missing?`<div class="notice">${esc(L.missing)}</div>`:''}
 <div class="sec" id="sum"><h2>1. 핵심 요약</h2><div class="box"><ol class="nlist">${(L.summary||[]).map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ol></div></div>
 ${L.concepts?.length?`<div class="sec" id="terms"><h2>2. 개념 정리</h2><div class="box"><dl class="terms">${L.concepts.map(c=>`<div><dt>${esc(c.term)}</dt><dd>${esc(c.desc)}</dd></div>`).join('')}</dl></div></div>`:'<span id="terms"></span>'}
-${L.code?.length?`<div class="sec" id="code"><h2>3. ${s==='math'?'예제 풀이·코드':'코드'}</h2>${L.code.map((c,i)=>`<div class="code"><header><span>${esc(c.title)}</span><button data-copy="${i}">복사</button></header><pre><code>${esc(c.code)}</code></pre></div>`).join('')}</div>`:'<span id="code"></span>'}
+${L.code?.length?`<div class="sec" id="code"><h2>3. ${s==='math'?'예제 풀이·코드':s==='python'?'코드':'예제·정리'}</h2>${L.code.map((c,i)=>`<div class="code"><header><span>${esc(c.title)}</span><button data-copy="${i}">복사</button></header><pre><code>${esc(c.code)}</code></pre></div>`).join('')}</div>`:'<span id="code"></span>'}
 ${L.tips?.length?`<div class="sec" id="tips"><h2>4. 시험 포인트</h2><div class="box"><ul class="tips">${L.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`:'<span id="tips"></span>'}
 <div class="sec" id="cards"><h2>5. 플래시카드</h2><div id="fcw"></div></div>
 <div class="sec" id="quiz"><h2>6. 퀴즈</h2><div id="qw"></div></div>
