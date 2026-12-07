@@ -1,0 +1,441 @@
+{
+ "no": 13,
+ "title": "반정형 데이터 분석 실습: 웹 스크래핑(Selenium·lxml·XPath), 정규표현식, 형태소 분석(Kiwi), 워드 클라우드, LLM 게시글 분류",
+ "sources": [
+  "pdf"
+ ],
+ "summary": [
+  "반정형 데이터: 완전한 정형은 아니지만 일정한 구조와 규칙을 가진 데이터. HTML, XML, JSON이 대표적이다. WWW 탄생 이후 웹의 기본 구조로, 지난 30여 년간 인터넷상의 거의 모든 정보가 반정형 형식으로 작성되었다.",
+  "활용: 웹 데이터 분석, 대규모 언어 모델(LLM) 개발의 훈련 데이터, 데이터 분석·과학 연구.",
+  "웹 페이지는 HTML(구조), CSS(스타일), JavaScript(동작)의 세 요소로 구성된다.",
+  "웹 스크래핑: 웹 페이지를 내려받는 데서 끝나지 않고, 원하는 데이터를 정확히 추출하는 과정까지 포함한다.",
+  "Selenium: 웹 브라우저를 자동화해 동적 웹 페이지나 로그인이 필요한 페이지에 접근. 실제 브라우저를 실행해 클릭·입력 같은 사용자 행동을 모방한다.",
+  "lxml: HTML 문서를 파싱해 태그·속성 구조를 해석하고 XPath로 원하는 요소를 선택적으로 추출한다.",
+  "XPath: XML·HTML 문서에서 요소를 선택하는 경로 표현 언어. / 절대 경로(루트부터), // 상대 경로(모든 하위 요소), . 현재 노드, @ 속성 선택, text() 텍스트 값, [ ] 조건, * 모든 요소.",
+  "텍스트 데이터 분석 흐름: 전처리(정규식으로 특수문자 제거 → 형태소 분석으로 품사 분리 → 불용어 처리) → 키워드 분석(단어 빈도, 워드 클라우드, 주요 키워드 추출) → 분류·시각화(LLM으로 분류, 결과 시각화, 인사이트 도출).",
+  "정규표현식: 기호와 문자를 조합해 특정 규칙의 문자열을 찾는 체계(문자 선택, 반복, 문자 범위 요소). [^a-zA-Z0-9가-힣\\s] = 영문·숫자·한글·공백을 제외한 모든 문자(특수문자), <[^>]*> = <로 시작해 >로 끝나는 모든 HTML 태그, \\s = 공백 문자(스페이스·탭·개행).",
+  "형태소 분석: 문법적 의미를 가진 최소 단위(형태소)로 텍스트를 나누고 품사를 파악. 한국어는 교착어라 어미·조사가 붙어 형태소 분석이 특히 중요하다. 문장의 핵심 의미를 담은 명사를 추출하는 데 쓴다.",
+  "Kiwi 라이브러리: 최신 한국어 형태소 분석 도구로 KoNLPy 등 기존 라이브러리보다 빠르고 정확하다. add_user_word('방송대', 'NNP')로 사용자 사전에 고유명사를 추가할 수 있다.",
+  "워드 클라우드: 단어의 출현 빈도에 따라 글자 크기를 다르게 해 시각화. collections.Counter로 단어 빈도를 세고 most_common(n)으로 상위 단어를 뽑는다.",
+  "게시글 분류: 문서·문장을 미리 정의된 카테고리로 분류. 대량 텍스트 분류에 LLM을 도입했다. LLM은 문맥을 이해·생성하는 딥러닝 AI 모델로 분류·요약·번역·질의응답 등을 수행한다.",
+  "LLM 구축 환경: vLLM 라이브러리로 모델 로드, Hugging Face 모델 저장소의 LG EXAONE 3.5 2.4B 모델 사용(한국어 처리 우수, 구글 T4 GPU에서도 구동).",
+  "실습: 방송통신대학교 학과 게시판 글 제목 수집(Selenium 접근 + lxml 파싱) → 정규식·형태소 분석·불용어 처리 → 단어 빈도·워드 클라우드 → LLM 분류·시각화."
+ ],
+ "concepts": [
+  {
+   "term": "반정형 데이터",
+   "desc": "일정한 구조·규칙은 있으나 완전히 정형화되지 않은 데이터. HTML·XML·JSON."
+  },
+  {
+   "term": "웹 페이지 3요소",
+   "desc": "HTML(구조), CSS(스타일), JavaScript(동작)."
+  },
+  {
+   "term": "Selenium",
+   "desc": "실제 브라우저를 자동화해 동적 페이지·로그인 페이지에 접근."
+  },
+  {
+   "term": "lxml",
+   "desc": "HTML·XML 파싱 + XPath로 요소 추출."
+  },
+  {
+   "term": "XPath 기호",
+   "desc": "/ 절대, // 상대(모든 하위), . 현재, @ 속성, text() 텍스트, [ ] 조건, * 모든 요소."
+  },
+  {
+   "term": "정규표현식",
+   "desc": "기호·문자 조합으로 규칙에 맞는 문자열을 찾는 체계."
+  },
+  {
+   "term": "[^…]",
+   "desc": "대괄호 안 ^는 '제외'. [^a-zA-Z0-9가-힣\\s] = 특수문자."
+  },
+  {
+   "term": "형태소 분석",
+   "desc": "최소 의미 단위로 분리하고 품사 태깅. 교착어인 한국어에 특히 중요."
+  },
+  {
+   "term": "Kiwi",
+   "desc": "빠르고 정확한 한국어 형태소 분석기. 명사(NN*) 추출에 사용."
+  },
+  {
+   "term": "불용어",
+   "desc": "분석에 의미가 없는 자주 쓰이는 단어(조사, '것', '수' 등)로 제거 대상."
+  },
+  {
+   "term": "워드 클라우드",
+   "desc": "빈도가 높은 단어를 크게 그리는 텍스트 시각화."
+  },
+  {
+   "term": "LLM 분류",
+   "desc": "vLLM + EXAONE 3.5(2.4B)로 게시글을 카테고리로 분류."
+  }
+ ],
+ "code": [
+  {
+   "title": "Selenium으로 접근 + lxml·XPath로 추출",
+   "code": "from selenium import webdriver\nfrom lxml import html\n\ndriver = webdriver.Chrome()\ndriver.get(\"https://example.knou.ac.kr/board\")      # 동적 페이지 접근\ntree = html.fromstring(driver.page_source)           # HTML 파싱\ntitles = tree.xpath('//ul[@class=\"list\"]/li/a/text()')   # 게시글 제목\nlinks = tree.xpath('//ul[@class=\"list\"]/li/a/@href')      # 링크 속성\ndriver.quit()"
+  },
+  {
+   "title": "정규식으로 텍스트 정제",
+   "code": "import re\n\ndef clean_text(text):\n    if isinstance(text, str):\n        text = re.sub(r'<[^>]*>', '', text)                 # HTML 태그 제거\n        text = re.sub(r'[^a-zA-Z0-9가-힣\\s]', '', text)    # 특수문자 제거\n        text = text.lower()                                  # 소문자로\n        return text\n    return ''\n\nprint(clean_text('<b>방송대!</b> 데이터 분석 2025!!'))   # 방송대 데이터 분석 2025"
+  },
+  {
+   "title": "Kiwi로 명사 추출 + Counter로 빈도",
+   "code": "from kiwipiepy import Kiwi\nfrom collections import Counter\n\nkiwi = Kiwi()\nkiwi.add_user_word('방송대', 'NNP')       # 사용자 사전에 고유명사 추가\n\ndef extract_nouns(text):\n    tokens = kiwi.tokenize(text)\n    return [t.form for t in tokens if t.tag.startswith('NN')]   # NNG·NNP 명사만\n\nall_words = []\nfor title in titles:\n    all_words.extend(extract_nouns(title))\nword_counts = Counter(all_words)\nfor word, count in word_counts.most_common(10):\n    print(f'{word}: {count}')"
+  }
+ ],
+ "tips": [
+  "XPath 기호 표(/, //, ., @, text(), [ ], *)는 그대로 짝짓기 문제로 나온다.",
+  "정규식: 대괄호 안의 ^는 '제외(부정)', 대괄호 밖 맨 앞 ^는 '문자열 시작'. <[^>]*>는 HTML 태그.",
+  "Selenium(브라우저 자동화, 동적 페이지) vs lxml(파싱·XPath) 역할 구분. NumPy·Pandas는 스크래핑 라이브러리가 아님.",
+  "텍스트 전처리 3종(특수문자 제거·형태소 분석·불용어 처리)과 한국어가 '교착어'라 형태소 분석이 중요하다는 점."
+ ],
+ "cards": [
+  {
+   "f": "반정형 데이터 대표 형식",
+   "b": "HTML, XML, JSON"
+  },
+  {
+   "f": "웹 페이지 3요소",
+   "b": "HTML(구조), CSS(스타일), JavaScript(동작)"
+  },
+  {
+   "f": "브라우저를 자동화해 동적 페이지 수집",
+   "b": "Selenium"
+  },
+  {
+   "f": "HTML 파싱 후 XPath로 추출",
+   "b": "lxml"
+  },
+  {
+   "f": "XPath의 //",
+   "b": "상대 경로: 현재 위치의 모든 하위 요소"
+  },
+  {
+   "f": "XPath의 @",
+   "b": "속성 선택 (예: //a/@href)"
+  },
+  {
+   "f": "XPath의 text()",
+   "b": "요소의 텍스트 값"
+  },
+  {
+   "f": "정규식 <[^>]*>",
+   "b": "모든 HTML 태그"
+  },
+  {
+   "f": "정규식 [^a-zA-Z0-9가-힣\\s]",
+   "b": "영문·숫자·한글·공백을 제외한 모든 문자(특수문자)"
+  },
+  {
+   "f": "정규식 \\s",
+   "b": "공백 문자(스페이스·탭·개행)"
+  },
+  {
+   "f": "한국어에서 형태소 분석이 특히 중요한 이유",
+   "b": "교착어라 어미·조사가 결합"
+  },
+  {
+   "f": "빠르고 정확한 한국어 형태소 분석기",
+   "b": "Kiwi (kiwipiepy)"
+  },
+  {
+   "f": "단어 빈도 상위 n개",
+   "b": "Counter(...).most_common(n)"
+  },
+  {
+   "f": "실습에 쓴 LLM",
+   "b": "LG EXAONE 3.5 2.4B (vLLM, Hugging Face)"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mc",
+   "q": "반정형 데이터에 대한 설명으로 옳지 않은 것은?",
+   "choices": [
+    "HTML, XML, JSON이 대표적인 형식이다.",
+    "LLM 개발의 훈련 데이터로도 활용된다.",
+    "WWW 탄생 이후 웹의 기본 구조로 자리 잡았다.",
+    "엄격한 스키마를 가진 관계형 데이터베이스 테이블이 대표적이다."
+   ],
+   "answer": 3,
+   "explain": "관계형 DB 테이블은 정형 데이터예요. 반정형은 일정한 구조는 있지만 엄격한 스키마를 따르지 않아요.\n· 'HTML, XML, JSON이 대표적인 형식이다.': 옳은 설명이에요.\n· 'WWW 탄생 이후 웹의 기본 구조로 자리 잡았다.': 옳은 설명이에요.\n· 'LLM 개발의 훈련 데이터로도 활용된다.': 옳은 설명이에요."
+  },
+  {
+   "type": "mc",
+   "q": "웹 스크래핑 라이브러리에 대한 설명으로 옳은 것은?",
+   "choices": [
+    "Selenium은 HTML을 파싱하는 기능만 있고 브라우저를 제어하지 못한다.",
+    "lxml은 웹 브라우저를 실행해 로그인이 필요한 페이지에 접근한다.",
+    "Selenium은 실제 웹 브라우저를 실행해 클릭·입력 같은 사용자 행동을 모방한다.",
+    "lxml은 정적 페이지만 다운로드하는 HTTP 클라이언트이다."
+   ],
+   "answer": 2,
+   "explain": "Selenium = 브라우저 자동화(동적 페이지), lxml = HTML 파싱과 XPath 추출이에요.\n· 'lxml은 웹 브라우저를 실행해 로그인이 필요한 페이지에 접근한다.': Selenium의 설명이에요. lxml은 파싱 도구예요.\n· 'Selenium은 HTML을 파싱하는 기능만 있고 브라우저를 제어하지 못한다.': 브라우저 자동화가 Selenium의 핵심이에요.\n· 'lxml은 정적 페이지만 다운로드하는 HTTP 클라이언트이다.': 다운로드는 requests 같은 도구가 해요. lxml은 파싱·XPath예요."
+  },
+  {
+   "type": "mc",
+   "q": "XPath 문법과 의미를 잘못 짝지은 것은?",
+   "choices": [
+    "text() - 요소의 텍스트 값 선택",
+    "[ ] - 조건 설정",
+    "@ - 속성 선택",
+    "// - 루트 요소부터 시작하는 절대 경로"
+   ],
+   "answer": 3,
+   "explain": "//는 현재 위치에서 모든 하위 요소를 찾는 상대 경로예요. 루트부터 시작하는 절대 경로는 /예요.\n· '@ - 속성 선택': 옳은 짝이에요.\n· 'text() - 요소의 텍스트 값 선택': 옳은 짝이에요.\n· '[ ] - 조건 설정': 옳은 짝이에요."
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "['/p/1']",
+    "['공지', '질문']",
+    "['/p/1', '/p/2']",
+    "[]"
+   ],
+   "answer": 2,
+   "explain": "@는 속성 선택이에요.\n① //a → 모든 a 요소 2개\n② /@href → 각 링크 주소\n✓ ['/p/1', '/p/2']\n· '['공지', '질문']': text()가 아니라 @href(속성)를 선택했어요.\n· '['/p/1']': //a는 문서의 모든 a 요소를 찾아요.\n· '[]': a 태그에 href 속성이 있어요.",
+   "code": "from lxml import html\ndoc = html.fromstring('<ul><li><a href=\"/p/1\">공지</a></li><li><a href=\"/p/2\">질문</a></li></ul>')\nprint(doc.xpath('//a/@href'))"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "['공지', '질문']",
+    "['공지']",
+    "['/p/2']",
+    "['질문']"
+   ],
+   "answer": 3,
+   "explain": "XPath의 [ ]는 조건이고, 숫자는 1부터 세는 위치예요.\n① //li[2] → 두 번째 li\n② /a/text() → '질문'\n✓ ['질문']\n· '['공지']': li[2]는 두 번째 li예요(XPath 위치는 1부터).\n· '['공지', '질문']': [2] 조건으로 두 번째 li만 골라요.\n· '['/p/2']': @href가 아니라 text()를 선택했어요.",
+   "code": "from lxml import html\ndoc = html.fromstring('<ul><li><a href=\"/p/1\">공지</a></li><li><a href=\"/p/2\">질문</a></li></ul>')\nprint(doc.xpath('//li[2]/a/text()'))"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "Hello, 세상! #2025",
+    "Hello, 세상! 2025",
+    "Hello 세상 2025",
+    "Hello세상2025"
+   ],
+   "answer": 2,
+   "explain": "[^a-zA-Z0-9가-힣\\s]는 영문·숫자·한글·공백을 '제외한' 모든 문자예요.\n① 제거 대상: , ! #\n✓ Hello 세상 2025\n· 'Hello, 세상! #2025': 특수문자 제거 정규식이 적용돼요.\n· 'Hello세상2025': \\s(공백)는 제외 대상이 아니라 남아요.\n· 'Hello, 세상! 2025': 쉼표·느낌표·#도 특수문자라 제거돼요.",
+   "code": "import re\nprint(re.sub(r'[^a-zA-Z0-9가-힣\\s]', '', 'Hello, 세상! #2025'))"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "b방송대!/b 데이터 분석",
+    "방송대 데이터 분석",
+    "<b>방송대!</b> 데이터 분석",
+    "방송대! 데이터 분석"
+   ],
+   "answer": 3,
+   "explain": "<[^>]*>는 <로 시작해 >가 아닌 문자가 이어지다 >로 끝나는 HTML 태그 전체예요.\n① <b>, </b> 제거\n✓ 방송대! 데이터 분석\n· '<b>방송대!</b> 데이터 분석': HTML 태그가 제거돼요.\n· '방송대 데이터 분석': 이 정규식은 태그만 지우고 느낌표는 남겨요.\n· 'b방송대!/b 데이터 분석': <와 >를 포함한 태그 전체가 지워져요.",
+   "code": "import re\nprint(re.sub(r'<[^>]*>', '', '<b>방송대!</b> 데이터 분석'))"
+  },
+  {
+   "type": "mc",
+   "q": "형태소 분석에 대한 설명으로 옳지 않은 것은?",
+   "choices": [
+    "문법적 의미를 가진 최소 단위인 형태소로 텍스트를 분리한다.",
+    "각 형태소의 품사를 파악한다.",
+    "한국어는 고립어라 띄어쓰기만으로 단어를 완벽히 나눌 수 있다.",
+    "문장의 핵심 의미를 담은 명사를 추출하는 데 활용한다."
+   ],
+   "answer": 2,
+   "explain": "한국어는 어미·조사가 붙는 교착어라 띄어쓰기 단위(어절)만으로는 나누기 어려워 형태소 분석이 특히 중요해요.\n· '문법적 의미를 가진 최소 단위인 형태소로 텍스트를 분리한다.': 옳은 설명이에요.\n· '각 형태소의 품사를 파악한다.': 옳은 설명이에요.\n· '문장의 핵심 의미를 담은 명사를 추출하는 데 활용한다.': 옳은 설명이에요."
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "[('데이터', 3)]",
+    "[('분석', 2), ('데이터', 3)]",
+    "[('데이터', 3), ('분석', 2)]",
+    "{'데이터': 3, '분석': 2, '시각화': 1}"
+   ],
+   "answer": 2,
+   "explain": "Counter는 요소별 개수를 세고, most_common(n)은 빈도 상위 n개를 돌려줘요.\n① 데이터 3, 분석 2, 시각화 1\n✓ [('데이터', 3), ('분석', 2)]\n· '[('데이터', 3)]': most_common(2)는 상위 2개예요.\n· '[('분석', 2), ('데이터', 3)]': 빈도가 큰 순서로 정렬돼요.\n· '{'데이터': 3, '분석': 2, '시각화': 1}': most_common은 (단어, 개수) 튜플의 리스트를 반환해요.",
+   "code": "from collections import Counter\nwords = '데이터 분석 데이터 시각화 데이터 분석'.split()\nprint(Counter(words).most_common(2))"
+  },
+  {
+   "type": "mc",
+   "q": "실습에서 게시글 분류에 사용한 LLM 환경에 대한 설명으로 옳은 것은?",
+   "choices": [
+    "LLM은 분류만 할 수 있고 요약·번역은 할 수 없다.",
+    "고성능 GPU 여러 대가 반드시 필요했다.",
+    "구글이 개발한 영어 전용 모델을 사용했다.",
+    "vLLM 라이브러리로 Hugging Face의 EXAONE 3.5 2.4B 모델을 불러왔다."
+   ],
+   "answer": 3,
+   "explain": "EXAONE 3.5는 LG가 개발한 모델로, 2.4B 버전은 한국어 처리 능력이 우수하고 Colab T4 GPU에서도 돌아가요.\n· '구글이 개발한 영어 전용 모델을 사용했다.': LG가 개발한 한국어 처리에 강한 모델이에요.\n· '고성능 GPU 여러 대가 반드시 필요했다.': 구글 T4 GPU 하나에서도 구동돼요.\n· 'LLM은 분류만 할 수 있고 요약·번역은 할 수 없다.': 분류·요약·번역·질의응답 등을 수행해요."
+  }
+ ],
+ "notes": "강의자료 PDF를 기준으로 정리했다. 정규식·XPath·Counter 코드 문항은 python3(re, lxml, collections)로 실행해 확인했다.",
+ "book": [
+  {
+   "type": "mc",
+   "q": "다음 중 반정형 데이터의 특징으로 올바른 것은?",
+   "choices": [
+    "행과 열로 구성된 표 형태의 데이터이다.",
+    "구조화되지 않은 자유 형식의 텍스트 데이터이다.",
+    "일정한 구조와 규칙을 가지고 있으나 완전히 정형화되지 않은 데이터이다.",
+    "관계형 데이터베이스에 저장된 데이터이다."
+   ],
+   "answer": 2,
+   "explain": "HTML·XML·JSON처럼 태그·키-값 구조는 있지만 엄격한 스키마가 없는 것이 반정형이에요.\n· '행과 열로 구성된 표 형태의 데이터이다.': 정형 데이터의 특징이에요.\n· '구조화되지 않은 자유 형식의 텍스트 데이터이다.': 비정형 데이터의 특징이에요.\n· '관계형 데이터베이스에 저장된 데이터이다.': 정형 데이터의 특징이에요.",
+   "tag": "교재 8장 1번"
+  },
+  {
+   "type": "mc",
+   "q": "다음 중 반정형 데이터에 해당하는 것은?",
+   "choices": [
+    "스마트폰으로 찍은 사진",
+    "웹 서버가 응답한 JSON 문서",
+    "엑셀 시트의 매출 표",
+    "회의 녹음 파일"
+   ],
+   "answer": 1,
+   "explain": "JSON은 키-값 쌍으로 계층 구조를 표현하는 대표적인 반정형 데이터예요.\n· '엑셀 시트의 매출 표': 행과 열의 정형 데이터예요.\n· '스마트폰으로 찍은 사진': 비정형 데이터예요.\n· '회의 녹음 파일': 비정형 데이터예요.",
+   "tag": "변형"
+  },
+  {
+   "type": "mc",
+   "q": "다음 중 HTML 웹 페이지의 구성 요소가 아닌 것은?",
+   "choices": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Python"
+   ],
+   "answer": 3,
+   "explain": "웹 페이지는 HTML(구조)·CSS(스타일)·JavaScript(동작)로 구성돼요. Python은 스크래핑할 때 쓰는 언어일 뿐 페이지 구성 요소가 아니에요.\n· 'HTML': 페이지의 구조를 담당해요.\n· 'CSS': 페이지의 스타일을 담당해요.\n· 'JavaScript': 페이지의 동작을 담당해요.",
+   "tag": "교재 8장 2번"
+  },
+  {
+   "type": "mc",
+   "q": "웹 페이지 구성 요소와 역할을 바르게 짝지은 것은?",
+   "choices": [
+    "CSS - 글꼴·색상·배치 같은 스타일",
+    "JavaScript - 문서의 제목·문단 같은 구조",
+    "CSS - 서버의 데이터베이스 조회",
+    "HTML - 버튼 클릭 시의 동작"
+   ],
+   "answer": 0,
+   "explain": "HTML = 구조, CSS = 스타일, JavaScript = 동작이에요.\n· 'HTML - 버튼 클릭 시의 동작': 동작은 JavaScript가 담당해요. HTML은 구조예요.\n· 'JavaScript - 문서의 제목·문단 같은 구조': 구조는 HTML이 담당해요.\n· 'CSS - 서버의 데이터베이스 조회': CSS는 화면 스타일만 다뤄요.",
+   "tag": "변형"
+  },
+  {
+   "type": "mc",
+   "q": "다음 중 웹 스크래핑에서 주로 사용되는 파이썬 라이브러리가 아닌 것은?",
+   "choices": [
+    "Selenium",
+    "lxml",
+    "BeautifulSoup",
+    "NumPy"
+   ],
+   "answer": 3,
+   "explain": "NumPy는 수치 계산(배열 연산) 라이브러리예요.\n· 'Selenium': 브라우저 자동화로 동적 페이지를 수집해요.\n· 'lxml': HTML 파싱과 XPath 추출에 써요.\n· 'BeautifulSoup': HTML 파싱에 널리 써요.",
+   "tag": "교재 8장 3번"
+  },
+  {
+   "type": "mc",
+   "q": "로그인이 필요하고 스크롤할 때마다 자바스크립트로 글이 추가되는 게시판을 수집하려 한다. 가장 적합한 도구는?",
+   "choices": [
+    "Selenium",
+    "statsmodels",
+    "Matplotlib",
+    "collections.Counter"
+   ],
+   "answer": 0,
+   "explain": "Selenium은 실제 브라우저를 띄워 로그인·스크롤 같은 사용자 행동을 흉내 내므로 동적 페이지 수집에 적합해요.\n· 'Matplotlib': 시각화 라이브러리예요.\n· 'statsmodels': 통계 분석 라이브러리예요.\n· 'collections.Counter': 빈도를 세는 도구예요.",
+   "tag": "변형"
+  },
+  {
+   "type": "mc",
+   "q": "정규표현식에서 '[a-zA-Z0-9가-힣\\s]'의 의미로 다음 중 올바른 것은?",
+   "choices": [
+    "영문자, 숫자, 한글, 공백만 포함한다.",
+    "영문자, 숫자, 한글, 공백을 제외한 모든 문자를 포함한다.",
+    "영문자와 숫자만 포함한다.",
+    "영문자, 숫자, 한글, 공백 중 하나만 포함한다."
+   ],
+   "answer": 0,
+   "explain": "대괄호 [ ]는 '이 안의 문자들'을 뜻해요. 영문(a-zA-Z)·숫자(0-9)·한글(가-힣)·공백(\\s)으로 구성된 문자 집합이에요. 참고: 문자 클래스는 그중 한 글자를 맞춰요.\n· '영문자, 숫자, 한글, 공백을 제외한 모든 문자를 포함한다.': 대괄호 안 맨 앞에 ^가 있을 때([^…])의 의미예요.\n· '영문자와 숫자만 포함한다.': 가-힣(한글)과 \\s(공백)도 포함해요.\n· '영문자, 숫자, 한글, 공백 중 하나만 포함한다.': 네 종류 중 한 종류만 허용한다는 뜻이라 틀려요. 문자 클래스는 네 종류의 문자 중 어떤 것이든 한 글자를 맞춰요.",
+   "tag": "교재 8장 4번"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "['a!가']",
+    "['a', '가']",
+    "['!']",
+    "[]"
+   ],
+   "answer": 1,
+   "explain": "findall은 문자 클래스에 맞는 글자를 하나씩 모두 찾아요.\n① 'a' → 영문 ✔\n② '!' → 집합에 없음\n③ '가' → 한글 ✔\n✓ ['a', '가']\n· '['!']': [^…]가 아니므로 특수문자가 아니라 영문·한글을 찾아요.\n· '['a!가']': 문자 클래스는 한 글자씩 맞춰요.\n· '[]': a와 가가 문자 집합에 들어 있어요.",
+   "code": "import re\nprint(re.findall(r'[a-zA-Z0-9가-힣\\s]', 'a!가'))",
+   "tag": "변형"
+  },
+  {
+   "type": "mc",
+   "q": "다음 중 텍스트 데이터 전처리 과정에 포함되지 않는 것은?",
+   "choices": [
+    "특수문자 제거",
+    "형태소 분석",
+    "불용어 처리",
+    "데이터베이스 정규화"
+   ],
+   "answer": 3,
+   "explain": "데이터베이스 정규화는 테이블 설계(중복 제거) 개념이라 텍스트 전처리와 관계없어요.\n· '특수문자 제거': 정규식으로 하는 텍스트 전처리예요.\n· '형태소 분석': 품사를 분리하는 텍스트 전처리예요.\n· '불용어 처리': 의미 없는 단어를 지우는 텍스트 전처리예요.",
+   "tag": "교재 8장 5번"
+  },
+  {
+   "type": "mc",
+   "q": "텍스트 분석에서 '불용어 처리'에 대한 설명으로 옳은 것은?",
+   "choices": [
+    "문장을 형태소 단위로 나누고 품사를 붙인다.",
+    "조사나 '것', '수'처럼 자주 나오지만 분석에 의미가 적은 단어를 제거한다.",
+    "영문 대문자를 모두 소문자로 바꾼다.",
+    "HTML 태그를 정규식으로 제거한다."
+   ],
+   "answer": 1,
+   "explain": "불용어(stopword)를 지우면 단어 빈도·워드 클라우드에 의미 있는 키워드만 남아요.\n· '영문 대문자를 모두 소문자로 바꾼다.': 대소문자 정규화예요.\n· '문장을 형태소 단위로 나누고 품사를 붙인다.': 형태소 분석이에요.\n· 'HTML 태그를 정규식으로 제거한다.': 태그 제거(정제)예요.",
+   "tag": "변형"
+  },
+  {
+   "type": "mc",
+   "q": "Kiwi 형태소 분석기로 텍스트에서 명사만 추출하는 코드의 빈칸에 들어갈 내용으로 옳은 것은?",
+   "choices": [
+    "[t.tag for t in kiwi.tokenize(text) if t.tag.startswith('NN')]",
+    "[t.form for t in kiwi.tokenize(text) if t.tag.startswith('NN')]",
+    "text.split()",
+    "[t.form for t in kiwi.tokenize(text) if t.tag.startswith('VV')]"
+   ],
+   "answer": 1,
+   "explain": "kiwi.tokenize()가 돌려준 토큰마다 form(형태)과 tag(품사)가 있어요. 명사 태그(NNG 일반명사, NNP 고유명사)는 'NN'으로 시작해요. (코드 작성 문제를 빈칸 채우기로 바꿈)\n· '[t.form for t in kiwi.tokenize(text) if t.tag.startswith('VV')]': VV는 동사 태그예요.\n· 'text.split()': 띄어쓰기로 나눌 뿐 품사를 구분하지 않아요.\n· '[t.tag for t in kiwi.tokenize(text) if t.tag.startswith('NN')]': t.tag는 품사 태그('NNG' 등)라 단어가 아니에요. 단어는 t.form이에요.",
+   "box": "from kiwipiepy import Kiwi\ndef extract_nouns(text):\n    kiwi = Kiwi()\n    kiwi.add_user_word('방송대', 'NNP')\n    if isinstance(text, str):\n        nouns = ________\n        return nouns\n    else:\n        return []",
+   "tag": "교재 8장 9번"
+  },
+  {
+   "type": "mc",
+   "q": "collections.Counter로 단어 빈도를 계산하고 상위 10개를 출력하는 코드의 빈칸 ㉠, ㉡에 들어갈 내용으로 옳은 것은?",
+   "choices": [
+    "㉠ all_words.append(text.split())  ㉡ Counter(all_words)",
+    "㉠ all_words = text  ㉡ Counter(text_list)",
+    "㉠ all_words.extend(text.split())  ㉡ all_words.count()",
+    "㉠ all_words.extend(text.split())  ㉡ Counter(all_words)"
+   ],
+   "answer": 3,
+   "explain": "extend로 각 문장의 단어들을 하나의 리스트에 펼쳐 넣고, Counter로 빈도를 센 뒤 most_common(10)으로 상위 10개를 뽑아요. (코드 작성 문제를 빈칸 채우기로 바꿈)\n· '㉠ all_words.append(text.split())  ㉡ Counter(all_words)': append는 리스트 자체를 한 원소로 넣어 단어가 아니라 리스트를 세게 돼요(리스트는 해시 불가라 오류).\n· '㉠ all_words.extend(text.split())  ㉡ all_words.count()': count()는 특정 값 하나의 개수만 세고 most_common이 없어요.\n· '㉠ all_words = text  ㉡ Counter(text_list)': 문장 단위로 세게 돼 단어 빈도가 아니에요.",
+   "box": "from collections import Counter\ndef count_words(text_list):\n    all_words = []\n    for text in text_list:\n        ㉠\n    word_counts = ㉡\n    for word, count in word_counts.most_common(10):\n        print(f'{word}: {count}')\n    return word_counts",
+   "tag": "교재 8장 10번"
+  }
+ ]
+}

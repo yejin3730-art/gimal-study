@@ -1,0 +1,485 @@
+{
+ "no": 3,
+ "title": "파이썬 문법 2: 언패킹, 언더스코어, 예외 처리, 함수형 프로그래밍(람다·map·filter·reduce)",
+ "sources": [
+  "pdf"
+ ],
+ "summary": [
+  "3강 학습목차: ① 파이썬 문법 요소(언패킹, 언더스코어, 예외 처리) ② 함수형 프로그래밍(람다, map, filter, reduce).",
+  "언패킹: 시퀀스 자료형(리스트·튜플·문자열 등)의 여러 값을 개별 변수에 나누어 할당하는 기능. 변수1, …, 변수n = 시퀀스. 변수 개수와 원소 개수가 같아야 한다.",
+  "확장 언패킹: 변수 앞에 *를 붙이면 나머지 요소를 리스트로 모은다. first, *middle, last = monthly_sales → middle은 2~11월 값의 리스트.",
+  "문자열도 언패킹할 수 있다: first, second, third = \"ABC\" → 'A', 'B', 'C'.",
+  "언더스코어(_): 반복 변수나 언패킹 값이 필요 없을 때 그 자리를 대신한다. for _ in range(5): … / for _, name, _, _, grade in students: …",
+  "예외(exception): 코드 실행 중 생기는 예기치 않은 오류. 처리하지 않으면 프로그램이 즉시 종료되어 사용자 경험 저하, 데이터 손실, 리소스 누수, 디버깅 어려움이 생긴다.",
+  "예외 처리: try-except 문으로 오류가 날 수 있는 코드를 감싸 강제 종료를 막는다. 예외 종류마다 except 블록을 여러 개 둘 수 있다(ZeroDivisionError, ValueError, FileNotFoundError 등).",
+  "finally 블록: 예외 발생 여부와 관계없이 반드시 실행된다. 파일 닫기 같은 정리 작업에 쓴다.",
+  "파이썬은 절차적·객체지향 외에 함수형 프로그래밍도 지원한다. 목표는 데이터 변경을 최소화하고 순수 함수로 부작용(side effect)을 줄이는 것 → 가독성 향상, 디버깅 용이, 병렬 처리 효율.",
+  "순수 함수: 같은 입력에 대해 항상 같은 출력을 반환하는 함수. 부작용: 값 계산 외에 함수 밖에 영향을 주는 모든 행위.",
+  "람다 함수: lambda 매개변수: 표현식. 이름 없는 익명 함수로, 한 줄의 단 하나의 표현식만 허용하며 return을 쓰지 않는다(표현식 결과가 자동으로 반환값).",
+  "map(함수, 반복가능객체): 모든 요소에 함수를 적용해 새 값을 만든다. 예: 섭씨 → 화씨 변환 list(map(lambda c: c * 9/5 + 32, temps)).",
+  "filter(조건함수, 반복가능객체): 조건 함수가 True를 반환하는 요소만 남긴다. 예: 70점 이상 합격자 목록.",
+  "reduce(함수, 반복가능객체): functools 모듈에서 가져온다. ① 첫째·둘째 요소에 함수를 적용해 중간 결과 → ② 중간 결과와 다음 요소에 적용 → ③ 반복해 하나의 값으로 축소.",
+  "map·filter는 결과를 바로 보여 주지 않는 객체(이터레이터)를 반환하므로 list()로 감싸서 출력한다."
+ ],
+ "concepts": [
+  {
+   "term": "언패킹",
+   "desc": "a, b, c = [1, 2, 3]처럼 시퀀스의 값을 개별 변수에 나누어 할당."
+  },
+  {
+   "term": "확장 언패킹(*)",
+   "desc": "first, *rest = seq → 나머지 요소를 리스트로 모음. *변수는 한 번만."
+  },
+  {
+   "term": "언더스코어(_)",
+   "desc": "값이 필요 없는 반복 변수·언패킹 자리를 대신하는 관례적 이름."
+  },
+  {
+   "term": "예외 처리",
+   "desc": "try-except로 오류 시 강제 종료 방지. except는 여러 개 가능."
+  },
+  {
+   "term": "finally",
+   "desc": "예외 발생 여부와 관계없이 항상 실행되는 블록(자원 정리)."
+  },
+  {
+   "term": "순수 함수",
+   "desc": "같은 입력 → 항상 같은 출력. 부작용 없음."
+  },
+  {
+   "term": "부작용(side effect)",
+   "desc": "함수가 값 계산 외에 외부 상태를 바꾸는 모든 행위."
+  },
+  {
+   "term": "람다 함수",
+   "desc": "lambda 매개변수: 표현식. 익명, 한 줄, 표현식 하나, return 없음."
+  },
+  {
+   "term": "map",
+   "desc": "모든 요소에 함수를 적용해 새 시퀀스 생성."
+  },
+  {
+   "term": "filter",
+   "desc": "조건 함수가 True인 요소만 선택."
+  },
+  {
+   "term": "reduce",
+   "desc": "functools 모듈. 요소를 누적해 하나의 값으로 축소."
+  }
+ ],
+ "code": [
+  {
+   "title": "언패킹과 확장 언패킹 (강의 예제)",
+   "code": "rgb = [255, 128, 0]\nred, green, blue = rgb                # 255 128 0\nfirst, second, third = \"ABC\"          # 'A' 'B' 'C'\n\nmonthly_sales = [1200, 1350, 1420, 1500, 1300, 1580,\n                 1620, 1700, 1800, 1850, 1900, 2000]\nfirst, *middle, last = monthly_sales\nprint(first, last)    # 1200 2000\nprint(len(middle))    # 10 (2~11월)"
+  },
+  {
+   "title": "언더스코어로 필요 없는 값 무시",
+   "code": "for _ in range(3):\n    print(\"Hello\")\n\nstudents = [(20251234, \"김철수\", \"컴퓨터과학\", 2, 3.8),\n            (20265678, \"이영희\", \"생활과학부\", 3, 4.2)]\nfor _, name, _, _, grade in students:\n    print(f\"{name}의 성적: {grade}\")"
+  },
+  {
+   "title": "try-except-finally",
+   "code": "try:\n    number = int(input(\"숫자를 입력하세요: \"))\n    result = 10 / number\nexcept ZeroDivisionError:\n    print(\"0으로 나눌 수 없습니다.\")\nexcept ValueError:\n    print(\"유효한 숫자를 입력해야 합니다.\")\nfinally:\n    print(\"작업 종료\")   # 항상 실행"
+  },
+  {
+   "title": "람다, map, filter, reduce",
+   "code": "from functools import reduce\n\ntemps = [25.6, 27.8, 30.5]\nprint(list(map(lambda c: (c * 9/5) + 32, temps)))\n\nstudents = [{\"name\": \"김지원\", \"score\": 85}, {\"name\": \"이민준\", \"score\": 65}]\npassed = list(filter(lambda s: s[\"score\"] >= 70, students))\nprint([s[\"name\"] for s in passed])        # ['김지원']\n\nprint(reduce(lambda x, y: x + y, [1, 2, 3, 4, 5]))   # 15"
+  }
+ ],
+ "tips": [
+  "확장 언패킹 문제: *가 붙은 변수는 항상 리스트(비어 있으면 [])가 된다.",
+  "finally는 '예외가 나도, 안 나도' 실행. except는 해당 예외가 날 때만.",
+  "map=변환, filter=선택, reduce=축소(하나의 값). reduce는 functools에서 import.",
+  "람다: return 없음, 표현식 하나, 익명. 순수 함수와 부작용의 정의도 함께."
+ ],
+ "cards": [
+  {
+   "f": "언패킹이란",
+   "b": "시퀀스의 여러 값을 개별 변수에 나누어 할당"
+  },
+  {
+   "f": "first, *mid, last = [1,2,3,4,5]의 mid",
+   "b": "[2, 3, 4]"
+  },
+  {
+   "f": "값이 필요 없는 반복 변수 자리에 쓰는 기호",
+   "b": "언더스코어 _"
+  },
+  {
+   "f": "예외를 처리하지 않으면",
+   "b": "프로그램이 즉시 종료"
+  },
+  {
+   "f": "예외 발생과 관계없이 항상 실행되는 블록",
+   "b": "finally"
+  },
+  {
+   "f": "0으로 나눌 때의 예외",
+   "b": "ZeroDivisionError"
+  },
+  {
+   "f": "int('abc')처럼 값이 잘못될 때의 예외",
+   "b": "ValueError"
+  },
+  {
+   "f": "없는 파일을 열 때의 예외",
+   "b": "FileNotFoundError"
+  },
+  {
+   "f": "순수 함수",
+   "b": "같은 입력에 항상 같은 출력"
+  },
+  {
+   "f": "부작용(side effect)",
+   "b": "값 계산 외에 외부에 영향을 주는 행위"
+  },
+  {
+   "f": "람다 함수 형식",
+   "b": "lambda 매개변수: 표현식 (return 없음)"
+  },
+  {
+   "f": "map의 역할",
+   "b": "모든 요소에 함수 적용 → 새 값"
+  },
+  {
+   "f": "filter의 역할",
+   "b": "조건 함수가 True인 요소만 남김"
+  },
+  {
+   "f": "reduce의 역할과 모듈",
+   "b": "누적해 하나의 값으로 축소, functools"
+  },
+  {
+   "f": "함수형 프로그래밍의 목표",
+   "b": "데이터 변경 최소화, 순수 함수로 부작용 감소"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "1 2 5",
+    "1 [2, 3, 4] 5",
+    "1 (2, 3, 4) 5",
+    "ValueError"
+   ],
+   "answer": 1,
+   "explain": "*가 붙은 변수는 나머지 요소를 리스트로 모아요.\n① first ← 1, last ← 5\n② middle ← [2, 3, 4]\n✓ 1 [2, 3, 4] 5\n· '1 (2, 3, 4) 5': *로 모은 값은 튜플이 아니라 리스트예요.\n· '1 2 5': *middle은 나머지 전부를 모아요.\n· 'ValueError': 확장 언패킹이라 개수가 달라도 오류가 나지 않아요.",
+   "code": "first, *middle, last = [1, 2, 3, 4, 5]\nprint(first, middle, last)"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "ABC",
+    "B",
+    "A",
+    "C"
+   ],
+   "answer": 1,
+   "explain": "문자열도 시퀀스라서 한 글자씩 언패킹돼요.\n① a ← 'A', b ← 'B', c ← 'C'\n✓ B\n· 'A': 첫 번째 변수 a의 값이에요.\n· 'C': 세 번째 변수 c의 값이에요.\n· 'ABC': 문자열이 한 글자씩 나뉘어 할당돼요.",
+   "code": "a, b, c = \"ABC\"\nprint(b)"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "ValueError",
+    "[2]",
+    "None",
+    "[]"
+   ],
+   "answer": 3,
+   "explain": "남는 요소가 없으면 *변수는 빈 리스트가 돼요.\n① a ← 1, c ← 2\n② b ← 나머지 없음 → []\n✓ []\n· '[2]': a와 c가 1과 2를 가져가고 남는 값이 없어요.\n· 'ValueError': *변수는 빈 리스트가 될 수 있어 오류가 나지 않아요.\n· 'None': *변수는 항상 리스트예요.",
+   "code": "a, *b, c = [1, 2]\nprint(b)"
+  },
+  {
+   "type": "mc",
+   "q": "언더스코어(_)의 용도로 가장 적절한 것은?",
+   "choices": [
+    "익명 함수를 정의한다.",
+    "반복 변수나 언패킹 값이 필요 없을 때 그 자리를 대신한다.",
+    "나머지 요소를 리스트로 모은다.",
+    "예외가 발생했을 때 오류 메시지를 저장한다."
+   ],
+   "answer": 1,
+   "explain": "for _ in range(5)처럼 값을 쓰지 않는 자리에 언더스코어를 써요.\n· '나머지 요소를 리스트로 모은다.': 확장 언패킹의 * 역할이에요.\n· '예외가 발생했을 때 오류 메시지를 저장한다.': 언더스코어의 용도가 아니에요.\n· '익명 함수를 정의한다.': lambda의 역할이에요."
+  },
+  {
+   "type": "mc",
+   "q": "예외 처리에 대한 설명으로 옳지 않은 것은?",
+   "choices": [
+    "except 블록은 하나만 지정할 수 있다.",
+    "try-except 문으로 오류가 나도 프로그램이 강제 종료되지 않게 한다.",
+    "finally 블록은 예외 발생 여부와 관계없이 실행된다.",
+    "예외를 처리하지 않으면 데이터 손실이나 리소스 누수가 생길 수 있다."
+   ],
+   "answer": 0,
+   "explain": "여러 종류의 예외가 날 수 있으면 except 블록을 여러 개 두어 각각 처리해요.\n· 'try-except 문으로 오류가 나도 프로그램이 강제 종료되지 않게 한다.': 옳은 설명이에요.\n· 'finally 블록은 예외 발생 여부와 관계없이 실행된다.': 옳은 설명이에요.\n· '예외를 처리하지 않으면 데이터 손실이나 리소스 누수가 생길 수 있다.': 옳은 설명이에요."
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "0으로 나눔\n종료",
+    "숫자 오류\n종료",
+    "0으로 나눔",
+    "종료"
+   ],
+   "answer": 0,
+   "explain": "10 / 0에서 ZeroDivisionError가 나고, finally는 항상 실행돼요.\n① 10 / 0 → ZeroDivisionError → '0으로 나눔'\n② finally → '종료'\n✓ 0으로 나눔 / 종료\n· '0으로 나눔': finally 블록도 실행돼요.\n· '종료': ZeroDivisionError가 나서 except 블록이 먼저 실행돼요.\n· '숫자 오류\n종료': 10 / 0은 ValueError가 아니라 ZeroDivisionError예요.",
+   "code": "try:\n    result = 10 / 0\nexcept ValueError:\n    print(\"숫자 오류\")\nexcept ZeroDivisionError:\n    print(\"0으로 나눔\")\nfinally:\n    print(\"종료\")"
+  },
+  {
+   "type": "mc",
+   "q": "함수형 프로그래밍에 대한 설명으로 옳지 않은 것은?",
+   "choices": [
+    "순수 함수를 활용한다.",
+    "함수가 외부 변수를 자주 바꾸도록 해 부작용을 늘린다.",
+    "데이터 변경을 최소화하는 것을 목표로 한다.",
+    "병렬 처리를 효율적으로 수행하는 데 유리하다."
+   ],
+   "answer": 1,
+   "explain": "함수형 프로그래밍은 순수 함수로 부작용(side effect)을 줄이는 것이 목표예요.\n· '데이터 변경을 최소화하는 것을 목표로 한다.': 옳은 설명이에요.\n· '순수 함수를 활용한다.': 옳은 설명이에요.\n· '병렬 처리를 효율적으로 수행하는 데 유리하다.': 옳은 설명이에요."
+  },
+  {
+   "type": "mc",
+   "q": "람다 함수에 대한 설명으로 옳은 것은?",
+   "choices": [
+    "def 키워드로 정의한다.",
+    "반드시 이름을 붙여야 호출할 수 있다.",
+    "이름이 없는 익명 함수로, 표현식의 결과가 자동으로 반환값이 된다.",
+    "여러 줄의 문장과 return 키워드를 사용할 수 있다."
+   ],
+   "answer": 2,
+   "explain": "lambda 매개변수: 표현식 형식의 익명 함수예요.\n· '여러 줄의 문장과 return 키워드를 사용할 수 있다.': 한 줄의 표현식 하나만 허용하고 return을 쓰지 않아요.\n· 'def 키워드로 정의한다.': lambda 키워드로 정의해요.\n· '반드시 이름을 붙여야 호출할 수 있다.': 이름 없이 map·filter 등에 바로 넘겨 써요."
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "[0, 10, 100]",
+    "[32, 50, 212]",
+    "<map object>",
+    "[32.0, 50.0, 212.0]"
+   ],
+   "answer": 3,
+   "explain": "map은 모든 요소에 함수를 적용해요.\n① 0 → 0 × 9/5 + 32 = 32.0\n② 10 → 18 + 32 = 50.0\n③ 100 → 180 + 32 = 212.0\n✓ [32.0, 50.0, 212.0]\n· '[0, 10, 100]': map으로 화씨 변환 식을 적용했어요.\n· '[32, 50, 212]': 9/5가 실수 나눗셈이라 결과가 실수(float)예요.\n· '<map object>': list()로 감쌌으므로 리스트가 출력돼요.",
+   "code": "temps = [0, 10, 100]\nprint(list(map(lambda c: c * 9/5 + 32, temps)))"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "[85, 65, 90, 55, 78]",
+    "[85, 90, 78]",
+    "[65, 55]",
+    "[True, False, True, False, True]"
+   ],
+   "answer": 1,
+   "explain": "filter는 조건 함수가 True를 반환하는 요소만 남겨요.\n① 70 이상: 85, 90, 78\n✓ [85, 90, 78]\n· '[65, 55]': 조건이 True(70 이상)인 요소만 남겨요.\n· '[True, False, True, False, True]': filter는 조건 결과가 아니라 원래 요소를 남겨요.\n· '[85, 65, 90, 55, 78]': 조건에 맞지 않는 요소는 빠져요.",
+   "code": "scores = [85, 65, 90, 55, 78]\nprint(list(filter(lambda s: s >= 70, scores)))"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "15",
+    "24",
+    "120",
+    "[1, 2, 6, 24, 120]"
+   ],
+   "answer": 2,
+   "explain": "reduce는 요소를 차례로 누적해 하나의 값으로 만들어요.\n① 1 × 2 = 2\n② 2 × 3 = 6\n③ 6 × 4 = 24\n④ 24 × 5 = 120\n✓ 120\n· '15': 더하기가 아니라 곱하기예요.\n· '[1, 2, 6, 24, 120]': reduce는 중간 결과가 아니라 최종 값 하나를 반환해요.\n· '24': 마지막 요소 5까지 곱해요.",
+   "code": "from functools import reduce\nprint(reduce(lambda x, y: x * y, [1, 2, 3, 4, 5]))"
+  },
+  {
+   "type": "mc",
+   "q": "reduce 함수에 대한 설명으로 옳은 것은?",
+   "choices": [
+    "조건을 만족하는 요소만 남긴다.",
+    "functools 모듈에서 가져와 쓰며, 요소를 누적해 하나의 값으로 축소한다.",
+    "내장 함수라 import 없이 바로 쓸 수 있다.",
+    "모든 요소에 함수를 적용해 같은 길이의 새 시퀀스를 만든다."
+   ],
+   "answer": 1,
+   "explain": "reduce는 첫째·둘째 요소 → 중간 결과와 다음 요소 → … 를 반복해 최종 값 하나를 반환해요.\n· '내장 함수라 import 없이 바로 쓸 수 있다.': functools에서 import해야 해요.\n· '조건을 만족하는 요소만 남긴다.': filter의 설명이에요.\n· '모든 요소에 함수를 적용해 같은 길이의 새 시퀀스를 만든다.': map의 설명이에요."
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "['이지혜', '구민준', '방서연']",
+    "['이지혜', '방서연']",
+    "['구민준']",
+    "[3300000, 4510000]"
+   ],
+   "answer": 1,
+   "explain": "딕셔너리 컴프리헨션으로 10% 인상한 뒤 리스트 컴프리헨션으로 조건에 맞는 이름만 골라요.\n① 인상 후: 이지혜 3,300,000 / 구민준 5,500,000 / 방서연 4,510,000\n② 5,000,000 미만: 이지혜, 방서연\n✓ ['이지혜', '방서연']\n· '['구민준']': 조건이 '400만 원 미만'이에요.\n· '['이지혜', '구민준', '방서연']': 인상 후 500만 원 이상은 빠져요.\n· '[3300000, 4510000]': 이름을 뽑았어요.",
+   "code": "employees = {\"이지혜\": 3000000, \"구민준\": 5000000, \"방서연\": 4100000}\nadjust = lambda s: int(s * 1.1)\nupdated = {n: adjust(s) for n, s in employees.items()}\nprint([n for n, s in updated.items() if s < 5000000])"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "6",
+    "9",
+    "12",
+    "[2, 4]"
+   ],
+   "answer": 0,
+   "explain": "filter → reduce 순서로 적용해요.\n① filter: 짝수 2, 4\n② reduce: 2 + 4 = 6\n✓ 6\n· '12': filter로 짝수 2, 4만 남긴 뒤 더해요.\n· '[2, 4]': reduce가 하나의 값으로 줄여요.\n· '9': 홀수(1, 3, 5)의 합이에요.",
+   "code": "from functools import reduce\nnums = [1, 2, 3, 4, 5]\nprint(reduce(lambda x, y: x + y, filter(lambda n: n % 2 == 0, nums)))"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "값 오류",
+    "값 오류\n끝",
+    "ValueError",
+    "숫자 변환 성공\n끝"
+   ],
+   "answer": 1,
+   "explain": "int('abc')는 ValueError를 일으키고, finally는 항상 실행돼요.\n① int('abc') → ValueError → '값 오류'\n② finally → '끝'\n✓ 값 오류 / 끝\n· '숫자 변환 성공\n끝': int('abc')에서 예외가 나서 다음 줄이 실행되지 않아요.\n· '값 오류': finally도 실행돼요.\n· 'ValueError': except에서 처리돼 프로그램이 멈추지 않아요.",
+   "code": "try:\n    n = int(\"abc\")\n    print(\"숫자 변환 성공\")\nexcept ValueError:\n    print(\"값 오류\")\nfinally:\n    print(\"끝\")"
+  }
+ ],
+ "book": [
+  {
+   "type": "mc",
+   "q": "다음 중 예외 처리에 사용되는 키워드가 아닌 것은?",
+   "choices": [
+    "try",
+    "except",
+    "finally",
+    "catch"
+   ],
+   "answer": 3,
+   "explain": "catch는 자바·C++ 등에서 쓰는 키워드이고, 파이썬은 except를 써요.\n· 'try': 오류가 날 수 있는 코드를 감싸는 파이썬 키워드예요.\n· 'except': 예외를 처리하는 파이썬 키워드예요.\n· 'finally': 항상 실행되는 블록의 파이썬 키워드예요.",
+   "tag": "교재 2장 4번"
+  },
+  {
+   "type": "mc",
+   "q": "파이썬 예외 처리 구조에 대한 설명으로 옳은 것은?",
+   "choices": [
+    "예외를 처리하지 않아도 프로그램은 끝까지 실행된다.",
+    "하나의 try에는 except 블록을 하나만 둘 수 있다.",
+    "finally 블록은 예외가 발생하든 발생하지 않든 실행된다.",
+    "except 블록은 예외가 발생하지 않아도 항상 실행된다."
+   ],
+   "answer": 2,
+   "explain": "finally는 파일 닫기 같은 정리 작업에 쓰는, 항상 실행되는 블록이에요.\n· 'except 블록은 예외가 발생하지 않아도 항상 실행된다.': except는 해당 예외가 발생할 때만 실행돼요.\n· '하나의 try에는 except 블록을 하나만 둘 수 있다.': 예외 종류별로 여러 개 둘 수 있어요.\n· '예외를 처리하지 않아도 프로그램은 끝까지 실행된다.': 처리하지 않으면 즉시 종료돼요.",
+   "tag": "변형"
+  },
+  {
+   "type": "mc",
+   "q": "다음 중 함수형 프로그래밍의 특징이 아닌 것은?",
+   "choices": [
+    "부작용(side effect)을 최소화한다.",
+    "변수의 상태 변경을 중요시한다.",
+    "순수 함수(pure function)를 사용한다.",
+    "선언적 프로그래밍 방식을 취한다."
+   ],
+   "answer": 1,
+   "explain": "함수형 프로그래밍은 데이터(상태) 변경을 최소화해요. 상태 변경을 중요시하는 것은 반대 개념이에요.\n· '부작용(side effect)을 최소화한다.': 함수형 프로그래밍의 특징이에요.\n· '순수 함수(pure function)를 사용한다.': 함수형 프로그래밍의 특징이에요.\n· '선언적 프로그래밍 방식을 취한다.': 어떻게보다 무엇을 할지 표현하는 선언적 방식이에요.",
+   "tag": "교재 2장 5번"
+  },
+  {
+   "type": "mc",
+   "q": "다음 중 순수 함수(pure function)에 해당하는 것은?",
+   "choices": [
+    "def now(): import time; return time.time()",
+    "def log(x): print(x); return x",
+    "def add(x, y): return x + y",
+    "def push(lst, x): lst.append(x)"
+   ],
+   "answer": 2,
+   "explain": "순수 함수는 같은 입력에 항상 같은 출력을 내고, 함수 밖에 영향을 주지 않아요.\n· 'def log(x): print(x); return x': 화면 출력은 외부에 영향을 주는 부작용이에요.\n· 'def push(lst, x): lst.append(x)': 인자로 받은 리스트를 바꾸는 부작용이 있어요.\n· 'def now(): import time; return time.time()': 같은 입력(없음)에도 호출할 때마다 결과가 달라요.",
+   "tag": "변형"
+  },
+  {
+   "type": "mc",
+   "q": "try-except-finally 구문으로 'data.txt'를 읽고, 파일이 없으면 \"파일을 찾을 수 없습니다.\"를 출력하는 코드에서 빈칸 ㉠, ㉡에 들어갈 내용으로 옳은 것은?",
+   "choices": [
+    "㉠ FileNotFoundError  ㉡ finally",
+    "㉠ FileNotFoundError  ㉡ else",
+    "㉠ ValueError  ㉡ finally",
+    "㉠ ZeroDivisionError  ㉡ except"
+   ],
+   "answer": 0,
+   "explain": "없는 파일을 열면 FileNotFoundError, 정리 작업은 항상 실행되는 finally에 넣어요. (코드 작성 문제를 빈칸 채우기로 바꿈)\n· '㉠ ValueError  ㉡ finally': 파일이 없을 때의 예외는 FileNotFoundError예요.\n· '㉠ FileNotFoundError  ㉡ else': else는 예외가 없을 때만 실행돼요. 항상 닫으려면 finally예요.\n· '㉠ ZeroDivisionError  ㉡ except': 0으로 나눌 때의 예외이고, 두 번째 빈칸은 항상 실행되는 블록이에요.",
+   "box": "file = None\ntry:\n    file = open(\"data.txt\", \"r\")\n    print(file.read())\nexcept ㉠:\n    print(\"파일을 찾을 수 없습니다.\")\n㉡:\n    if file:\n        file.close()",
+   "tag": "교재 2장 8번"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "작업 종료",
+    "파일을 찾을 수 없습니다.",
+    "FileNotFoundError",
+    "파일을 찾을 수 없습니다.\n작업 종료"
+   ],
+   "answer": 3,
+   "explain": "없는 파일을 열면 FileNotFoundError가 except에서 처리되고, finally는 항상 실행돼요.\n① open → FileNotFoundError → 메시지 출력\n② finally → '작업 종료'\n✓ 두 줄 출력\n· '작업 종료': 없는 파일이라 except 블록이 먼저 실행돼요.\n· '파일을 찾을 수 없습니다.': finally 블록도 실행돼요.\n· 'FileNotFoundError': except에서 처리돼 프로그램이 멈추지 않아요.",
+   "code": "try:\n    f = open(\"no_such_file_123.txt\")\n    print(f.read())\nexcept FileNotFoundError:\n    print(\"파일을 찾을 수 없습니다.\")\nfinally:\n    print(\"작업 종료\")",
+   "tag": "변형"
+  },
+  {
+   "type": "mc",
+   "q": "람다 함수와 sorted() 함수로 students = [('김철수', 85), ('이영희', 92), ('박지성', 78), ('최민수', 95)]를 점수 기준 내림차순으로 정렬하는 코드는?",
+   "choices": [
+    "sorted(students, key=lambda x: x[1])",
+    "sorted(students, lambda x: x[1], reverse=True)",
+    "sorted(students, key=lambda x: x[0], reverse=True)",
+    "sorted(students, key=lambda x: x[1], reverse=True)"
+   ],
+   "answer": 3,
+   "explain": "key에 '각 원소에서 정렬 기준을 꺼내는 함수'를, reverse=True로 내림차순을 지정해요. (코드 작성 문제를 4지선다로 바꿈)\n✓ [('최민수', 95), ('이영희', 92), ('김철수', 85), ('박지성', 78)]\n· 'sorted(students, key=lambda x: x[0], reverse=True)': x[0]은 이름이라 이름순으로 정렬돼요.\n· 'sorted(students, key=lambda x: x[1])': reverse가 없어 오름차순이에요.\n· 'sorted(students, lambda x: x[1], reverse=True)': 정렬 기준 함수는 key= 키워드 인자로 넘겨야 해요(위치 인자로 주면 TypeError).",
+   "tag": "교재 2장 9번"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "['박지성', '김철수', '이영희', '최민수']",
+    "['최민수', '이영희', '김철수', '박지성']",
+    "['김철수', '박지성', '이영희', '최민수']",
+    "[78, 85, 92, 95]"
+   ],
+   "answer": 0,
+   "explain": "key=lambda x: x[1]은 점수 기준, 기본은 오름차순이에요.\n① 점수 오름차순: 78, 85, 92, 95\n② 이름만: 박지성, 김철수, 이영희, 최민수\n✓ ['박지성', '김철수', '이영희', '최민수']\n· '['최민수', '이영희', '김철수', '박지성']': reverse가 없으므로 점수 오름차순이에요.\n· '['김철수', '박지성', '이영희', '최민수']': 이름(가나다)순이 아니라 x[1](점수)순이에요.\n· '[78, 85, 92, 95]': 리스트 컴프리헨션으로 이름(s[0])을 꺼냈어요.",
+   "code": "students = [('김철수', 85), ('이영희', 92), ('박지성', 78), ('최민수', 95)]\nprint([s[0] for s in sorted(students, key=lambda x: x[1])])",
+   "tag": "변형"
+  },
+  {
+   "type": "mc",
+   "q": "reduce() 함수로 리스트 numbers = [1, 2, 3, 4, 5]의 모든 요소를 곱한 결과를 구하는 코드는?",
+   "choices": [
+    "reduce(lambda x, y: x + y, numbers)",
+    "map(lambda x, y: x * y, numbers)",
+    "reduce(numbers, lambda x, y: x * y)",
+    "reduce(lambda x, y: x * y, numbers)"
+   ],
+   "answer": 3,
+   "explain": "from functools import reduce 후 reduce(함수, 객체)로 쓰면 1×2×3×4×5 = 120이에요. (코드 작성 문제를 4지선다로 바꿈)\n· 'reduce(lambda x, y: x + y, numbers)': 모두 더해 15가 돼요.\n· 'reduce(numbers, lambda x, y: x * y)': 함수가 첫 번째, 반복가능 객체가 두 번째 인자예요.\n· 'map(lambda x, y: x * y, numbers)': map은 하나의 값으로 누적하지 않아요.",
+   "tag": "교재 2장 10번"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "26",
+    "9",
+    "1",
+    "[3, 7, 7, 9, 9]"
+   ],
+   "answer": 1,
+   "explain": "두 값 중 큰 값을 남기며 누적하면 최댓값이 나와요.\n① max(3, 7) = 7\n② max(7, 1) = 7\n③ max(7, 9) = 9\n④ max(9, 6) = 9\n✓ 9\n· '1': 최솟값이 아니라 더 큰 값을 남겨요.\n· '26': 합계가 아니라 최댓값을 구하는 누적이에요.\n· '[3, 7, 7, 9, 9]': reduce는 최종 값 하나를 반환해요.",
+   "code": "from functools import reduce\nnums = [3, 7, 1, 9, 6]\nprint(reduce(lambda x, y: x if x > y else y, nums))",
+   "tag": "변형"
+  }
+ ],
+ "notes": "강의자료 PDF를 기준으로 정리했다(슬라이드 코드는 글자 위치가 섞여 추출되어 강의 예제 의미대로 복원했다). 코드 문항은 모두 python3로 실행해 확인했다."
+}
