@@ -618,5 +618,59 @@
    "f": "((x³ − 1)/(x + 1))′",
    "b": "(2x³ + 3x² + 1)/(x + 1)²"
   }
+ ],
+ "book": [
+  {
+   "type": "mc",
+   "q": "다음 함수의 도함수를 구하시오. f(x) = x tan(3x²)",
+   "choices": [
+    "f′(x) = tan(3x²) + 6x² sec²(3x²)",
+    "f′(x) = tan(3x²) + x sec²(3x²)",
+    "f′(x) = sec²(3x²)",
+    "f′(x) = 6x² sec²(3x²)"
+   ],
+   "answer": 0,
+   "explain": "곱의 미분법 + 연쇄법칙. (tan u)′ = sec²u · u′\n① (x)′ · tan(3x²) = tan(3x²)\n② x · sec²(3x²) · (3x²)′ = x · sec²(3x²) · 6x = 6x² sec²(3x²)\n✓ f′(x) = tan(3x²) + 6x² sec²(3x²)\n· '+ x sec²(3x²)': 속미분 6x를 빠뜨렸어요.\n· '6x² sec²(3x²)': 곱의 미분 앞부분 tan(3x²)를 빠뜨렸어요.\n· 'sec²(3x²)': tan만 미분했어요.",
+   "tag": "교재 5장 1번 (1)"
+  },
+  {
+   "type": "mc",
+   "q": "다음 함수의 도함수를 구하시오. g(x) = x² ln(x³)",
+   "choices": [
+    "g′(x) = 2x ln(x³) + x",
+    "g′(x) = 2x ln(x³) + 3x",
+    "g′(x) = 2x · 3/x",
+    "g′(x) = 2x ln(x³) + 3x²"
+   ],
+   "answer": 1,
+   "explain": "곱의 미분법. (ln(x³))′ = 3x²/x³ = 3/x\n① (x²)′ · ln(x³) = 2x ln(x³)\n② x² · 3/x = 3x\n✓ g′(x) = 2x ln(x³) + 3x\n· '+ x': ln(x³)의 도함수를 1/x로 봤어요(3/x예요).\n· '2x · 3/x': 두 함수를 각각 미분해 곱했어요.\n· '+ 3x²': x² · 3/x 계산을 틀렸어요.",
+   "tag": "교재 5장 1번 (2)"
+  },
+  {
+   "type": "mc",
+   "q": "다음 함수의 도함수를 구하시오. f(x) = x sin(2x²)",
+   "choices": [
+    "f′(x) = sin(2x²) + x cos(2x²)",
+    "f′(x) = cos(2x²)",
+    "f′(x) = sin(2x²) + 4x² cos(2x²)",
+    "f′(x) = 4x² cos(2x²)"
+   ],
+   "answer": 2,
+   "explain": "곱의 미분법 + 연쇄법칙\n① (x)′ · sin(2x²) = sin(2x²)\n② x · cos(2x²) · 4x = 4x² cos(2x²)\n✓ f′(x) = sin(2x²) + 4x² cos(2x²)\n· '+ x cos(2x²)': 속미분 4x를 빠뜨렸어요.\n· '4x² cos(2x²)': 앞부분 sin(2x²)를 빠뜨렸어요.\n· 'cos(2x²)': sin만 미분했어요.",
+   "tag": "변형"
+  },
+  {
+   "type": "mc",
+   "q": "다음 함수의 도함수를 구하시오. g(x) = x³ ln(x²)",
+   "choices": [
+    "g′(x) = 3x² · 2/x",
+    "g′(x) = 3x² ln(x²) + 2x³",
+    "g′(x) = 3x² ln(x²) + 2x²",
+    "g′(x) = 3x² ln(x²) + x²"
+   ],
+   "answer": 2,
+   "explain": "곱의 미분법. (ln(x²))′ = 2x/x² = 2/x\n① 3x² ln(x²)\n② x³ · 2/x = 2x²\n✓ g′(x) = 3x² ln(x²) + 2x²\n· '+ x²': ln(x²)의 도함수를 1/x로 봤어요.\n· '3x² · 2/x': 각각 미분해 곱했어요.\n· '+ 2x³': x³ · 2/x 계산을 틀렸어요.",
+   "tag": "변형"
+  }
  ]
 }
