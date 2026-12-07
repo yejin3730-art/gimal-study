@@ -521,5 +521,169 @@
    "b": "부모 클래스 타입 변수에 여러 자식 클래스 객체를 할당"
   }
  ],
- "notes": "전사 오인식 교정: 지장→저장, 슈퍼 넥탱글/컬러 넥탱글→Rectangle/ColorRectangle, 후이치 컬러→which_color, 에어리어·aereo·AERLEAN→area, 패러미터→perimeter, 앱스트릭션→abstraction, 정보 운닉→정보 은닉, 골뱅이/골병이→@(데코레이터), 데콜레이터→데코레이터, 추석 메소드→추상 메서드, 인테리어티→integrity(무결성), 객체제양/객체지약→객체지향, 디라이브드→derived, 지저라·도 클래스→sound·Dog 클래스, 휘스커스→Whiskers, warp→woof. 강의 중 'public은 어느 위치에서만'은 '어느 위치에서나'의 오인식으로 보았다."
+ "notes": "전사 오인식 교정: 지장→저장, 슈퍼 넥탱글/컬러 넥탱글→Rectangle/ColorRectangle, 후이치 컬러→which_color, 에어리어·aereo·AERLEAN→area, 패러미터→perimeter, 앱스트릭션→abstraction, 정보 운닉→정보 은닉, 골뱅이/골병이→@(데코레이터), 데콜레이터→데코레이터, 추석 메소드→추상 메서드, 인테리어티→integrity(무결성), 객체제양/객체지약→객체지향, 디라이브드→derived, 지저라·도 클래스→sound·Dog 클래스, 휘스커스→Whiskers, warp→woof. 강의 중 'public은 어느 위치에서만'은 '어느 위치에서나'의 오인식으로 보았다.",
+ "book": [
+  {
+   "type": "mc",
+   "q": "다음 중 파이썬에서 클래스를 정의하는 키워드는?",
+   "choices": [
+    "class",
+    "def",
+    "function",
+    "module"
+   ],
+   "answer": 0,
+   "explain": "파이썬에서 클래스를 정의할 때 쓰는 키워드는 class예요.\n· 'def': 함수(메서드)를 정의하는 키워드예요.\n· 'function', 'module': 파이썬 키워드가 아니에요.",
+   "tag": "교재 7장 1번"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "15",
+    "10",
+    "5",
+    "25"
+   ],
+   "answer": 0,
+   "explain": "obj1과 obj2의 x 멤버 변수에 각각 5와 10이 할당되었으므로 출력 결과는 15예요.\n① obj1.x = 5\n② obj2.x = 10\n③ 5 + 10\n✓ 15\n· '10', '5': 한 객체의 값만 본 경우예요.\n· '25': 계산 실수예요.",
+   "tag": "교재 7장 2번",
+   "code": "class MyClass:\n    def __init__(self, x):\n        self.x = x\n\nobj1 = MyClass(5)\nobj2 = MyClass(10)\n\nprint(obj1.x + obj2.x)"
+  },
+  {
+   "type": "mc",
+   "q": "다음 중 클래스의 메서드를 정의할 때 반드시 포함되어야 하는 인수는?",
+   "choices": [
+    "object",
+    "method",
+    "instance",
+    "self"
+   ],
+   "answer": 3,
+   "explain": "클래스의 메서드를 정의할 때 첫 번째 인수로 항상 인스턴스를 가리키는 self를 써야 해요.\n· 'object', 'method', 'instance': 메서드 정의에 꼭 써야 하는 인수가 아니에요.",
+   "tag": "교재 7장 3번"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "5",
+    "MyClass object",
+    "MyClass(5)",
+    "에러 발생"
+   ],
+   "answer": 0,
+   "explain": "display 메서드는 인스턴스의 x값을 출력하므로 obj.display()는 5를 출력해요.\n① obj = MyClass(5) → self.x = 5\n② obj.display() → print(self.x)\n✓ 5\n· 'MyClass object': 객체 자체를 출력한 게 아니라 x값을 출력해요.\n· 'MyClass(5)': 만들 때 쓴 코드가 출력되지 않아요.\n· '에러 발생': self는 호출할 때 자동으로 넘어가요.",
+   "tag": "교재 7장 4번",
+   "code": "class MyClass:\n    def __init__(self, x):\n        self.x = x\n\n    def display(self):\n        print(self.x)\n\nobj = MyClass(5)\nobj.display()"
+  },
+  {
+   "type": "mc",
+   "q": "파이썬에서 인스턴스는 무엇을 의미하는가?",
+   "choices": [
+    "클래스의 구조",
+    "클래스의 객체",
+    "클래스의 변수",
+    "클래스의 메서드"
+   ],
+   "answer": 1,
+   "explain": "파이썬에서 인스턴스(instance)는 클래스로부터 생성되는 객체를 뜻해요.\n· '클래스의 구조': 클래스 자체(설계도)에 가까워요.\n· '클래스의 변수': 속성(멤버 변수)이에요.\n· '클래스의 메서드': 클래스 안에 정의한 함수예요.",
+   "tag": "교재 7장 5번"
+  },
+  {
+   "type": "mc",
+   "q": "다음 중 파이썬에서 함수(메서드)를 정의하는 키워드는?",
+   "choices": [
+    "def",
+    "class",
+    "function",
+    "lambda"
+   ],
+   "answer": 0,
+   "explain": "함수와 메서드는 def로 정의해요.\n· 'class': 클래스를 정의하는 키워드예요.\n· 'function': 파이썬 키워드가 아니에요.\n· 'lambda': 이름 없는 한 줄 함수를 만들 때 써요. 메서드 정의는 def예요.",
+   "tag": "변형"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "4",
+    "7",
+    "12",
+    "3"
+   ],
+   "answer": 2,
+   "explain": "두 인스턴스는 각자의 x를 따로 가져요.\n① a.x = 3, b.x = 4\n② 3 × 4\n✓ 12\n· '7': 곱이 아니라 합이에요.\n· '3', '4': 한 객체의 값만 본 경우예요.",
+   "tag": "변형",
+   "code": "class MyClass:\n    def __init__(self, x):\n        self.x = x\n\na = MyClass(3)\nb = MyClass(4)\n\nprint(a.x * b.x)"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "Kim",
+    "에러 발생",
+    "name",
+    "Person"
+   ],
+   "answer": 0,
+   "explain": "show 메서드는 인스턴스에 저장된 self.name을 출력해요.\n① p = Person(\"Kim\") → self.name = \"Kim\"\n② p.show() → print(self.name)\n✓ Kim\n· 'name': 속성 이름이 아니라 저장된 값이 출력돼요.\n· 'Person': 클래스 이름이 출력되지 않아요.\n· '에러 발생': 문법 문제가 없어요.",
+   "tag": "변형",
+   "code": "class Person:\n    def __init__(self, name):\n        self.name = name\n\n    def show(self):\n        print(self.name)\n\np = Person(\"Kim\")\np.show()"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "에러 발생",
+    "10",
+    "5",
+    "15"
+   ],
+   "answer": 1,
+   "explain": "메서드 안에서 self.x를 바꾸면 그 인스턴스의 값이 바뀌어요.\n① obj = MyClass(5) → x = 5\n② obj.double() → x = 5 × 2 = 10\n③ print(obj.x)\n✓ 10\n· '5': double()로 값이 바뀌었어요.\n· '15': 더하기가 아니라 곱하기 2예요.\n· '에러 발생': 문법 문제가 없어요.",
+   "tag": "변형",
+   "code": "class MyClass:\n    def __init__(self, x):\n        self.x = x\n\n    def double(self):\n        self.x = self.x * 2\n\nobj = MyClass(5)\nobj.double()\nprint(obj.x)"
+  },
+  {
+   "type": "mc",
+   "q": "다음 중 생성자(__init__)에 대한 설명으로 옳은 것은?",
+   "choices": [
+    "self 없이 정의해야 한다.",
+    "인스턴스를 만든 뒤 직접 호출해야만 실행된다.",
+    "클래스에 반드시 두 개 이상 있어야 한다.",
+    "인스턴스를 만들 때 자동으로 실행되어 속성을 초기화한다."
+   ],
+   "answer": 3,
+   "explain": "__init__은 MyClass(5)처럼 인스턴스를 만드는 순간 자동으로 실행되어 self.x = x 같은 초기값을 넣어요.\n· '직접 호출해야 실행': 자동으로 실행돼요.\n· '두 개 이상': 보통 하나만 정의해요.\n· 'self 없이': 첫 매개변수는 self예요.",
+   "tag": "변형"
+  },
+  {
+   "type": "mc",
+   "q": "다음 중 클래스와 인스턴스의 관계로 옳은 것은?",
+   "choices": [
+    "클래스 하나로는 인스턴스를 하나만 만들 수 있다.",
+    "인스턴스는 클래스를 상속받을 수 있다.",
+    "인스턴스는 클래스를 만드는 틀이다.",
+    "클래스는 인스턴스를 만드는 틀이고, 인스턴스는 클래스로 만든 객체이다."
+   ],
+   "answer": 3,
+   "explain": "클래스는 설계도(틀), 인스턴스는 그 틀로 찍어 낸 실제 객체예요. 한 클래스로 여러 인스턴스를 만들 수 있어요.\n· '인스턴스가 틀': 반대로 말했어요.\n· '하나만': 몇 개든 만들 수 있어요.\n· '인스턴스가 상속': 상속은 클래스끼리 하는 거예요.",
+   "tag": "변형"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "5 5",
+    "20 5",
+    "에러 발생",
+    "20 20"
+   ],
+   "answer": 1,
+   "explain": "인스턴스마다 self.x를 따로 가져요. a의 값을 바꿔도 b는 그대로예요.\n① a.x = 5, b.x = 5\n② a.x = 20으로 변경\n✓ 20 5\n· '5 5': a.x를 바꿨어요.\n· '20 20': b는 다른 인스턴스라 영향이 없어요.\n· '에러 발생': 속성은 밖에서 바꿀 수 있어요.",
+   "tag": "변형",
+   "code": "class MyClass:\n    def __init__(self, x):\n        self.x = x\n\na = MyClass(5)\nb = MyClass(5)\na.x = 20\nprint(a.x, b.x)"
+  }
+ ]
 }
