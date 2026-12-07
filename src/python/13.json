@@ -355,5 +355,99 @@
    "f": "R²로 본 median_income 모델",
    "b": "집값의 절반 정도만 설명"
   }
+ ],
+ "book": [
+  {
+   "type": "mc",
+   "q": "다음 중 라이브러리와 역할의 연결로 옳은 것은?",
+   "choices": [
+    "NumPy - 고수준 그래프 시각화",
+    "Seaborn - 다차원 배열과 선형대수 연산",
+    "SciPy - 웹 서버 구축",
+    "statsmodels - 회귀 등 통계 모델과 summary 보고서"
+   ],
+   "answer": 3,
+   "explain": "statsmodels는 선형·로지스틱 회귀 등 통계 모델을 모은 라이브러리로, R처럼 summary 보고서를 보여 줘요.\n· 'NumPy - 고수준 그래프 시각화': NumPy는 다차원 배열·수치 계산이에요.\n· 'SciPy - 웹 서버 구축': SciPy는 과학·수학·공학 계산이에요.\n· 'Seaborn - 다차원 배열과 선형대수 연산': Seaborn은 고수준 시각화예요.",
+   "tag": "교재 스타일"
+  },
+  {
+   "type": "mc",
+   "q": "다음 중 scipy.stats 확률분포 메서드와 의미의 연결로 옳지 않은 것은?",
+   "choices": [
+    "ppf - 확률밀도함수 값",
+    "sf - 1 − CDF (생존함수)",
+    "cdf - 누적분포함수 값",
+    "rvs - 난수 생성"
+   ],
+   "answer": 0,
+   "explain": "ppf는 CDF의 역함수(분위수)예요. 확률밀도함수 값은 pdf예요.\n· 'rvs - 난수 생성': 맞는 연결이에요.\n· 'cdf - 누적분포함수 값': 맞는 연결이에요.\n· 'sf - 1 − CDF (생존함수)': 맞는 연결이에요.",
+   "tag": "교재 스타일"
+  },
+  {
+   "type": "mc",
+   "q": "from scipy import stats 후 stats.norm().cdf(0)의 값은?",
+   "choices": [
+    "약 0.841",
+    "0",
+    "0.5",
+    "1"
+   ],
+   "answer": 2,
+   "explain": "인자가 없는 stats.norm()은 표준정규분포예요. 평균 0을 기준으로 좌우 대칭이라 0까지의 누적확률은 0.5예요.\n· '0': 누적확률은 0부터 시작하지만 평균 0까지 쌓이면 절반이에요.\n· '1': 전체 넓이가 1이에요. 0까지는 절반이에요.\n· '약 0.841': cdf(1)의 값이에요.",
+   "tag": "교재 스타일"
+  },
+  {
+   "type": "mc",
+   "q": "다음 중 SciPy 서브 모듈과 용도의 연결로 옳은 것은?",
+   "choices": [
+    "interpolate - 두 지점 사이의 값 채우기(보간)",
+    "optimize - 희소행렬",
+    "spatial - 확률분포와 검정",
+    "sparse - 신호 스무딩"
+   ],
+   "answer": 0,
+   "explain": "보간(interpolation)은 두 지점의 값으로 그 사이 값을 채워 넣는 것이에요.\n· 'sparse - 신호 스무딩': 신호처리는 signal이에요. sparse는 희소행렬이에요.\n· 'optimize - 희소행렬': optimize는 최적화예요.\n· 'spatial - 확률분포와 검정': 확률분포·검정은 stats예요. spatial은 공간 데이터예요.",
+   "tag": "교재 스타일"
+  },
+  {
+   "type": "mc",
+   "q": "다음 중 statsmodels로 선형회귀를 수행하는 순서로 옳은 것은?",
+   "choices": [
+    "OLS → add_constant → summary → fit",
+    "summary → fit → OLS → add_constant",
+    "add_constant → OLS → fit → summary",
+    "fit → OLS → add_constant → summary"
+   ],
+   "answer": 2,
+   "explain": "상수항 추가 → 모델 정의(OLS) → 적합(fit) → 요약(summary), 필요하면 이어서 predict예요.\n· 'OLS → add_constant → summary → fit': 상수항을 먼저 추가하고, 적합(fit) 후에 요약해요.\n· 'fit → OLS → add_constant → summary': 모델(OLS)을 정의해야 적합할 수 있어요.\n· 'summary → fit → OLS → add_constant': 요약은 마지막이에요.",
+   "tag": "교재 스타일"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "2.5 10",
+    "2.5 20",
+    "2 20",
+    "10 20"
+   ],
+   "answer": 1,
+   "explain": "NumPy 배열은 원소별로 연산되고 mean·sum 같은 통계 연산을 바로 쓸 수 있어요.\n① a.mean() = 10/4 = 2.5\n② a * 2 = [2, 4, 6, 8] → 합 20\n✓ 2.5 20\n· '2.5 10': a * 2는 각 원소를 2배 해요. 합은 20이에요.\n· '2 20': 평균은 (1+2+3+4)/4 = 2.5예요.\n· '10 20': 10은 합이에요. mean은 평균이에요.",
+   "tag": "교재 스타일",
+   "code": "import numpy as np\na = np.array([1, 2, 3, 4])\nprint(a.mean(), (a * 2).sum())"
+  },
+  {
+   "type": "mc",
+   "q": "다음 중 Matplotlib과 Seaborn에 대한 설명으로 옳은 것은?",
+   "choices": [
+    "Seaborn은 Matplotlib 위에서 동작하는 고수준 라이브러리이다.",
+    "Matplotlib은 Seaborn 위에서 동작한다.",
+    "'저수준'은 그래프 품질이 낮다는 뜻이다.",
+    "Seaborn을 쓰면 Matplotlib 객체를 다룰 일이 없다."
+   ],
+   "answer": 0,
+   "explain": "Seaborn은 Matplotlib 위에서 템플릿처럼 쉽게 그리는 고수준 라이브러리예요.\n· ''저수준'은 그래프 품질이 낮다는 뜻이다.': 저수준·고수준은 품질이 아니라 추상화 정도예요.\n· 'Matplotlib은 Seaborn 위에서 동작한다.': 반대예요.\n· 'Seaborn을 쓰면 Matplotlib 객체를 다룰 일이 없다.': Seaborn을 써도 Matplotlib으로 설정할 일이 많아요.",
+   "tag": "교재 스타일"
+  }
  ]
 }

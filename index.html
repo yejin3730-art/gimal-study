@@ -50,6 +50,8 @@ main{max-width:808px;margin:0 auto;padding:28px 24px 80px}
 .sec{margin-top:28px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px}
 .steps{display:flex;gap:6px;overflow-x:auto;padding:10px max(16px,3vw);border-top:1px solid var(--line);scrollbar-width:none}
+.steps[hidden]{display:none}
+.steps a.on{background:var(--gt);border-color:var(--g)}
 .steps a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
 .steps a span{color:var(--g);font-family:"IBM Plex Mono",monospace;margin-right:4px}
 .nlist{list-style:none;margin:0;padding:0;counter-reset:n}
@@ -87,6 +89,7 @@ pre{overflow-x:auto;margin:0;padding:14px 16px;font:14px/1.65 "IBM Plex Mono",mo
 .bktab{border-color:var(--g)!important;font-weight:700}
 .bkb{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--gt);color:var(--g);border:1px solid var(--g)}
 .bkb.v{background:transparent;border-style:dashed}
+.bkb.s{background:transparent;border-style:dotted}
 .bkb.l{background:var(--track);color:var(--mute);border-color:var(--line)}
 .qtext{font-size:18px;font-weight:600;line-height:1.55;margin:0 0 14px}
 .opts{display:grid;gap:8px}
@@ -158,14 +161,14 @@ const pct=(a,b)=>b?Math.round(a/b*100):0;
 function bar(){const sub=R.s;$('sSub').innerHTML=`<option value="">과목 선택</option>`+SUBS.map(S=>`<option value="${S.id}"${S.id===sub?' selected':''}>${esc(S.name)}</option>`).join('');
   const sl=$('sLec'),st=$('sStep');
   if(!sub){sl.innerHTML='<option>강의 선택</option>';sl.disabled=true}else{sl.disabled=false;
-    sl.innerHTML=`<option value="${sub}"${R.v==='sub'?' selected':''}>강의 목록</option><option value="${sub}-mock"${R.v==='mock'?' selected':''}>기말 모의고사 25문항</option><option value="${sub}-wrong"${R.v==='wrong'?' selected':''}>오답 노트</option>${hasBook(sub)?`<option value="${sub}-book"${R.v==='book'?' selected':''}>교재 문제(단원별)</option>`:''}`+DATA[sub].lectures.map(L=>`<option value="${sub}-${pad(L.no)}"${R.n===L.no?' selected':''}>${L.no}강 ${esc(L.title.split(':')[0])}</option>`).join('')}
+    sl.innerHTML=`<option value="${sub}"${R.v==='sub'?' selected':''}>강의 목록</option><option value="${sub}-mock"${R.v==='mock'?' selected':''}>기말 모의고사 25문항</option><option value="${sub}-wrong"${R.v==='wrong'?' selected':''}>오답 노트</option>${hasBook(sub)?`<option value="${sub}-book"${R.v==='book'?' selected':''}>교재 문제(단원별)</option>`:''}`+DATA[sub].lectures.map(L=>`<option value="${sub}-${pad(L.no)}"${R.v==='lec'&&R.n===L.no?' selected':''}>${L.no}강 ${esc(L.title.split(':')[0])}</option>`).join('')}
   if(R.v==='lec'){st.disabled=false;st.innerHTML=STEPS.map(([k,t],i)=>`<option value="${k}">${i+1}. ${t}</option>`).join('')}
   else{st.disabled=false;st.innerHTML=`<option value="">공부 방법</option><option value="method"${R.v==='method'?' selected':''}>이 사이트로 공부하는 법</option>`}
-  const sp=$('steps');sp.hidden=R.v!=='lec';if(R.v==='lec'){const nb=DATA[R.s]?.lectures.find(l=>l.no===R.n)?.book?.length;sp.innerHTML=STEPS.map(([k,t],i)=>`<a href="#${R.s}-${pad(R.n)}" data-go="${k}"><span>${i+1}</span>${t}</a>`).join('')+(nb?`<a href="#${R.s}-book-${pad(R.n)}" class="bktab"><span>${STEPS.length+1}</span>교재 문제 ${nb}</a>`:'')}}
+  const sp=$('steps');const bk=R.v==='book'&&R.n;sp.hidden=!(R.v==='lec'||bk);if(R.v==='lec'||bk){const nb=DATA[R.s]?.lectures.find(l=>l.no===R.n)?.book?.length;sp.innerHTML=STEPS.map(([k,t],i)=>`<a href="#${R.s}-${pad(R.n)}" data-go="${k}"><span>${i+1}</span>${t}</a>`).join('')+(nb?`<a href="#${R.s}-book-${pad(R.n)}" class="bktab${bk?' on':''}"><span>${STEPS.length+1}</span>교재 문제 ${nb}</a>`:'')}}
 $('sSub').onchange=e=>{location.hash=e.target.value||'home'};
 $('sLec').onchange=e=>{location.hash=e.target.value};
 $('sStep').onchange=e=>{const v=e.target.value;if(R.v==='lec'){$(v)?.scrollIntoView();e.target.value=v}else if(v)location.hash=v};
-$('steps').onclick=e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();$(a.dataset.go)?.scrollIntoView()}};
+$('steps').onclick=e=>{const a=e.target.closest('[data-go]');if(a&&R.v==='lec'){e.preventDefault();$(a.dataset.go)?.scrollIntoView()}};
 function home(){app.innerHTML=`<h1>무엇을 공부할까요?</h1><p class="lede">과목을 고르면 강의별 핵심 요약, 개념, 예제, 플래시카드, 퀴즈와 기말 모의고사를 볼 수 있어요.</p>
 <div class="list">${SUBS.map(S=>{const t=subStat(S.id);return `<a class="row" href="#${S.id}"><span class="ic">${esc(S.name[0])}</span><span class="tx"><b>${esc(S.name)}</b><small>${S.total}강 · 기말 4지선다 ${S.exam}문항 · 퀴즈 ${t.total}문항 중 ${t.ok}개 맞힘</small><div class="prog"><i style="width:${pct(t.ok,t.total)}%"></i></div></span><span class="chev"></span></a>`}).join('')}</div>
 <p class="foot">진도와 정답 기록은 이 기기의 브라우저에만 저장됩니다.</p>`}
@@ -173,10 +176,10 @@ function subject(s){const S=SUBS.find(x=>x.id===s),t=subStat(s),Ls=DATA[s].lectu
   const wrong=wrongList(s).length;
   app.innerHTML=`<h1>${esc(S.name)}</h1><p class="lede">강의 1~${S.total}강 · 기말 모의고사는 4지선다 ${S.exam}문항을 강의별로 고르게 출제</p>
 <div class="list"><a class="row feat" href="#${s}-mock"><span class="ic">★</span><span class="tx"><b>기말 모의고사</b><small>4지선다 ${S.exam}문항 · 문제 은행 ${mc}문항 · 맞힌 문제 ${t.ok}/${t.total}</small><div class="prog"><i style="width:${pct(t.ok,t.total)}%"></i></div></span><span class="chev"></span></a>
-<a class="row" href="#${s}-wrong"><span class="ic">✕</span><span class="tx"><b>오답 노트</b><small>${wrong?`지금 틀린 상태인 문제 ${wrong}개`:'아직 틀린 문제가 없어요'}</small></span><span class="chev"></span></a>${hasBook(s)?`<a class="row" href="#${s}-book"><span class="ic">✎</span><span class="tx"><b>교재 문제 (단원별)</b><small>교재 연습문제 원문 + 값을 바꾼 변형 문제 · ${Ls.reduce((a,L)=>a+(L.book||[]).length,0)}문항 · 모의고사에도 섞여 나와요</small></span><span class="chev"></span></a>`:''}</div>
+<a class="row" href="#${s}-wrong"><span class="ic">✕</span><span class="tx"><b>오답 노트</b><small>${wrong?`지금 틀린 상태인 문제 ${wrong}개`:'아직 틀린 문제가 없어요'}</small></span><span class="chev"></span></a>${hasBook(s)?`<a class="row" href="#${s}-book"><span class="ic">✎</span><span class="tx"><b>교재 문제 (단원별)</b><small>교재 연습문제 원문 + 변형 문제(교재에 없는 강의는 교재 스타일 문제) · ${Ls.reduce((a,L)=>a+(L.book||[]).length,0)}문항 · 모의고사에도 섞여 나와요</small></span><span class="chev"></span></a>`:''}</div>
 <div class="sec"><h2>강의별</h2><div class="grid">${Ls.map(L=>{const x=stat(s,L);return `<a class="row" href="#${s}-${pad(L.no)}"><span class="ic">${L.no}</span><span class="tx"><b>${esc(L.title.split(':')[0])}</b><small>퀴즈 ${x.total}문항 · 카드 ${x.cards}장 · 맞힌 문제 ${x.ok}개${L.missing?' · 강의자료만':''}</small><div class="prog"><i style="width:${pct(x.ok,x.total)}%"></i></div></span></a>`}).join('')}</div></div>`}
 function wrongList(s){const out=[];for(const L of DATA[s].lectures){const r=P[s]?.[L.no];if(!r)continue;for(const k in r.q){const q=L.quiz?.[k];if(q&&!right(q,r.q[k]))out.push({...q,lec:L.no,idx:+k})}for(const k in r.b||{}){const q=L.book?.[k];if(q&&!right(q,r.b[k]))out.push({...q,lec:L.no,idx:+k,bk:1})}}return out}
-const bkB=q=>!q.bk?'<span class="bkb l">강의 문제</span>':q.tag==='변형'?'<span class="bkb v">교재 변형</span>':`<span class="bkb">교재 원문 · ${esc(q.tag.replace('교재 ',''))}</span>`;
+const bkB=q=>!q.bk?'<span class="bkb l">강의 문제</span>':q.tag==='교재 스타일'?'<span class="bkb s">교재 스타일</span>':q.tag==='변형'?'<span class="bkb v">교재 변형</span>':`<span class="bkb">교재 원문 · ${esc(q.tag.replace('교재 ',''))}</span>`;
 const hasBook=s=>DATA[s]?.lectures.some(L=>L.book?.length);
 const store=(s,q,v)=>{const r=rec(s,q.lec);if(q.bk)(r.b??={})[q.idx]=v;else r.q[q.idx]=v};
 function qHtml(q){return `<p class="qtext">${esc(q.q)}</p>`+(q.code?`<div class="code qcode"><pre>${q.code.split('\n').map((l,i)=>`<span class="ln">${i+1}</span>${esc(l)}`).join('\n')}</pre></div>`:'')+(q.box?`<div class="code qcode"><pre>${esc(q.box)}</pre></div>`:'')}
@@ -251,8 +254,8 @@ ${list.length?list.map((q,i)=>`<div class="qcard mq" data-i="${i}"><div class="q
   draw();app.onclick=e=>{const o=e.target.closest('.opt');if(o&&!o.disabled){const i=+o.closest('[data-i]').dataset.i,q=list[i],y=scrollY;st[i]=+o.dataset.v;store(s,q,st[i]);save();draw();scrollTo(0,y)}};scrollTo(0,0)}
 function bookView(s){const S=SUBS.find(x=>x.id===s),Ls=DATA[s].lectures.filter(L=>L.book?.length);
   app.innerHTML=`<h1>${esc(S.name)} 교재 문제</h1><p class="lede">교재 연습문제를 그대로 옮긴 문제와, 같은 구조에 값만 바꾼 변형 문제를 단원별로 모았어요. 기말 모의고사에도 함께 섞여 나와요.</p>
-<div class="list">${Ls.map(L=>{const b=rec(s,L.no).b||{},n=L.book.length,a=Object.keys(b).length,ok=L.book.filter((q,i)=>b[i]!==undefined&&right(q,b[i])).length,o=L.book.filter(q=>q.tag!=='변형').length;
-  return `<a class="row" href="#${s}-book-${pad(L.no)}"><span class="ic">${L.no}</span><span class="tx"><b>${L.no}강 ${esc(L.title.split(':')[0])}</b><small>교재 ${o}문항 + 변형 ${n-o}문항 · 맞힌 문제 ${ok}/${n}${a>ok?` · 틀림 ${a-ok}`:''}</small><div class="prog"><i style="width:${pct(ok,n)}%"></i></div></span><span class="chev"></span></a>`}).join('')}</div>`}
+<div class="list">${Ls.map(L=>{const b=rec(s,L.no).b||{},n=L.book.length,a=Object.keys(b).length,ok=L.book.filter((q,i)=>b[i]!==undefined&&right(q,b[i])).length,o=L.book.filter(q=>q.tag!=='변형'&&q.tag!=='교재 스타일').length,st=L.book.filter(q=>q.tag==='교재 스타일').length;
+  return `<a class="row" href="#${s}-book-${pad(L.no)}"><span class="ic">${L.no}</span><span class="tx"><b>${L.no}강 ${esc(L.title.split(':')[0])}</b><small>${o?`교재 ${o}문항 + 변형 ${n-o-st}문항`:''}${st?`교재 스타일 ${st}문항`:''} · 맞힌 문제 ${ok}/${n}${a>ok?` · 틀림 ${a-ok}`:''}</small><div class="prog"><i style="width:${pct(ok,n)}%"></i></div></span><span class="chev"></span></a>`}).join('')}</div>`}
 function bookUnit(s,n){const S=SUBS.find(x=>x.id===s),L=DATA[s].lectures.find(l=>l.no===n);if(!L?.book?.length)return bookView(s);
   const r=rec(s,n),b=()=>r.b??={},list=L.book.map((q,i)=>({...q,lec:n,idx:i,bk:1}));
   const draw=()=>{const B=b(),ok=list.filter((q,i)=>B[i]!==undefined&&right(q,B[i])).length;
@@ -273,7 +276,7 @@ function method(){app.innerHTML=`<h1>이 사이트로 공부하는 법</h1><p cl
 <p class="foot">내용은 강의 전사본과 강의자료 PDF로만 만들었고, 전사 오류를 바로잡은 곳은 각 강의 맨 아래 '참고·교정 메모'에 적었습니다. 퀴즈는 강의 내용으로 만든 연습 문제이며 실제 기출 문제가 아닙니다.</p>`}
 function route(){const h=decodeURIComponent(location.hash.slice(1))||'home';app.onclick=null;let m;R={v:'home'};
   if(h==='method'){R={v:'method',s:P._sub};method()}
-  else if((m=h.match(/^([a-z0-9]+)-book(?:-(\d{1,2}))?$/))&&DATA[m[1]]){R={v:'book',s:m[1]};m[2]?bookUnit(m[1],+m[2]):bookView(m[1])}
+  else if((m=h.match(/^([a-z0-9]+)-book(?:-(\d{1,2}))?$/))&&DATA[m[1]]){R={v:'book',s:m[1],n:m[2]?+m[2]:0};m[2]?bookUnit(m[1],+m[2]):bookView(m[1])}
   else if((m=h.match(/^([a-z0-9]+)-(mock|wrong)$/))&&DATA[m[1]]){R={v:m[2],s:m[1]};m[2]==='mock'?mockView(m[1]):wrongView(m[1])}
   else if((m=h.match(/^([a-z0-9]+)-(\d{1,2})$/))&&DATA[m[1]]){R={v:'lec',s:m[1],n:+m[2]};lecture(m[1],+m[2])}
   else if(DATA[h]){R={v:'sub',s:h};subject(h)}

@@ -382,5 +382,89 @@
    "f": "데이터 전처리가 차지하는 시간",
    "b": "프로젝트 전체의 70~80%(경험적)"
   }
+ ],
+ "book": [
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "(2, 3)",
+    "(2, 2)",
+    "(3, 2)",
+    "(3, 4)"
+   ],
+   "answer": 2,
+   "explain": "pd.concat의 기본값 axis=0은 행을 아래로 이어 붙여요.\n① a: 2행 2열, b: 1행 2열\n② 세로로 붙이면 3행 2열\n✓ (3, 2)\n· '(2, 3)': axis=0(기본값)은 세로로 붙여 행이 늘어요.\n· '(3, 4)': 열 이름이 같아 열은 2개 그대로예요.\n· '(2, 2)': b의 1행이 추가돼요.",
+   "tag": "교재 스타일",
+   "code": "import pandas as pd\na = pd.DataFrame({'A': [1, 2], 'B': [3, 4]})\nb = pd.DataFrame({'A': [5], 'B': [6]})\nprint(pd.concat([a, b]).shape)"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "['A_x', 'B_x', 'A_y', 'B_y']",
+    "['A', 'B']",
+    "['A', 'B', 'A', 'B']",
+    "['A', 'A', 'B', 'B']"
+   ],
+   "answer": 2,
+   "explain": "axis=1은 가로로 붙이며, 같은 이름의 열도 별개의 열로 늘어나요.\n· '['A', 'B']': 같은 이름의 열도 자동으로 합쳐지지 않아요.\n· '['A', 'A', 'B', 'B']': 두 DataFrame이 순서대로 옆에 붙어요.\n· '['A_x', 'B_x', 'A_y', 'B_y']': _x, _y 접미사는 merge에서 붙어요.",
+   "tag": "교재 스타일",
+   "code": "import pandas as pd\na = pd.DataFrame({'A': [1, 2], 'B': [3, 4]})\nprint(list(pd.concat([a, a], axis=1).columns))"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "5",
+    "8",
+    "4",
+    "3"
+   ],
+   "answer": 0,
+   "explain": "outer는 한쪽에라도 있는 키를 모두 남겨요(합집합).\n① 성적: 김·이·박·최, 신장: 이·박·최·고\n② 합집합: 김·이·박·최·고\n✓ 5행 (김의 h, 고의 score는 NaN)\n· '3': inner(교집합)일 때의 행 수예요.\n· '4': left나 right일 때의 행 수예요.\n· '8': merge는 키가 같은 레코드를 한 행으로 합쳐요.",
+   "tag": "교재 스타일",
+   "code": "import pandas as pd\nscore = pd.DataFrame({'name': ['김', '이', '박', '최'], 'score': [90, 80, 70, 60]})\nheight = pd.DataFrame({'name': ['이', '박', '최', '고'], 'h': [170, 160, 180, 175]})\nprint(len(pd.merge(score, height, on='name', how='outer')))"
+  },
+  {
+   "type": "mc",
+   "q": "다음 중 pd.merge에 대한 설명으로 옳지 않은 것은?",
+   "choices": [
+    "inner는 양쪽 모두에 키가 있는 행만 남긴다.",
+    "키 값을 기준으로 두 DataFrame을 결합한다.",
+    "left는 왼쪽 DataFrame의 레코드를 모두 보존한다.",
+    "how의 기본값은 outer이다."
+   ],
+   "answer": 3,
+   "explain": "how의 기본값은 inner(교집합)예요.\n· '키 값을 기준으로 두 DataFrame을 결합한다.': 맞는 설명이에요. SQL의 join과 비슷해요.\n· 'inner는 양쪽 모두에 키가 있는 행만 남긴다.': 맞는 설명이에요.\n· 'left는 왼쪽 DataFrame의 레코드를 모두 보존한다.': 맞는 설명이에요.",
+   "tag": "교재 스타일"
+  },
+  {
+   "type": "mc",
+   "q": "다음 중 데이터 요약 함수와 그 결과의 연결로 옳은 것은?",
+   "choices": [
+    "describe() - 범주형 열의 범주별 빈도",
+    "value_counts() - 열별 데이터 타입과 메모리 사용량",
+    "info() - 수치형 열의 사분위수",
+    "isnull().sum() - 열별 결측치 개수"
+   ],
+   "answer": 3,
+   "explain": "isnull()로 결측치를 True로 표시하고 sum()으로 열별 개수를 세요.\n· 'describe() - 범주형 열의 범주별 빈도': 범주별 빈도는 value_counts()예요. describe()는 수치형 통계량이에요.\n· 'info() - 수치형 열의 사분위수': 사분위수는 describe()예요. info()는 타입·결측·메모리 정보예요.\n· 'value_counts() - 열별 데이터 타입과 메모리 사용량': info()의 결과예요.",
+   "tag": "교재 스타일"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "3",
+    "0",
+    "1",
+    "2"
+   ],
+   "answer": 2,
+   "explain": "concat으로 붙일 때 넣지 않은 속성은 NaN(결측치)이 돼요.\n① 결과 B 열: 3, 4, NaN\n② isnull().sum() → 1\n✓ 1\n· '0': b에는 B 열이 없어 NaN이 생겨요.\n· '2': a의 두 행은 B 값이 있어요.\n· '3': 결측은 b에서 온 한 행뿐이에요.",
+   "tag": "교재 스타일",
+   "code": "import pandas as pd\na = pd.DataFrame({'A': [1, 2], 'B': [3, 4]})\nb = pd.DataFrame({'A': [5]})\nprint(pd.concat([a, b])['B'].isnull().sum())"
+  }
  ]
 }
