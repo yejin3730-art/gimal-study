@@ -618,5 +618,59 @@
    "f": "((x³ − 1)/(x + 1))′",
    "b": "(2x³ + 3x² + 1)/(x + 1)²"
   }
+ ],
+ "book": [
+  {
+   "type": "mc",
+   "q": "함수 f(x) = x² sin x의 도함수는?",
+   "choices": [
+    "2x sin x + x² cos x",
+    "2x cos x + x² sin x",
+    "x² cos x",
+    "2x sin x"
+   ],
+   "answer": 0,
+   "explain": "곱의 미분법: (fg)′ = f′g + fg′\n① (x²)′ = 2x, (sin x)′ = cos x\n② 2x · sin x + x² · cos x\n✓ 2x sin x + x² cos x\n· '2x cos x + x² sin x': 미분할 짝을 바꿔 붙였어요.\n· 'x² cos x', '2x sin x': 곱의 미분에서 한쪽만 미분했어요.",
+   "tag": "교재(미분) 6번"
+  },
+  {
+   "type": "mc",
+   "q": "함수 f(x) = x/(x + 1)의 도함수는?",
+   "choices": [
+    "1/(x + 1)²",
+    "x/(x + 1)²",
+    "1/(x + 1)",
+    "(x + 1)/(x + 1)²"
+   ],
+   "answer": 0,
+   "explain": "몫의 미분법: (f/g)′ = (f′g − fg′)/g²\n① 분자: 1·(x + 1) − x·1 = 1\n② 분모: (x + 1)²\n✓ 1/(x + 1)²\n· 'x/(x + 1)²': 분자 계산이 틀렸어요.\n· '1/(x + 1)': 분모를 제곱하지 않았어요.\n· '(x + 1)/(x + 1)²': 분자에서 fg′를 빼지 않았어요.",
+   "tag": "교재(미분) 7번"
+  },
+  {
+   "type": "mc",
+   "q": "함수 f(x) = x³ cos x의 도함수는?",
+   "choices": [
+    "3x² cos x − x³ sin x",
+    "3x² sin x + x³ cos x",
+    "3x² cos x + x³ sin x",
+    "−3x² sin x"
+   ],
+   "answer": 0,
+   "explain": "곱의 미분법 (fg)′ = f′g + fg′, (cos x)′ = −sin x\n① (x³)′ = 3x² → 3x² cos x\n② x³ · (−sin x) = −x³ sin x\n✓ 3x² cos x − x³ sin x\n· '+ x³ sin x': cos x의 도함수 부호(−)를 빠뜨렸어요.\n· '−3x² sin x': 두 함수를 각각 미분해 곱했어요.\n· '3x² sin x + x³ cos x': sin과 cos을 바꿨어요.",
+   "tag": "변형"
+  },
+  {
+   "type": "mc",
+   "q": "함수 f(x) = x/(x − 2)의 도함수는?",
+   "choices": [
+    "2/(x − 2)²",
+    "−2/(x − 2)²",
+    "x/(x − 2)²",
+    "1/(x − 2)²"
+   ],
+   "answer": 1,
+   "explain": "몫의 미분법 (f/g)′ = (f′g − fg′)/g²\n① 분자: 1·(x − 2) − x·1 = −2\n② 분모: (x − 2)²\n✓ −2/(x − 2)²\n· '2/(x − 2)²': 빼는 순서를 바꿔 부호가 틀렸어요.\n· '1/(x − 2)²': 분자를 1로 잘못 계산했어요.\n· 'x/(x − 2)²': 분자 계산을 빠뜨렸어요.",
+   "tag": "변형"
+  }
  ]
 }
