@@ -162,9 +162,9 @@ function bar(){const sub=R.s;$('sSub').innerHTML=`<option value="">과목 선택
   const sl=$('sLec'),st=$('sStep');
   if(!sub){sl.innerHTML='<option>강의 선택</option>';sl.disabled=true}else{sl.disabled=false;
     sl.innerHTML=`<option value="${sub}"${R.v==='sub'?' selected':''}>강의 목록</option><option value="${sub}-mock"${R.v==='mock'?' selected':''}>기말 모의고사 25문항</option><option value="${sub}-wrong"${R.v==='wrong'?' selected':''}>오답 노트</option>${hasBook(sub)?`<option value="${sub}-book"${R.v==='book'?' selected':''}>교재 문제(단원별)</option>`:''}`+DATA[sub].lectures.map(L=>`<option value="${sub}-${pad(L.no)}"${R.v==='lec'&&R.n===L.no?' selected':''}>${L.no}강 ${esc(L.title.split(':')[0])}</option>`).join('')}
-  if(R.v==='lec'){st.disabled=false;st.innerHTML=STEPS.map(([k,t],i)=>`<option value="${k}">${i+1}. ${t}</option>`).join('')}
+  if(R.v==='lec'){st.disabled=false;st.innerHTML=STEPS.map(([k,t],i)=>`<option value="${k}">${i+1}. ${t}</option>`).join('')+(DATA[R.s]?.lectures.find(l=>l.no===R.n)?.book?.length?`<option value="book">${STEPS.length+1}. 교재 문제</option>`:'')}
   else{st.disabled=false;st.innerHTML=`<option value="">공부 방법</option><option value="method"${R.v==='method'?' selected':''}>이 사이트로 공부하는 법</option>`}
-  const sp=$('steps');const bk=R.v==='book'&&R.n;sp.hidden=!(R.v==='lec'||bk);if(R.v==='lec'||bk){const nb=DATA[R.s]?.lectures.find(l=>l.no===R.n)?.book?.length;sp.innerHTML=STEPS.map(([k,t],i)=>`<a href="#${R.s}-${pad(R.n)}" data-go="${k}"><span>${i+1}</span>${t}</a>`).join('')+(nb?`<a href="#${R.s}-book-${pad(R.n)}" class="bktab${bk?' on':''}"><span>${STEPS.length+1}</span>교재 문제 ${nb}</a>`:'')}}
+  const sp=$('steps');const bk=R.v==='book'&&R.n;sp.hidden=!(R.v==='lec'||bk);if(R.v==='lec'||bk){const nb=DATA[R.s]?.lectures.find(l=>l.no===R.n)?.book?.length;sp.innerHTML=STEPS.map(([k,t],i)=>`<a href="#${R.s}-${pad(R.n)}" data-go="${k}"><span>${i+1}</span>${t}</a>`).join('')+(nb?`<a href="#${R.s}-book-${pad(R.n)}"${bk?'':' data-go="book"'} class="bktab${bk?' on':''}"><span>${STEPS.length+1}</span>교재 문제 ${nb}</a>`:'')}}
 $('sSub').onchange=e=>{location.hash=e.target.value||'home'};
 $('sLec').onchange=e=>{location.hash=e.target.value};
 $('sStep').onchange=e=>{const v=e.target.value;if(R.v==='lec'){$(v)?.scrollIntoView();e.target.value=v}else if(v)location.hash=v};
@@ -197,6 +197,7 @@ ${L.code?.length?`<div class="sec" id="code"><h2>3. ${s==='math'?'예제 풀이�
 ${L.tips?.length?`<div class="sec" id="tips"><h2>4. 시험 포인트</h2><div class="box"><ul class="tips">${L.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`:'<span id="tips"></span>'}
 <div class="sec" id="cards"><h2>5. 플래시카드</h2><div id="fcw"></div></div>
 <div class="sec" id="quiz"><h2>6. 퀴즈</h2><div id="qw"></div></div>
+${L.book?.length?`<div class="sec" id="book"><h2>7. 교재 문제</h2><p class="note" style="margin:0 0 8px">교재 연습문제 원문·변형(교재에 없는 강의는 교재 스타일 문제)이에요. 모의고사에도 섞여 나와요.</p><div id="bw"></div></div>`:''}
 ${L.notes?`<div class="sec"><h2>참고·교정 메모</h2><p class="note">${esc(L.notes)}</p></div>`:''}
 <div class="pager">${prev?`<a class="btn" href="#${s}-${pad(prev.no)}">← ${prev.no}강</a>`:'<span></span>'}${next?`<a class="btn pri" href="#${s}-${pad(next.no)}">${next.no}강 →</a>`:`<a class="btn pri" href="#${s}-mock">모의고사 풀기</a>`}</div>`;
   const r=rec(s,n),cs=cardsOf(L);
@@ -213,7 +214,12 @@ ${L.notes?`<div class="sec"><h2>참고·교정 메모</h2><p class="note">${esc(
     w.innerHTML=`<div class="qcard"><div class="qhead"><span>${i+1} / ${qs.length}</span><span>·</span><span>맞힘 ${t.ok} · 푼 문제 ${t.ans}</span></div>${qHtml(q)}${optsHtml(q,v,done)}
 <div class="ctl"><button class="btn" data-q="prev"${i?'':' disabled'}>이전</button><button class="btn pri" data-q="next">${i<qs.length-1?'다음 문제':'처음으로'}</button><button class="btn" data-q="nextwrong">다음 틀린·안 푼 문제</button><button class="btn" data-q="reset">기록 지우기</button></div>
 <div class="dots">${qs.map((x,j)=>{const a=r.q[j];return `<button data-jump="${j}" class="${a===undefined?'':right(x,a)?'ok':'ng'}${j===i?' cur':''}" aria-label="${j+1}번">${j+1}</button>`}).join('')}</div></div>`};
-  qState={i:0};drawFc();drawQ();
+  const bs=L.book||[];let bi=0;
+  const drawB=()=>{const w=$('bw');if(!w)return;const b=r.b??={},q=bs[bi],v=b[bi],done=v!==undefined,ok=bs.filter((x,j)=>b[j]!==undefined&&right(x,b[j])).length,ans=Object.keys(b).length;
+    w.innerHTML=`<div class="qcard"><div class="qhead"><span>${bi+1} / ${bs.length}</span>${bkB({...q,bk:1})}<span>맞힘 ${ok} · 푼 문제 ${ans}</span></div>${qHtml(q)}${optsHtml(q,v,done)}
+<div class="ctl"><button class="btn" data-b="prev"${bi?'':' disabled'}>이전</button><button class="btn pri" data-b="next">${bi<bs.length-1?'다음 문제':'처음으로'}</button><button class="btn" data-b="nextwrong">다음 틀린·안 푼 문제</button><button class="btn" data-b="reset">기록 지우기</button></div>
+<div class="dots">${bs.map((x,j)=>{const a=b[j];return `<button data-bjump="${j}" class="${a===undefined?'':right(x,a)?'ok':'ng'}${j===bi?' cur':''}" aria-label="${j+1}번">${j+1}</button>`}).join('')}</div></div>`};
+  qState={i:0};drawFc();drawQ();drawB();
   app.onclick=e=>{const t=e.target;
     const c=t.closest('[data-copy]');if(c){navigator.clipboard?.writeText(L.code[c.dataset.copy].code).then(()=>{c.textContent='복사됨'},()=>{c.textContent='복사 안 됨'});return}
     const f=t.closest('[data-fc]');if(f){const a=f.dataset.fc,ord=fcState.only?fcState.order.filter(i=>r.k[i]!==1):fcState.order,cur=ord[fcState.i];
@@ -230,6 +236,13 @@ ${L.notes?`<div class="sec"><h2>참고·교정 메모</h2><p class="note">${esc(
       else if(a==='nextwrong'){for(let k=1;k<=qs.length;k++){const j=(qState.i+k)%qs.length,v=r.q[j];if(v===undefined||!right(qs[j],v)){qState.i=j;if(v!==undefined)delete r.q[j];save();break}}}
       else if(a==='reset'){r.q={};save();qState.i=0}
       drawQ();return}
+    const bo=t.closest('#bw .opt');if(bo&&!bo.disabled){(r.b??={})[bi]=+bo.dataset.v;save();drawB();return}
+    const bb=t.closest('[data-b]');if(bb){const a=bb.dataset.b,b=r.b??={};
+      if(a==='prev')bi--;else if(a==='next')bi=(bi+1)%bs.length;
+      else if(a==='nextwrong'){for(let k=1;k<=bs.length;k++){const j=(bi+k)%bs.length,v=b[j];if(v===undefined||!right(bs[j],v)){bi=j;if(v!==undefined)delete b[j];save();break}}}
+      else if(a==='reset'){r.b={};save();bi=0}
+      drawB();return}
+    const bj=t.closest('[data-bjump]');if(bj){bi=+bj.dataset.bjump;drawB();return}
     const j=t.closest('[data-jump]');if(j){qState.i=+j.dataset.jump;drawQ()}};
   window.scrollTo(0,0)}
 function startMock(s){const S=SUBS.find(x=>x.id===s),by={};for(const L of DATA[s].lectures){(L.quiz||[]).forEach((q,i)=>{if(q.type==='mc')(by[L.no]??=[]).push({...q,lec:L.no,idx:i})});(L.book||[]).forEach((q,i)=>(by[L.no]??=[]).push({...q,lec:L.no,idx:i,bk:1}))}
