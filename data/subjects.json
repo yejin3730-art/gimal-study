@@ -31,5 +31,16 @@
   "exam": 25,
   "count": 15,
   "quizCount": 193
+ },
+ {
+  "id": "opensource",
+  "name": "오픈소스 기반 데이터분석",
+  "short": "오픈소스",
+  "color": "#0f7b6c",
+  "dark": "#4fd1b8",
+  "total": 15,
+  "exam": 25,
+  "count": 15,
+  "quizCount": 177
  }
 ]

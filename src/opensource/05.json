@@ -1,0 +1,365 @@
+{
+ "no": 5,
+ "title": "데이터의 저장: 파일(CSV·JSON)과 데이터베이스, Pandas DataFrame 생성·저장, 공공데이터 API",
+ "sources": [
+  "pdf"
+ ],
+ "summary": [
+  "5강 학습목차: ① 데이터 저장의 이해 ② Pandas DataFrame의 이해.",
+  "데이터 저장: 수집한 데이터를 영구적으로 쓸 수 있게 관리하는 과정. 데이터의 크기·형태·접근 빈도·분석 목적에 따라 방식이 달라지므로 방식별 특징과 장단점을 알아야 한다.",
+  "파일 저장: OS의 파일 시스템에 독립적인 단위로 저장(텍스트·CSV·JSON 등). 호환성이 뛰어나지만 대규모 데이터 처리에 비효율적이고 무결성·보안에 취약하다.",
+  "CSV: 쉼표로 값을 구분. 엑셀·구글 스프레드시트·DB 등과 연동이 쉽다. DataFrame은 CSV와 구조가 비슷해 CSV로 변환·저장하는 방법을 제공한다.",
+  "JSON(JavaScript Object Notation): 계층 구조 데이터 저장에 유용. json 또는 pandas 라이브러리로 JSON 파일을 저장한다.",
+  "데이터베이스: 수집한 정보를 효율적으로 보관하고 신속히 활용하는 체계적 저장 시스템. RDBMS는 행·열 테이블에 저장하고 SQL로 CRUD를 수행한다. 비RDBMS(NoSQL)는 문서·키-값·그래프 등 유연한 구조를 지원한다(MongoDB, Cassandra, Redis, Elasticsearch).",
+  "DataFrame: pandas의 2차원 테이블 자료구조. 구성 요소: 컬럼(열) 이름, 행 인덱스, 열 인덱스, 요소(값·엔트리).",
+  "DataFrame을 만들면 정수형 인덱스(0, 1, 2, …)가 자동 부여되고, set_index()로 문자열·날짜 등 특정 컬럼을 인덱스로 지정할 수 있다. 데이터는 내부에 NumPy 배열로 저장되어 고속 수치 연산이 가능하다.",
+  "속성: df.index(행 인덱스), df.columns(열 이름), df.values(값 배열), df.values.tolist()(행 단위 리스트).",
+  "DataFrame 생성 함수: from_dict()(딕셔너리: 키=열 이름, 값=열 데이터), from_records()(레코드 시퀀스), read_csv(), read_json(), read_excel(), read_html(), read_clipboard(), read_sql() 등 다양한 원시 데이터를 DataFrame으로 변환.",
+  "DataFrame 저장 메서드는 to_로 시작: to_csv(), to_json(), to_excel(), to_html(), to_sql(), to_clipboard(), to_dict(), to_string(), to_markdown().",
+  "실습: 공공데이터포털(data.go.kr) 가입 → 대기오염정보 API 신청·인증키 발급 → requests로 API 호출, JSON 수신 → DataFrame 변환 → CSV·JSON·Excel로 저장.",
+  "공공데이터포털: 공공기관이 보유한 데이터를 제공하는 통합 플랫폼(교통·환경·보건·문화 등).",
+  "API 키: 외부 서버 접근을 허가받는 고유 문자열(인증 수단). 외부에 노출되지 않게 관리하고, 사용량을 모니터링하며, 깃허브 등 공개 저장소에 올리지 않도록 주의한다."
+ ],
+ "concepts": [
+  {
+   "term": "파일 저장의 장단점",
+   "desc": "장점: 호환성, 여러 환경에서 읽기/쓰기. 단점: 대규모 처리 비효율, 무결성·보안 취약."
+  },
+  {
+   "term": "RDBMS",
+   "desc": "행·열 테이블에 저장, SQL로 CRUD(생성·조회·수정·삭제)."
+  },
+  {
+   "term": "비RDBMS(NoSQL)",
+   "desc": "문서·키-값·그래프 등 유연한 구조. MongoDB, Cassandra, Redis, Elasticsearch."
+  },
+  {
+   "term": "DataFrame",
+   "desc": "pandas의 2차원 테이블. 행 인덱스·열 이름·값으로 구성, 내부는 NumPy 배열."
+  },
+  {
+   "term": "set_index()",
+   "desc": "특정 컬럼을 행 인덱스로 지정."
+  },
+  {
+   "term": "생성 함수",
+   "desc": "from_dict, from_records, read_csv, read_json, read_excel, read_html, read_sql …"
+  },
+  {
+   "term": "저장 메서드(to_*)",
+   "desc": "to_csv, to_json, to_excel, to_html, to_sql, to_clipboard, to_dict, to_string, to_markdown."
+  },
+  {
+   "term": "공공데이터포털",
+   "desc": "data.go.kr. 공공기관 데이터를 API·파일로 제공하는 통합 플랫폼."
+  },
+  {
+   "term": "API 키",
+   "desc": "외부 서비스 접근 인증용 고유 문자열. 노출 금지, 공개 저장소 업로드 금지."
+  }
+ ],
+ "code": [
+  {
+   "title": "딕셔너리 → DataFrame → CSV 저장 (강의 예제)",
+   "code": "import pandas as pd\n\ndata = {\n    'student_id': [101, 102, 103, 104, 105],\n    'database_score': [85, 76, 92, 63, 88],\n    'cloudcomputing_score': [78, 82, 95, 70, 84],\n    'python_score': [92, 78, 85, 75, 91],\n    'watch_rate': [0.95, 0.87, 0.99, 0.80, 0.93]\n}\ndf = pd.DataFrame(data)\ndf.to_csv('scores.csv', index=False)   # index=False: 행 인덱스는 저장하지 않음\n# student_id,database_score,cloudcomputing_score,python_score,watch_rate\n# 101,85,78,92,0.95 ..."
+  },
+  {
+   "title": "DataFrame의 속성",
+   "code": "data = {\"이름\": [\"김철수\", \"이영희\"], \"학년\": [1, 2], \"학점\": [4.2, 3.8]}\ndf = pd.DataFrame(data)\nprint(df.index)             # RangeIndex(start=0, stop=2, step=1)\nprint(df.columns.tolist())  # ['이름', '학년', '학점']\nprint(df.values.tolist())   # [['김철수', 1, 4.2], ['이영희', 2, 3.8]]\ndf2 = df.set_index(\"이름\")  # 이름을 행 인덱스로"
+  },
+  {
+   "title": "JSON 저장·불러오기",
+   "code": "import json\n\ndata = {\"이름\": \"홍길동\", \"나이\": 25, \"거주지\": \"서울\",\n        \"관심사\": [\"프로그래밍\", \"데이터 분석\", \"여행\"]}\nwith open(\"person.json\", \"w\", encoding=\"utf-8\") as f:\n    json.dump(data, f, ensure_ascii=False, indent=4)   # 한글 그대로 저장\nwith open(\"person.json\", \"r\", encoding=\"utf-8\") as f:\n    loaded = json.load(f)\n\ndf.to_json(\"df.json\", force_ascii=False)   # DataFrame → JSON"
+  },
+  {
+   "title": "공공데이터 API → DataFrame → 파일 (실습 흐름)",
+   "code": "import requests, pandas as pd\n\nurl = \"https://apis.data.go.kr/.../getCtprvnRltmMesureDnsty\"   # 대기오염정보\nparams = {\"serviceKey\": API_KEY, \"returnType\": \"json\", \"sidoName\": \"서울\"}\nres = requests.get(url, params=params).json()\ndf = pd.DataFrame(res[\"response\"][\"body\"][\"items\"])\ndf.to_csv(\"air.csv\", index=False, encoding=\"utf-8-sig\")\ndf.to_json(\"air.json\", force_ascii=False)\ndf.to_excel(\"air.xlsx\", index=False)"
+  }
+ ],
+ "tips": [
+  "파일 저장의 단점(대규모 처리 비효율, 무결성·보안 취약)과 DB 종류(RDBMS vs NoSQL 대표 제품)를 구별.",
+  "생성은 read_*/from_*, 저장은 to_* — 짝지어 기억. to_dict·to_markdown도 저장(변환) 메서드.",
+  "DataFrame 기본 인덱스는 0부터 정수, set_index로 바꿈. 내부는 NumPy 배열.",
+  "API 키 관리 주의사항(노출 금지, 사용량 모니터링, 공개 저장소 업로드 금지)."
+ ],
+ "cards": [
+  {
+   "f": "저장 방식을 정할 때 고려할 4가지",
+   "b": "크기, 형태, 접근 빈도, 분석 목적"
+  },
+  {
+   "f": "파일 저장의 단점",
+   "b": "대규모 처리 비효율, 무결성·보안 취약"
+  },
+  {
+   "f": "RDBMS의 데이터 조작 언어",
+   "b": "SQL (CRUD)"
+  },
+  {
+   "f": "비관계형 DB 예",
+   "b": "MongoDB, Cassandra, Redis, Elasticsearch"
+  },
+  {
+   "f": "DataFrame 생성 시 자동 부여되는 인덱스",
+   "b": "0부터 시작하는 정수형 인덱스"
+  },
+  {
+   "f": "특정 컬럼을 인덱스로 지정하는 메서드",
+   "b": "set_index()"
+  },
+  {
+   "f": "DataFrame 내부 데이터 저장 형태",
+   "b": "NumPy 배열"
+  },
+  {
+   "f": "딕셔너리로 DataFrame을 만드는 함수",
+   "b": "from_dict() (키=열 이름)"
+  },
+  {
+   "f": "레코드 시퀀스로 DataFrame을 만드는 함수",
+   "b": "from_records()"
+  },
+  {
+   "f": "DataFrame 저장 메서드의 공통 접두사",
+   "b": "to_ (to_csv, to_json, to_excel …)"
+  },
+  {
+   "f": "DataFrame을 DB 테이블로 저장",
+   "b": "to_sql()"
+  },
+  {
+   "f": "DataFrame을 마크다운 문자열로",
+   "b": "to_markdown()"
+  },
+  {
+   "f": "공공데이터포털 주소",
+   "b": "data.go.kr"
+  },
+  {
+   "f": "API 키 관리 주의사항",
+   "b": "외부 노출 금지, 사용량 모니터링, 공개 저장소 업로드 금지"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mc",
+   "q": "파일 기반 데이터 저장 방식에 대한 설명으로 옳지 않은 것은?",
+   "choices": [
+    "텍스트, CSV, JSON 등 다양한 형태로 저장할 수 있다.",
+    "대규모 데이터 처리에 효율적이고 보안이 뛰어나다.",
+    "호환성이 뛰어나 여러 환경에서 읽고 쓸 수 있다.",
+    "운영체제의 파일 시스템에 독립적인 단위로 저장한다."
+   ],
+   "answer": 1,
+   "explain": "파일은 대규모 데이터 처리에 비효율적이고 데이터 무결성과 보안에 취약해요.\n· '운영체제의 파일 시스템에 독립적인 단위로 저장한다.': 옳은 설명이에요.\n· '텍스트, CSV, JSON 등 다양한 형태로 저장할 수 있다.': 옳은 설명이에요.\n· '호환성이 뛰어나 여러 환경에서 읽고 쓸 수 있다.': 옳은 설명이에요."
+  },
+  {
+   "type": "mc",
+   "q": "다음 중 비관계형(NoSQL) 데이터베이스에 해당하지 않는 것은?",
+   "choices": [
+    "MongoDB",
+    "Cassandra",
+    "Redis",
+    "MySQL"
+   ],
+   "answer": 3,
+   "explain": "MySQL은 테이블과 SQL을 쓰는 관계형 DB(RDBMS)예요.\n· 'MongoDB': 문서형 NoSQL이에요.\n· 'Redis': 키-값형 NoSQL이에요.\n· 'Cassandra': NoSQL이에요."
+  },
+  {
+   "type": "mc",
+   "q": "관계형 데이터베이스(RDBMS)에 대한 설명으로 옳은 것은?",
+   "choices": [
+    "Elasticsearch가 대표적인 예이다.",
+    "문서, 키-값, 그래프 등 유연한 구조로 저장한다.",
+    "스키마 없이 자유로운 형태로 저장한다.",
+    "데이터를 행과 열의 테이블로 저장하고 SQL로 생성·조회·수정·삭제한다."
+   ],
+   "answer": 3,
+   "explain": "RDBMS는 테이블 + SQL(CRUD)이 핵심이에요.\n· '문서, 키-값, 그래프 등 유연한 구조로 저장한다.': 비RDBMS의 설명이에요.\n· '스키마 없이 자유로운 형태로 저장한다.': RDBMS는 스키마가 정해져 있어요.\n· 'Elasticsearch가 대표적인 예이다.': Elasticsearch는 비관계형이에요."
+  },
+  {
+   "type": "mc",
+   "q": "Pandas DataFrame에 대한 설명으로 옳지 않은 것은?",
+   "choices": [
+    "데이터가 내부에 NumPy 배열 형태로 저장된다.",
+    "2차원 테이블 형태의 자료구조이다.",
+    "생성할 때 행 인덱스를 반드시 직접 지정해야 한다.",
+    "set_index()로 특정 컬럼을 인덱스로 설정할 수 있다."
+   ],
+   "answer": 2,
+   "explain": "DataFrame을 만들면 0부터 시작하는 정수형 인덱스가 자동으로 붙어요.\n· '2차원 테이블 형태의 자료구조이다.': 옳은 설명이에요.\n· '데이터가 내부에 NumPy 배열 형태로 저장된다.': 옳은 설명이에요.\n· 'set_index()로 특정 컬럼을 인덱스로 설정할 수 있다.': 옳은 설명이에요."
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "['이름', '학년', '학점']",
+    "[0, 1, 2]",
+    "['김철수', '이영희', '박민수']",
+    "[['김철수', 1, 4.2], ['이영희', 2, 3.8], ['박민수', 3, 4.5]]"
+   ],
+   "answer": 0,
+   "explain": "df.columns는 열 이름이에요.\n✓ ['이름', '학년', '학점']\n· '[0, 1, 2]': 행 인덱스가 아니라 열 이름(columns)을 출력해요.\n· '['김철수', '이영희', '박민수']': '이름' 열의 값이에요.\n· '[['김철수', 1, 4.2], ['이영희', 2, 3.8], ['박민수', 3, 4.5]]': df.values.tolist()의 결과예요.",
+   "code": "import pandas as pd\ndf = pd.DataFrame({\"이름\": [\"김철수\", \"이영희\", \"박민수\"],\n                   \"학년\": [1, 2, 3], \"학점\": [4.2, 3.8, 4.5]})\nprint(df.columns.tolist())"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "[0, 1]",
+    "[['김철수', '이영희'], [1, 2]]",
+    "['이름', '학년']",
+    "[['김철수', 1], ['이영희', 2]]"
+   ],
+   "answer": 3,
+   "explain": "df.values는 행 단위 배열이고, tolist()로 리스트의 리스트가 돼요.\n① 0행: ['김철수', 1]\n② 1행: ['이영희', 2]\n✓ [['김철수', 1], ['이영희', 2]]\n· '[['김철수', '이영희'], [1, 2]]': values는 열이 아니라 행 단위로 묶여요.\n· '['이름', '학년']': 열 이름(columns)이에요.\n· '[0, 1]': 행 인덱스예요.",
+   "code": "import pandas as pd\ndf = pd.DataFrame({\"이름\": [\"김철수\", \"이영희\"], \"학년\": [1, 2]})\nprint(df.values.tolist())"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "['서울', '부산']",
+    "[0, 1]",
+    "['도시', '인구']",
+    "[970, 340]"
+   ],
+   "answer": 0,
+   "explain": "set_index('도시')는 '도시' 열을 행 인덱스로 만들어요.\n✓ ['서울', '부산']\n· '[0, 1]': set_index로 '도시' 열이 인덱스가 됐어요.\n· '['도시', '인구']': 열 이름이에요. 게다가 '도시'는 인덱스로 옮겨졌어요.\n· '[970, 340]': '인구' 열의 값이에요.",
+   "code": "import pandas as pd\ndf = pd.DataFrame({\"도시\": [\"서울\", \"부산\"], \"인구\": [970, 340]})\nprint(df.set_index(\"도시\").index.tolist())"
+  },
+  {
+   "type": "mc",
+   "q": "DataFrame을 만드는 함수와 원시 데이터를 잘못 짝지은 것은?",
+   "choices": [
+    "read_json() - JSON 파일·문자열에서 생성",
+    "to_csv() - CSV 파일에서 DataFrame 생성",
+    "from_dict() - 딕셔너리에서 생성",
+    "read_excel() - 엑셀 파일에서 생성"
+   ],
+   "answer": 1,
+   "explain": "CSV에서 만드는 함수는 read_csv()예요. to_csv()는 DataFrame을 CSV로 저장하는 메서드예요.\n· 'read_json() - JSON 파일·문자열에서 생성': 옳은 짝이에요.\n· 'read_excel() - 엑셀 파일에서 생성': 옳은 짝이에요.\n· 'from_dict() - 딕셔너리에서 생성': 옳은 짝이에요."
+  },
+  {
+   "type": "mc",
+   "q": "다음 중 DataFrame을 저장·변환하는 메서드가 아닌 것은?",
+   "choices": [
+    "to_markdown()",
+    "to_sql()",
+    "to_dict()",
+    "read_sql()"
+   ],
+   "answer": 3,
+   "explain": "read_로 시작하는 함수는 원시 데이터를 DataFrame으로 읽어 오는(생성) 함수예요. 저장 메서드는 to_로 시작해요.\n· 'to_sql()': DB 테이블로 저장해요.\n· 'to_markdown()': 마크다운 문자열로 변환해요.\n· 'to_dict()': 파이썬 딕셔너리로 변환해요."
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "[{'a': 1, 'b': 3}, {'a': 2, 'b': 4}]",
+    "{'a': [1, 2], 'b': [3, 4]}",
+    "[[1, 3], [2, 4]]",
+    "{'a': {0: 1, 1: 2}, 'b': {0: 3, 1: 4}}"
+   ],
+   "answer": 1,
+   "explain": "to_dict(orient='list')는 열 이름을 키, 열 값 리스트를 값으로 하는 딕셔너리를 만들어요.\n✓ {'a': [1, 2], 'b': [3, 4]}\n· '[{'a': 1, 'b': 3}, {'a': 2, 'b': 4}]': orient='records'일 때의 결과예요.\n· '{'a': {0: 1, 1: 2}, 'b': {0: 3, 1: 4}}': 기본 orient('dict')의 결과예요. 여기서는 'list'를 지정했어요.\n· '[[1, 3], [2, 4]]': df.values.tolist()의 결과예요.",
+   "code": "import pandas as pd\ndf = pd.DataFrame({\"a\": [1, 2], \"b\": [3, 4]})\nprint(df.to_dict(orient=\"list\"))"
+  },
+  {
+   "type": "mc",
+   "q": "공공데이터 API를 사용할 때 API 키 관리 방법으로 옳지 않은 것은?",
+   "choices": [
+    "사용량을 모니터링하고 적절한 수준에서 관리한다.",
+    "외부에 노출되지 않도록 철저히 관리한다.",
+    "인증 수단이므로 다른 사람과 공유하지 않는다.",
+    "협업을 위해 코드와 함께 깃허브 공개 저장소에 올려 둔다."
+   ],
+   "answer": 3,
+   "explain": "API 키는 외부 서버 접근을 허가받는 고유 문자열이라 공개 저장소에 올리면 안 돼요.\n· '외부에 노출되지 않도록 철저히 관리한다.': 옳은 방법이에요.\n· '사용량을 모니터링하고 적절한 수준에서 관리한다.': 옳은 방법이에요.\n· '인증 수단이므로 다른 사람과 공유하지 않는다.': 옳은 방법이에요."
+  }
+ ],
+ "notes": "강의자료 PDF를 기준으로 정리했다. 슬라이드의 DataFrame 생성 함수 표에 from_html(), from_clipboard(), from_sql()로 적힌 것은 pandas의 실제 함수 이름인 read_html(), read_clipboard(), read_sql()로 바로잡았다. 코드 문항은 python3(pandas)로 실행해 확인했다.",
+ "book": [
+  {
+   "type": "mc",
+   "q": "CSV 파일을 Pandas로 읽어 들일 때 한글이 깨지는 문제를 해결하는 방법으로 가장 적절한 것은?",
+   "choices": [
+    "index_col=0을 지정한다.",
+    "read_csv()의 sep 인자를 탭('\\t')으로 바꾼다.",
+    "read_csv()의 encoding 인자에 파일의 인코딩(예: 'cp949', 'utf-8-sig')을 지정한다.",
+    "파일 확장자를 .txt로 바꾼다."
+   ],
+   "answer": 2,
+   "explain": "한글 깨짐은 파일의 인코딩과 읽는 인코딩이 다를 때 생겨요. 엑셀에서 만든 한글 CSV는 보통 cp949(euc-kr), BOM이 있는 UTF-8은 utf-8-sig로 읽어요. (서술형을 4지선다로 바꿈)\n· 'read_csv()의 sep 인자를 탭('\\t')으로 바꾼다.': sep은 구분자를 정하는 인자라 글자 깨짐과 관계없어요.\n· 'index_col=0을 지정한다.': 인덱스로 쓸 열을 정하는 인자예요.\n· '파일 확장자를 .txt로 바꾼다.': 확장자는 인코딩을 바꾸지 않아요.",
+   "tag": "교재 3장 8번"
+  },
+  {
+   "type": "mc",
+   "q": "DataFrame을 CSV로 저장한 뒤 엑셀에서 열었을 때 한글이 깨지지 않게 하는 코드로 가장 적절한 것은?",
+   "choices": [
+    "df.to_csv(\"out.csv\", index=False, encoding=\"utf-8-sig\")",
+    "df.read_csv(\"out.csv\", encoding=\"utf-8-sig\")",
+    "df.to_json(\"out.csv\")",
+    "df.to_csv(\"out.csv\", index=False, sep=\";\")"
+   ],
+   "answer": 0,
+   "explain": "utf-8-sig는 파일 앞에 BOM을 붙여 엑셀이 UTF-8 한글을 올바르게 인식하게 해요.\n· 'df.to_csv(\"out.csv\", index=False, sep=\";\")': 구분자만 바꿀 뿐 인코딩은 그대로예요.\n· 'df.to_json(\"out.csv\")': JSON 형식으로 저장돼요.\n· 'df.read_csv(\"out.csv\", encoding=\"utf-8-sig\")': read_csv는 pd의 함수이고 저장이 아니라 읽기예요.",
+   "tag": "변형"
+  },
+  {
+   "type": "mc",
+   "q": "JSON 데이터를 파일로 저장하고 다시 불러오는 코드에서 빈칸 ㉠, ㉡에 들어갈 함수로 옳은 것은?",
+   "choices": [
+    "㉠ json.load  ㉡ json.dump",
+    "㉠ json.dumps  ㉡ json.loads",
+    "㉠ json.write  ㉡ json.read",
+    "㉠ json.dump  ㉡ json.load"
+   ],
+   "answer": 3,
+   "explain": "파일 객체에 쓰는 것은 json.dump, 파일 객체에서 읽는 것은 json.load예요. (코드 작성 문제를 빈칸 채우기로 바꿈)\n· '㉠ json.load  ㉡ json.dump': 저장(dump)과 불러오기(load)가 바뀌었어요.\n· '㉠ json.dumps  ㉡ json.loads': s가 붙은 함수는 파일이 아니라 문자열을 다뤄요.\n· '㉠ json.write  ㉡ json.read': json 모듈에 없는 함수예요.",
+   "box": "import json\ndata = {\"이름\": \"홍길동\", \"나이\": 25}\nwith open(\"data.json\", \"w\", encoding=\"utf-8\") as f:\n    ㉠(data, f, ensure_ascii=False)\nwith open(\"data.json\", \"r\", encoding=\"utf-8\") as f:\n    loaded = ㉡(f)",
+   "tag": "교재 3장 9번"
+  },
+  {
+   "type": "mc",
+   "q": "다음 코드의 출력 결과는?",
+   "choices": [
+    "{\"이름\": \"홍길동\", \"나이\": \"25\"}",
+    "{\"이름\": \"홍길동\", \"나이\": 25}",
+    "{\"\\uc774\\ub984\": \"\\ud64d\\uae38\\ub3d9\", \"\\ub098\\uc774\": 25}",
+    "{'이름': '홍길동', '나이': 25}"
+   ],
+   "answer": 1,
+   "explain": "json.dumps는 파이썬 객체를 JSON 문자열로 바꿔요. ensure_ascii=False면 한글을 그대로 둬요.\n✓ {\"이름\": \"홍길동\", \"나이\": 25}\n· '{\"\\uc774\\ub984\": \"\\ud64d\\uae38\\ub3d9\", \"\\ub098\\uc774\": 25}': ensure_ascii=False라서 한글이 유니코드 이스케이프로 바뀌지 않아요.\n· '{'이름': '홍길동', '나이': 25}': json.dumps는 큰따옴표를 쓰는 JSON 문자열을 만들어요.\n· '{\"이름\": \"홍길동\", \"나이\": \"25\"}': 숫자 25는 문자열이 아니라 숫자로 저장돼요.",
+   "code": "import json\nprint(json.dumps({\"이름\": \"홍길동\", \"나이\": 25}, ensure_ascii=False))",
+   "tag": "변형"
+  },
+  {
+   "type": "mc",
+   "q": "API를 이용하여 날씨 정보를 가져오는 코드에서 빈칸에 들어갈 내용으로 옳은 것은?",
+   "choices": [
+    "pd.read_csv(url, params=params)",
+    "requests.get(url, params=params)",
+    "requests.post_json(url)",
+    "json.load(url)"
+   ],
+   "answer": 1,
+   "explain": "requests.get으로 HTTP GET 요청을 보내고, 응답의 .json()으로 딕셔너리를 얻어요. (코드 작성 문제를 빈칸 채우기로 바꿈)\n· 'requests.post_json(url)': requests에 없는 함수예요.\n· 'pd.read_csv(url, params=params)': CSV 파일을 읽는 함수라 API 파라미터를 받지 않아요.\n· 'json.load(url)': json.load는 파일 객체를 읽는 함수예요. 웹 요청을 보내지 않아요.",
+   "box": "import requests\nurl = \"https://api.example.com/weather\"\nparams = {\"city\": \"Seoul\", \"appid\": API_KEY}\nresponse = ________\nweather = response.json()\nprint(weather[\"temp\"])",
+   "tag": "교재 3장 10번"
+  },
+  {
+   "type": "mc",
+   "q": "requests 라이브러리로 API를 호출했을 때, 요청이 성공했는지 확인하는 HTTP 상태 코드는?",
+   "choices": [
+    "200",
+    "404",
+    "401",
+    "500"
+   ],
+   "answer": 0,
+   "explain": "response.status_code가 200이면 요청이 정상 처리된 거예요.\n· '404': 요청한 자원을 찾을 수 없다는 뜻이에요.\n· '500': 서버 내부 오류예요.\n· '401': 인증 실패(API 키 오류 등)예요.",
+   "tag": "변형"
+  }
+ ]
+}

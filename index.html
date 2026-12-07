@@ -193,7 +193,7 @@ function lecture(s,n){const S=SUBS.find(x=>x.id===s),Ls=DATA[s].lectures,L=Ls.fi
 ${L.missing?`<div class="notice">${esc(L.missing)}</div>`:''}
 <div class="sec" id="sum"><h2>1. 핵심 요약</h2><div class="box"><ol class="nlist">${(L.summary||[]).map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ol></div></div>
 ${L.concepts?.length?`<div class="sec" id="terms"><h2>2. 개념 정리</h2><div class="box"><dl class="terms">${L.concepts.map(c=>`<div><dt>${esc(c.term)}</dt><dd>${esc(c.desc)}</dd></div>`).join('')}</dl></div></div>`:'<span id="terms"></span>'}
-${L.code?.length?`<div class="sec" id="code"><h2>3. ${s==='math'?'예제 풀이·코드':s==='python'?'코드':'예제·정리'}</h2>${L.code.map((c,i)=>`<div class="code"><header><span>${esc(c.title)}</span><button data-copy="${i}">복사</button></header><pre><code>${esc(c.code)}</code></pre></div>`).join('')}</div>`:'<span id="code"></span>'}
+${L.code?.length?`<div class="sec" id="code"><h2>3. ${s==='math'?'예제 풀이·코드':s==='python'||s==='opensource'?'코드':'예제·정리'}</h2>${L.code.map((c,i)=>`<div class="code"><header><span>${esc(c.title)}</span><button data-copy="${i}">복사</button></header><pre><code>${esc(c.code)}</code></pre></div>`).join('')}</div>`:'<span id="code"></span>'}
 ${L.tips?.length?`<div class="sec" id="tips"><h2>4. 시험 포인트</h2><div class="box"><ul class="tips">${L.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`:'<span id="tips"></span>'}
 <div class="sec" id="cards"><h2>5. 플래시카드</h2><div id="fcw"></div></div>
 <div class="sec" id="quiz"><h2>6. 퀴즈</h2><div id="qw"></div></div>
