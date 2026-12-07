@@ -534,7 +534,7 @@
    ],
    "answer": 0,
    "explain": "파이썬에서 클래스를 정의할 때 쓰는 키워드는 class예요.\n· 'def': 함수(메서드)를 정의하는 키워드예요.\n· 'function', 'module': 파이썬 키워드가 아니에요.",
-   "tag": "교재 1번"
+   "tag": "교재 7장 1번"
   },
   {
    "type": "mc",
@@ -547,7 +547,7 @@
    ],
    "answer": 0,
    "explain": "obj1과 obj2의 x 멤버 변수에 각각 5와 10이 할당되었으므로 출력 결과는 15예요.\n① obj1.x = 5\n② obj2.x = 10\n③ 5 + 10\n✓ 15\n· '10', '5': 한 객체의 값만 본 경우예요.\n· '25': 계산 실수예요.",
-   "tag": "교재 2번",
+   "tag": "교재 7장 2번",
    "code": "class MyClass:\n    def __init__(self, x):\n        self.x = x\n\nobj1 = MyClass(5)\nobj2 = MyClass(10)\n\nprint(obj1.x + obj2.x)"
   },
   {
@@ -561,7 +561,7 @@
    ],
    "answer": 3,
    "explain": "클래스의 메서드를 정의할 때 첫 번째 인수로 항상 인스턴스를 가리키는 self를 써야 해요.\n· 'object', 'method', 'instance': 메서드 정의에 꼭 써야 하는 인수가 아니에요.",
-   "tag": "교재 3번"
+   "tag": "교재 7장 3번"
   },
   {
    "type": "mc",
@@ -574,7 +574,7 @@
    ],
    "answer": 0,
    "explain": "display 메서드는 인스턴스의 x값을 출력하므로 obj.display()는 5를 출력해요.\n① obj = MyClass(5) → self.x = 5\n② obj.display() → print(self.x)\n✓ 5\n· 'MyClass object': 객체 자체를 출력한 게 아니라 x값을 출력해요.\n· 'MyClass(5)': 만들 때 쓴 코드가 출력되지 않아요.\n· '에러 발생': self는 호출할 때 자동으로 넘어가요.",
-   "tag": "교재 4번",
+   "tag": "교재 7장 4번",
    "code": "class MyClass:\n    def __init__(self, x):\n        self.x = x\n\n    def display(self):\n        print(self.x)\n\nobj = MyClass(5)\nobj.display()"
   },
   {
@@ -588,7 +588,7 @@
    ],
    "answer": 1,
    "explain": "파이썬에서 인스턴스(instance)는 클래스로부터 생성되는 객체를 뜻해요.\n· '클래스의 구조': 클래스 자체(설계도)에 가까워요.\n· '클래스의 변수': 속성(멤버 변수)이에요.\n· '클래스의 메서드': 클래스 안에 정의한 함수예요.",
-   "tag": "교재 5번"
+   "tag": "교재 7장 5번"
   },
   {
    "type": "mc",

@@ -84,6 +84,9 @@ pre{overflow-x:auto;margin:0;padding:14px 16px;font:14px/1.65 "IBM Plex Mono",mo
 .qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px}
 .qhead{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);margin-bottom:8px;flex-wrap:wrap}
 .qhead .lec{color:var(--g);font-weight:600;text-decoration:none}
+.bkb{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--gt);color:var(--g);border:1px solid var(--g)}
+.bkb.v{background:transparent;border-style:dashed}
+.bkb.l{background:var(--track);color:var(--mute);border-color:var(--line)}
 .qtext{font-size:18px;font-weight:600;line-height:1.55;margin:0 0 14px}
 .opts{display:grid;gap:8px}
 .opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:50px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
@@ -172,6 +175,7 @@ function subject(s){const S=SUBS.find(x=>x.id===s),t=subStat(s),Ls=DATA[s].lectu
 <a class="row" href="#${s}-wrong"><span class="ic">✕</span><span class="tx"><b>오답 노트</b><small>${wrong?`지금 틀린 상태인 문제 ${wrong}개`:'아직 틀린 문제가 없어요'}</small></span><span class="chev"></span></a>${hasBook(s)?`<a class="row" href="#${s}-book"><span class="ic">✎</span><span class="tx"><b>교재 문제 (단원별)</b><small>교재 연습문제 원문 + 값을 바꾼 변형 문제 · ${Ls.reduce((a,L)=>a+(L.book||[]).length,0)}문항 · 모의고사에도 섞여 나와요</small></span><span class="chev"></span></a>`:''}</div>
 <div class="sec"><h2>강의별</h2><div class="grid">${Ls.map(L=>{const x=stat(s,L);return `<a class="row" href="#${s}-${pad(L.no)}"><span class="ic">${L.no}</span><span class="tx"><b>${esc(L.title.split(':')[0])}</b><small>퀴즈 ${x.total}문항 · 카드 ${x.cards}장 · 맞힌 문제 ${x.ok}개${L.missing?' · 강의자료만':''}</small><div class="prog"><i style="width:${pct(x.ok,x.total)}%"></i></div></span></a>`}).join('')}</div></div>`}
 function wrongList(s){const out=[];for(const L of DATA[s].lectures){const r=P[s]?.[L.no];if(!r)continue;for(const k in r.q){const q=L.quiz?.[k];if(q&&!right(q,r.q[k]))out.push({...q,lec:L.no,idx:+k})}for(const k in r.b||{}){const q=L.book?.[k];if(q&&!right(q,r.b[k]))out.push({...q,lec:L.no,idx:+k,bk:1})}}return out}
+const bkB=q=>!q.bk?'<span class="bkb l">강의 문제</span>':q.tag==='변형'?'<span class="bkb v">교재 변형</span>':`<span class="bkb">교재 원문 · ${esc(q.tag.replace('교재 ',''))}</span>`;
 const hasBook=s=>DATA[s]?.lectures.some(L=>L.book?.length);
 const store=(s,q,v)=>{const r=rec(s,q.lec);if(q.bk)(r.b??={})[q.idx]=v;else r.q[q.idx]=v};
 function qHtml(q){return `<p class="qtext">${esc(q.q)}</p>`+(q.code?`<div class="code qcode"><pre>${q.code.split('\n').map((l,i)=>`<span class="ln">${i+1}</span>${esc(l)}`).join('\n')}</pre></div>`:'')+(q.box?`<div class="code qcode"><pre>${esc(q.box)}</pre></div>`:'')}
@@ -232,7 +236,7 @@ function mockView(s){const S=SUBS.find(x=>x.id===s);if(!mock||mock.s!==s)startMo
   const draw=()=>{const n=Object.keys(mock.ans).length,ok=mock.qs.filter((q,i)=>mock.ans[i]===q.answer).length;
     app.innerHTML=`<h1>${esc(S.name)} 기말 모의고사</h1><p class="lede">실제 시험처럼 4지선다 ${mock.qs.length}문항입니다. 강의별로 고르게 뽑았어요. 다 풀고 채점하면 정답과 해설이 나오고, 틀린 문제는 오답 노트에 들어갑니다.</p>
 ${mock.done?`<div class="result"><strong>${Math.round(ok/mock.qs.length*100)}점</strong><span>${mock.qs.length}문항 중 ${ok}개 정답</span></div>`:''}
-${mock.qs.map((q,i)=>`<div class="qcard mq" data-i="${i}"><div class="qhead"><span>${i+1}번</span><a class="lec" href="#${s}-${pad(q.lec)}">${q.lec}강</a>${q.bk?`<span>${q.tag==='변형'?'교재 변형':esc(q.tag)}</span>`:''}</div>${qHtml(q)}${optsHtml(q,mock.ans[i],mock.done)}</div>`).join('')}
+${mock.qs.map((q,i)=>`<div class="qcard mq" data-i="${i}"><div class="qhead"><span>${i+1}번</span><a class="lec" href="#${s}-${pad(q.lec)}">${q.lec}강</a>${bkB(q)}</div>${qHtml(q)}${optsHtml(q,mock.ans[i],mock.done)}</div>`).join('')}
 <div class="ctl">${mock.done?'':`<button class="btn pri" id="grade">채점하기 (${n}/${mock.qs.length} 답함)</button>`}<button class="btn" id="again">새 문제 뽑기</button></div>`};
   draw();app.onclick=e=>{const o=e.target.closest('.opt');
     if(o&&!o.disabled){const i=+o.closest('[data-i]').dataset.i,y=scrollY;mock.ans[i]=+o.dataset.v;draw();scrollTo(0,y);return}
@@ -242,7 +246,7 @@ ${mock.qs.map((q,i)=>`<div class="qcard mq" data-i="${i}"><div class="qhead"><sp
     if(e.target.closest('#again')){startMock(s);draw();scrollTo(0,0)}};scrollTo(0,0)}
 function wrongView(s){const S=SUBS.find(x=>x.id===s);const list=wrongList(s);let st={};
   const draw=()=>{app.innerHTML=`<h1>${esc(S.name)} 오답 노트</h1><p class="lede">퀴즈와 모의고사에서 마지막으로 틀린 문제들입니다. 다시 풀어 맞히면 목록에서 빠져요.</p>
-${list.length?list.map((q,i)=>`<div class="qcard mq" data-i="${i}"><div class="qhead"><a class="lec" href="#${s}-${pad(q.lec)}">${q.lec}강</a><span>${q.bk?(q.tag==='변형'?'교재 변형 문제':esc(q.tag)):`강의 퀴즈 ${q.idx+1}번`}</span></div>${qHtml(q)}${optsHtml(q,st[i],st[i]!==undefined)}</div>`).join(''):'<div class="empty">틀린 문제가 없어요. 강의 퀴즈나 모의고사를 풀어 보세요.</div>'}`};
+${list.length?list.map((q,i)=>`<div class="qcard mq" data-i="${i}"><div class="qhead"><a class="lec" href="#${s}-${pad(q.lec)}">${q.lec}강</a>${bkB(q)}</div>${qHtml(q)}${optsHtml(q,st[i],st[i]!==undefined)}</div>`).join(''):'<div class="empty">틀린 문제가 없어요. 강의 퀴즈나 모의고사를 풀어 보세요.</div>'}`};
   draw();app.onclick=e=>{const o=e.target.closest('.opt');if(o&&!o.disabled){const i=+o.closest('[data-i]').dataset.i,q=list[i],y=scrollY;st[i]=+o.dataset.v;store(s,q,st[i]);save();draw();scrollTo(0,y)}};scrollTo(0,0)}
 function bookView(s){const S=SUBS.find(x=>x.id===s),Ls=DATA[s].lectures.filter(L=>L.book?.length);
   app.innerHTML=`<h1>${esc(S.name)} 교재 문제</h1><p class="lede">교재 연습문제를 그대로 옮긴 문제와, 같은 구조에 값만 바꾼 변형 문제를 단원별로 모았어요. 기말 모의고사에도 함께 섞여 나와요.</p>
@@ -252,7 +256,7 @@ function bookUnit(s,n){const S=SUBS.find(x=>x.id===s),L=DATA[s].lectures.find(l=
   const r=rec(s,n),b=()=>r.b??={},list=L.book.map((q,i)=>({...q,lec:n,idx:i,bk:1}));
   const draw=()=>{const B=b(),ok=list.filter((q,i)=>B[i]!==undefined&&right(q,B[i])).length;
     app.innerHTML=`<p class="note" style="margin:0 0 4px"><a href="#${s}-book">${esc(S.name)} 교재 문제</a> · ${n}강</p><h1>${esc(L.title)}</h1><p class="lede">답을 고르면 정답·오답이 나오고, '해설 보기'를 누르면 풀이가 보여요. 맞힌 문제 ${ok}/${list.length}</p>
-${list.map((q,i)=>`<div class="qcard mq" data-i="${i}"><div class="qhead"><span>${i+1}번</span><span>·</span><span>${q.tag==='변형'?'변형 문제':'교재 '+esc(q.tag.replace('교재 ',''))}</span></div>${qHtml(q)}${optsHtml(q,B[i],B[i]!==undefined)}</div>`).join('')}
+${list.map((q,i)=>`<div class="qcard mq" data-i="${i}"><div class="qhead"><span>${i+1}번</span>${bkB(q)}</div>${qHtml(q)}${optsHtml(q,B[i],B[i]!==undefined)}</div>`).join('')}
 <div class="ctl"><button class="btn" id="breset">이 단원 기록 지우기</button><a class="btn" href="#${s}-${pad(n)}">${n}강 정리 보기</a></div>`};
   draw();app.onclick=e=>{const o=e.target.closest('.opt');if(o&&!o.disabled){const i=+o.closest('[data-i]').dataset.i,y=scrollY;b()[i]=+o.dataset.v;save();draw();scrollTo(0,y);return}
     if(e.target.closest('#breset')){r.b={};save();draw()}};scrollTo(0,0)}
