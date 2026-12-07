@@ -84,6 +84,7 @@ pre{overflow-x:auto;margin:0;padding:14px 16px;font:14px/1.65 "IBM Plex Mono",mo
 .qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px}
 .qhead{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);margin-bottom:8px;flex-wrap:wrap}
 .qhead .lec{color:var(--g);font-weight:600;text-decoration:none}
+.bktab{border-color:var(--g)!important;font-weight:700}
 .bkb{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--gt);color:var(--g);border:1px solid var(--g)}
 .bkb.v{background:transparent;border-style:dashed}
 .bkb.l{background:var(--track);color:var(--mute);border-color:var(--line)}
@@ -160,7 +161,7 @@ function bar(){const sub=R.s;$('sSub').innerHTML=`<option value="">과목 선택
     sl.innerHTML=`<option value="${sub}"${R.v==='sub'?' selected':''}>강의 목록</option><option value="${sub}-mock"${R.v==='mock'?' selected':''}>기말 모의고사 25문항</option><option value="${sub}-wrong"${R.v==='wrong'?' selected':''}>오답 노트</option>${hasBook(sub)?`<option value="${sub}-book"${R.v==='book'?' selected':''}>교재 문제(단원별)</option>`:''}`+DATA[sub].lectures.map(L=>`<option value="${sub}-${pad(L.no)}"${R.n===L.no?' selected':''}>${L.no}강 ${esc(L.title.split(':')[0])}</option>`).join('')}
   if(R.v==='lec'){st.disabled=false;st.innerHTML=STEPS.map(([k,t],i)=>`<option value="${k}">${i+1}. ${t}</option>`).join('')}
   else{st.disabled=false;st.innerHTML=`<option value="">공부 방법</option><option value="method"${R.v==='method'?' selected':''}>이 사이트로 공부하는 법</option>`}
-  const sp=$('steps');sp.hidden=R.v!=='lec';if(R.v==='lec')sp.innerHTML=STEPS.map(([k,t],i)=>`<a href="#${R.s}-${pad(R.n)}" data-go="${k}"><span>${i+1}</span>${t}</a>`).join('')}
+  const sp=$('steps');sp.hidden=R.v!=='lec';if(R.v==='lec'){const nb=DATA[R.s]?.lectures.find(l=>l.no===R.n)?.book?.length;sp.innerHTML=STEPS.map(([k,t],i)=>`<a href="#${R.s}-${pad(R.n)}" data-go="${k}"><span>${i+1}</span>${t}</a>`).join('')+(nb?`<a href="#${R.s}-book-${pad(R.n)}" class="bktab"><span>${STEPS.length+1}</span>교재 문제 ${nb}</a>`:'')}}
 $('sSub').onchange=e=>{location.hash=e.target.value||'home'};
 $('sLec').onchange=e=>{location.hash=e.target.value};
 $('sStep').onchange=e=>{const v=e.target.value;if(R.v==='lec'){$(v)?.scrollIntoView();e.target.value=v}else if(v)location.hash=v};
