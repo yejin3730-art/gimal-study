@@ -42,5 +42,16 @@
   "exam": 25,
   "count": 15,
   "quizCount": 177
+ },
+ {
+  "id": "bio",
+  "name": "바이오통계학",
+  "short": "바이오통계",
+  "color": "#b5541b",
+  "dark": "#f0a070",
+  "total": 15,
+  "exam": 25,
+  "count": 15,
+  "quizCount": 179
  }
 ]
